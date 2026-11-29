@@ -1,9 +1,10 @@
 # Camada audiovisual — fase 1: música
 
-As fases 1/2 cobrem música/SFX e a fase 3 cobre atlas/UI. A fase 4 tem
-sincronia corrigida e checkpoint de CPU medido. A fase 5 acrescenta partículas
-e foi medida: estresse aprovado, comparação livre reprovada. Revisão atual:
-[partículas, medições e limites](qa/particles-2026-11-28.md).
+As fases1/2 cobrem música/SFX e a fase3 cobre atlas/UI. A fase4 tem sincronia
+corrigida e checkpoint de CPU medido. A fase5 foi otimizada e passou no novo
+controle comparável. A fase6 adiciona onboarding/acessibilidade; a medição
+separada pós-UI passou no cap/estresse e reprovou no p95. Revisão atual:
+[onboarding e limites](qa/onboarding-2026-11-29.md).
 As seções abaixo preservam o histórico de cada entrega.
 
 ## Partitura original
@@ -374,3 +375,23 @@ A comparação livre final excedeu o orçamento de mediana em relação à fonte
 anterior; o alvo histórico também não foi atingido. A camada está publicada
 para revisão, sem aceite gráfico ou início da fase 6.
 [Medições, falhas e evidências](qa/particles-2026-11-28.md).
+
+## Fase 6 — primeira sessão e acessibilidade, 29/11/2026
+
+Seis dicas com teclas reais, deduplicação e prioridade para riposte/chefe/
+combate. A leitura pausada ou interrompida retoma o tempo restante. Flags de
+primeira sessão ficam nas preferências do perfil local, compartilhadas entre
+slots; são lembradas em memória e gravadas fora do gameplay contínuo.
+
+HUD75/100/125/150%, tremor0/50/100%, redução de flashes de dano, texto maior,
+mensagens em três tamanhos, paletas semânticas do HUD e controles de segurar/
+alternar estão nas opções. O remapeamento existente continua disponível.
+Há oito rótulos reutilizados de dano, feedback de impacto configurável e
+retículo animado. Nenhuma partícula de UI ou regra de combate foi adicionada.
+
+882 testes locais e48 verificações nativas passaram. A comparação de GPU
+foi executada separadamente da referência de partículas: cap60 passou;
+mediana livre−0,2441 ms, mas p95+1,3283 ms **reprovou** o limite de1 ms.
+O estresse120 s com2.000 partículas, seis dicas e oito rótulos ativos teve
+máximo36,470 ms e nenhum frame>50 ms. O alvo histórico também permanece
+aberto. Fase7 não iniciada. [Relatório](qa/onboarding-2026-11-29.md).

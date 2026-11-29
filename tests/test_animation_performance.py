@@ -64,3 +64,16 @@ def test_particle_layer_requires_the_real_ceiling_and_separate_particle_cpu_coun
     assert gate.validate(capped,uncapped,coverage,particle_layer=True)['passed']
     coverage['particle_pool_capacity']=5000
     assert not gate.validate(capped,uncapped,coverage,particle_layer=True)['passed']
+
+
+@pytest.mark.parametrize('field,value',(('shown_hints',[]),('peak_active_labels',7),('floating_labels_capacity',9)))
+def test_ui_layer_requires_all_hints_and_the_exact_feedback_pool(field,value):
+    from vigilia.core.onboarding import TIP_IDS
+    capped,uncapped,coverage=reports()
+    coverage.update(particles_min_max=[2000,2000],particle_pool_capacity=2000,particle_admission_limit=2000)
+    coverage['animation_timing'].update(animation_total_median_ms_per_render=.8,animation_total_p95_ms_per_render=1.7,
+        direct_scopes={'particles':{'calls':1000}})
+    coverage['ui_feedback_workload']=dict(floating_labels_capacity=8,peak_active_labels=8,shown_hints=list(TIP_IDS),numbers_emitted=1900,actor_commands_sent=0)
+    assert gate.validate(capped,uncapped,coverage,ui_layer=True)['passed']
+    coverage['ui_feedback_workload'][field]=value
+    assert not gate.validate(capped,uncapped,coverage,ui_layer=True)['passed']

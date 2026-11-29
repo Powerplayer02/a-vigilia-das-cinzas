@@ -269,6 +269,7 @@ def main() -> None:
     parser.add_argument("--profile", action="store_true")
     parser.add_argument("--animation-coverage",action="store_true",help="Catalog-pose stress over production combat, not an input playthrough")
     parser.add_argument('--animation-timing',action='store_true',help='Direct timings for logical poses, views and mixer/transform application')
+    parser.add_argument('--ui-feedback-coverage',action='store_true',help='Stress all hints and the eight-label damage pool over production combat')
     parser.add_argument('--all-enemy-profiles',action='store_true',help='Use all six enemy families in the regional stress fixture')
     parser.add_argument("--gl-finish",action="store_true",help="Synchronization diagnostic; excludes FPS baseline eligibility")
     parser.add_argument("--deep-profile", action="store_true")
@@ -411,6 +412,10 @@ def main() -> None:
             game.keyboard("control", True)
             game.alert_enemies()
             app.taskMgr.remove("vigilia-update")
+            ui_workload=None
+            if args.ui_feedback_coverage:
+                from onboarding_workload import UIFeedbackWorkload
+                ui_workload=UIFeedbackWorkload(game)
             animation_timing=None
             if args.animation_timing:
                 from animation_timing import AnimationTiming
@@ -508,6 +513,7 @@ def main() -> None:
                     game.ai.tick_count = game.ai.path_count = 0
                     game.ai.tick_seconds = game.ai.path_seconds = 0.0
                     if animation_workload:animation_workload.begin()
+                    if ui_workload:ui_workload.begin()
                     if animation_timing:animation_timing.begin()
                     if profile is not None:
                         profile.measuring = True
@@ -610,6 +616,7 @@ def main() -> None:
                             profile.recorder.discard()
                             result["spike_captures"] = [timestamp for timestamp, _ in profile.recorder.captures]
                     if animation_workload:result['animation_workload']=animation_workload.report(len(samples))
+                    if ui_workload:result['ui_feedback_workload']=ui_workload.report()
                     if animation_timing:result['animation_timing']=animation_timing.report()
                     if args.output:
                         args.output.parent.mkdir(parents=True, exist_ok=True)

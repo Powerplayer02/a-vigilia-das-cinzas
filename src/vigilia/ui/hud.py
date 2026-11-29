@@ -5,6 +5,12 @@ from vigilia.ui.widgets import Panel, Label, Bar, Sprite
 from vigilia.ui.text_render import SECONDARY, GOLD, MUTED
 from vigilia.core.palette import PALETTE
 
+VISION_VITALS={
+    'protanopia':((1.,.65,.1,1),(.25,.68,1.,1)),
+    'deuteranopia':((1.,.65,.1,1),(.25,.68,1.,1)),
+    'tritanopia':((.95,.25,.48,1),(.12,.8,.64,1)),
+}
+
 
 class HUD:
     def __init__(self, backend: IUIBackend, query: ICombatHUDQuery):
@@ -44,10 +50,10 @@ class HUD:
         self.boss_panel.hide()
         self.boss_visible = False
 
-    def accessibility(self, scale, contrast):
-        if self._accessibility == (scale, contrast):
+    def accessibility(self, scale, contrast,vision='none'):
+        if self._accessibility == (scale, contrast,vision):
             return
-        self._accessibility = (scale, contrast)
+        self._accessibility = (scale, contrast,vision)
         if hasattr(self.backend, "scale_at"):
             self.backend.scale_at("hud.vitals", scale, "bottom_left")
             self.backend.scale_at("hud.equipment", scale, "bottom_right")
@@ -55,6 +61,10 @@ class HUD:
             self.backend.scale_at("hud.message", min(scale, 1.2), "top_message" if scale > 1.05 else "bottom_center")
         self.backend.color("hud.hp.fill", (1, .9, .25, 1) if contrast else PALETTE["hp"])
         self.backend.color("hud.stamina.fill", (.1, .9, 1, 1) if contrast else PALETTE["stamina"])
+        if vision in VISION_VITALS:
+            hp,stamina=VISION_VITALS[vision]
+            self.backend.color('hud.hp.fill',hp)
+            self.backend.color('hud.stamina.fill',stamina)
         for panel in ("hud.vitals", "hud.equipment", "hud.boss"):
             self.backend.color(panel, (0, 0, 0, 1) if contrast else PALETTE["panel"])
         for label in ("hud.hp_text", "hud.stamina_text", "hud.quick", "hud.spell.info"):

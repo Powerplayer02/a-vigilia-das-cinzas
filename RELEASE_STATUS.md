@@ -1,21 +1,22 @@
 # Fechamento da 1.0 — Etapa 5.5
 
-Estado em 28/11/2026: fase 5 de partículas implementada para revisão, com
-827 testes locais. Checkpoint de CPU da fase 4 medido e aprovado com nota;
-comparação gráfica final reprovada pela mediana livre e alvo histórico.
-Estresse de 120 s/2.000 partículas sem frame acima de 50 ms. Release ainda
-não certificada, fase 6 não iniciada; avaliação humana e comparação ON/OFF
-dos chefes permanecem pendentes. As seções antigas preservam a cronologia.
-[Resultados atuais e falhas preservadas](docs/qa/particles-2026-11-28.md).
+Estado em29/11/2026: fase6 de onboarding/acessibilidade implementada para
+revisão,882 testes locais e48 verificações nativas. A correção separada de
+partículas passou no controle comparável (+0,139 ms;59,99 FPS cap60).
+O alvo histórico e o p95 pós-UI permanecem reprovados (+1,328 ms contra1 ms);
+cap60 e estresse120 s passaram. Release não certificada e fase7 não iniciada.
+Avaliação humana e comparação ON/OFF dos
+chefes permanecem pendentes. As seções antigas preservam a cronologia.
+[Resultados e limites atuais](docs/qa/onboarding-2026-11-29.md).
 
 | Verificação | Estado |
 | --- | --- |
-| Testes locais de regras e contratos | 827 passaram no Windows; os 807 do checkpoint de CPU preservados |
+| Testes locais de regras e contratos | 882 passaram no Windows; os 830 da otimização anterior preservados |
 | Fechar a janela sem salvar | Corrigido e verificado por Alt+F4 real: zero commits no fechamento |
 | Checkpoint coberto por preto antes do commit | Verificado por leitura do frame apresentado |
 | SQLite | WAL, synchronous=NORMAL (1), estado anterior preservado após fechar |
 | Repositório | Powerplayer02/a-vigilia-das-cinzas |
-| CI remoto Linux/macOS/Windows | Checkpoint separado aprovado: [807 por plataforma](https://github.com/Powerplayer02/a-vigilia-das-cinzas/actions/runs/46133778907); [execuções da camada atual](https://github.com/Powerplayer02/a-vigilia-das-cinzas/actions/workflows/tests.yml) |
+| CI remoto Linux/macOS/Windows | Otimização separada aprovada: [830 por plataforma](https://github.com/Powerplayer02/a-vigilia-das-cinzas/actions/runs/46160347067); [execuções da camada atual](https://github.com/Powerplayer02/a-vigilia-das-cinzas/actions/workflows/tests.yml) |
 | Três desfechos a partir de saves anteriores ao chefe final | Aprovado: três fixtures versionadas, combate/epílogo/pós-créditos; repetido com Bullet/UI nativos |
 | Campanha com números de produção | Percurso principal e final Transformar concluídos por comandos do agente; não é avaliação humana |
 | Comparação controlada de desempenho entre fases do chefe final | Pendente; não bloqueia release |
@@ -389,3 +390,28 @@ Os gates foram executados e permaneceram reprovados. Não houve dispensa do
 critério, seleção da melhor amostra, certificação de release ou início da
 fase6. O pico histórico334,6945 ms continua sem causa estabelecida.
 [Relatório e índice de hashes](docs/qa/particles-2026-11-28.md).
+
+### Otimização da fase5 e entrega funcional da fase6 — 29/11/2026
+
+O pool deixou de simular/projetar a cauda vazia. A comparação isolada antes
+da UI passou: delta+0,1389/−0,0059 ms, cap59,99 FPS;830 testes por sistema
+no commit97ac4ae. Não se aplicou hardware skinning, pois não existem Actor
+ou vértices com pesos. O jogo já usa dois lotes de partículas compartilhados.
+
+A fase6 adicionou seis dicas, prioridade imediata para riposte, preferências
+de acessibilidade e oito rótulos flutuantes reutilizados.882 testes locais e
+48 verificações de layout/persistência passaram. Passo fixo, dados/regras de
+combate/chefes e banco do usuário preservados. Gamepad continua experimental.
+
+Os seis novos relatórios de GPU ficaram válidos, com zero perda de foco e
+minimizações. Fase6 cap60:16,6668 ms de mediana,59,83 FPS. Contra a referência
+congelada da fase5, a mediana livre caiu0,2441 ms e o p95 subiu1,3283 ms:
+**gate comparativo reprovado pelo p95**. O alvo histórico absoluto também
+continua fora da faixa. As causas não foram atribuídas a skinning ou à GPU.
+
+Ambos os estresses120 s/2.000 partículas ficaram abaixo de50 ms: fase5 máximo
+36,038 ms, fase6 máximo36,470 ms. O último inclui as seis dicas,1.920 números
+flutuantes e pico de oito rótulos, sem comandos extras aos atores. A repetição
+da fase5 substitui a amostra interrompida somente para a fonte otimizada;
+o log da interrupção permanece preservado. Não houve aceite gráfico integral,
+certificação da1.0 ou início da fase7. [Evidências](docs/qa/onboarding-2026-11-29.md).

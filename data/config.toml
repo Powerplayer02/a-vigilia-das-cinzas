@@ -74,3 +74,15 @@ cast = "left_trigger"
 swap_weapon = "face_y"
 reset_arena = "back"
 interact = "face_x"
+
+[accessibility]
+show_tips = true
+hud_scale = 1.0
+shake_strength = 1.0
+reduce_flashes = false
+large_text = false
+vision_mode = "none"
+run_mode = "hold"
+block_mode = "hold"
+lock_mode = "toggle"
+subtitle_size = 1

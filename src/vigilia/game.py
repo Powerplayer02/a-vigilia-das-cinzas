@@ -10,6 +10,8 @@ from contextlib import nullcontext
 from pathlib import Path
 
 from vigilia.core.config import Config
+from vigilia.core.onboarding import Onboarding
+from vigilia.ui.onboarding import HintPanel
 from vigilia.core.animation import AnimationView
 from vigilia.core.events import (
     AreaEnteredEvent, EventBus, BonfireRestedEvent, SaveRequestedEvent, LevelUpRequestedEvent,
@@ -238,6 +240,11 @@ class Game:
             localizer=self.localizer, capture_text=self.input.set_text_capture,
             feedback=lambda kind: self._bus.publish(UIFeedbackEvent(kind)))
         self.hud = None if legacy_hud else HUD(self.ui_backend, self.queries)
+        if self.ui_backend is not None:self.ui_backend.prepare_damage_feedback()
+        self._onboarding=Onboarding(self.settings.options.seen_tips,on_seen=self.settings.remember_tip)
+        self._hint_panel=HintPanel(self.ui_backend) if self.hud else None
+        self._shown_tip=None
+        self._tip_message=''
         self.menus = None if legacy_hud else MenuRouter(self.ui_backend, self.input, self.queries, self.queries, self, map_query=self.map_data)
         self._renderer.set_legacy_hud(legacy_hud, font=self.ui_backend.font if self.ui_backend else None)
         self.front = None if legacy_hud else FrontRouter(self.ui_backend, self.queries, self, self.input, navigator=self.menus)
@@ -585,6 +592,7 @@ class Game:
                 self.open_menu(page)
         menu_frame = not flow.simulating if flow else self.menus is not None and self.menus.opened
         if self._app.state == GameState.PLAYING:
+            self._sync_hold_lock()
             self._camera.look(mouse, stick, dt)
             if self._target is not None:
                 self._switch_motion += mouse[0]
@@ -610,6 +618,8 @@ class Game:
         if paused:
             alpha = 1.0
         position = self._previous.position.lerp(self._transform.position, alpha)
+        if getattr(self,'_hint_panel',None) is not None:
+            self._update_hints(dt,position,visible=not menu_frame and self._fighter.alive)
         yaw = lerp_angle(self._previous.yaw, self._transform.yaw, alpha)
         dodge = self._player.dodge_progress
         if dodge >= self._previous_dodge:
@@ -721,6 +731,11 @@ class Game:
             self._target = Entity(chosen)
             self._update_target()
 
+    def _sync_hold_lock(self):
+        if getattr(self,'_hold_lock',False) and self._target is not None and Action.LOCK_ON not in self.input.held().actions:
+            self._target=None
+            self._camera.set_target(None)
+
     def _lock_candidates(self) -> list[TargetCandidate]:
         origin = self._transform.position + Vec3(0, 0, .43)
         candidates = []
@@ -811,7 +826,39 @@ class Game:
         self._feedback, self._feedback_steps = message, 180
         logger.info(message)
 
+    def _trigger_hint(self,tip):
+        if getattr(self,'_onboarding',None) is not None:self._onboarding.trigger(tip)
+
+    def _flush_hint_settings(self):
+        if hasattr(getattr(self,'settings',None),'flush_tips'):
+            try:self.settings.flush_tips()
+            except OSError:logger.warning('Preferências de dicas aguardam nova tentativa de gravação')
+
+    def _update_hints(self,dt,position,*,visible):
+        panel=getattr(self,'_hint_panel',None)
+        if panel is None:return
+        hints=self._onboarding
+        if visible and hints.enabled and 'bonfire' not in hints.seen and self._bonfires.nearby(position) is not None:
+            hints.trigger('bonfire')
+        tip=hints.update(dt,visible=visible)
+        if tip is None:panel.hide();return
+        if tip!=self._shown_tip:
+            def key(action):
+                binding=self._bindings.get(action,'')
+                if not binding:return self.localizer.t('options.unbound')
+                named={'mouse1','mouse3','space','shift','control'}
+                return '+'.join(self.localizer.t('binding.'+part) if part in named else part.upper() for part in binding.split('-'))
+            self._tip_message=self.localizer.t('tips.'+tip,interact=key(Action.INTERACT),roll=key(Action.ROLL),
+                light=key(Action.LIGHT),parry=key(Action.PARRY),inventory=key(Action.OPEN_INVENTORY),level=key(Action.OPEN_LEVEL_UP))
+            self._shown_tip=tip
+        panel.show(self._tip_message)
+
     def _on_damage(self, event: DamageDealt) -> None:
+        if self._entity.id in (event.source,event.target):self._trigger_hint('combat')
+        if event.target==self._entity.id and event.amount>0 and hasattr(getattr(self,'_polish',None),'damage_feedback'):
+            self._polish.damage_feedback()
+        if event.source==self._entity.id and event.target!=self._entity.id and event.amount>0 and getattr(self,'ui_backend',None) is not None:
+            self.ui_backend.damage_number(event.amount,self._position(event.target))
         renderer=getattr(self,'_renderer',None)
         if renderer is not None and hasattr(renderer,'animation_cue'):
             action='block_hit' if event.blocked else 'hit'
@@ -855,6 +902,7 @@ class Game:
         self._notify(f"{label}   -{event.amount:.0f} HP   {detail}   HP {event.remaining_hp:.0f}")
 
     def _on_parry(self, event: ParrySucceeded) -> None:
+        if event.defender==self._entity.id:self._trigger_hint('parry')
         if getattr(self, "_sfx_enabled", False) and event.defender == self._entity.id:
             self._parry_sound_success = True
         position = self._position(event.defender) + Vec3(0, 0, .8)
@@ -1126,6 +1174,7 @@ class Game:
         self._bus.publish(SaveRequestedEvent(1, "level_up"))
 
     def _on_save_requested(self, event: SaveRequestedEvent) -> None:
+        if event.reason=='item_pickup':self._trigger_hint('item')
         # Mutações em combate só marcam o slot. O snapshot mais recente é
         # capturado após o passo, num fade, tela de morte ou menu pausado.
         if event.reason == "quit" or (getattr(self, "flow", None) and self.flow.current == AppState.QUIT):
@@ -1425,6 +1474,7 @@ class Game:
         self.ai.grid = nav_grid(fog_closed=self.fog.blocked, shortcut_closed=not self.shortcut.opened)
 
     def _on_boss_entered(self, event: BossArenaEnteredEvent) -> None:
+        self._trigger_hint('boss')
         if self.boss is None or event.boss_id != self.boss.profile.id:
             return
         self._sfx("fog_wall_enter", event.entry)
@@ -1464,6 +1514,7 @@ class Game:
             item = self.boss.profile.reward_item
             self.inventory.items[item] = 1
             self.world_state.collected_items.add(item)
+            self._trigger_hint('item')
             if getattr(self, "_sfx_enabled", False):
                 self._sfx("item_acquired")
         self._bus.publish(MusicChangeRequestedEvent("", fade_sec=3 if getattr(self, "_music_director", None) is not None else 1))
@@ -1489,6 +1540,8 @@ class Game:
         """Único consumidor de transições da aplicação na composição nativa."""
         self._app.set_paused(not self.flow.simulating)
         self.input.set_mode(InputMode.GAMEPLAY if self.flow.simulating else InputMode.MENU, force=True)
+        if not self.flow.simulating:self._flush_hint_settings()
+        if not self.flow.simulating and self.ui_backend is not None:self.ui_backend.clear_damage_feedback()
         self._clock.reset()
         if getattr(self, "_sfx_enabled", False):
             self._sfx("ui_open" if event.current in (AppState.PAUSED, AppState.OPTIONS) else "ui_close")
@@ -1547,6 +1600,7 @@ class Game:
         self._emit("souls", event.position)
 
     def _on_level_effect(self, event):
+        self._trigger_hint('level')
         self._sfx("level_up", event.position)
         self._emit("level", event.position)
         self._emit('level_wave',event.position-Vec3(0,0,.8))
@@ -1706,6 +1760,7 @@ class Game:
         return monitor
 
     def close(self):
+        self._flush_hint_settings()
         self._save.close()
         self._audio.close()
 
@@ -1812,10 +1867,15 @@ class Game:
         elif key in ("master_volume", "music_volume", "sfx_volume"):
             self.settings.set(key, max(0, min(1, round(data.get("value", getattr(options, key) + delta * .1), 2))))
         elif key in ("hud_scale", "shake_strength"):
-            low, high, step = (.8, 1.5, .1) if key == "hud_scale" else (0., 1., .25)
-            self.settings.set(key, max(low, min(high, round(data.get("value", getattr(options, key) + delta * step), 2))))
-        elif key == "high_contrast":
-            self.settings.set(key, not options.high_contrast)
+            values=(.75,1.,1.25,1.5) if key=='hud_scale' else (0.,.5,1.)
+            current=min(range(len(values)),key=lambda i:abs(values[i]-getattr(options,key)))
+            value=min(values,key=lambda v:abs(v-data['value'])) if 'value' in data else values[(current+delta)%len(values)]
+            self.settings.set(key,value)
+        elif key in ('high_contrast','show_tips','reduce_flashes','large_text'):
+            self.settings.set(key,not getattr(options,key))
+        elif key in ('vision_mode','run_mode','block_mode','lock_mode','subtitle_size'):
+            values=('none','protanopia','deuteranopia','tritanopia') if key=='vision_mode' else (1,2,3) if key=='subtitle_size' else ('hold','toggle')
+            self.settings.set(key,values[(values.index(getattr(options,key))+delta)%len(values)])
         else:
             raise ValueError("options.invalid")
         self._bus.publish(SettingsChangedEvent(self.settings.options, (key,)))
@@ -1844,8 +1904,21 @@ class Game:
         self._renderer.apply_config(config)
         self._camera.set_sensitivity(config.mouse_sensitivity)
         self._polish.set_strength(options.shake_strength)
+        self._polish.set_flash_reduction(options.reduce_flashes)
+        self._renderer.reduce_flashes=options.reduce_flashes
+        self._hold_lock=options.lock_mode=='hold'
+        self.input.configure_modes(run=options.run_mode,block=options.block_mode)
+        if hasattr(self,'_onboarding'):
+            if 'reset' in event.changed:self._onboarding.reset()
+            self._onboarding.seen.update(options.seen_tips)
+            self._onboarding.configure(options.show_tips)
+            self._shown_tip=None
+            if not options.show_tips and self._hint_panel:self._hint_panel.hide()
+        if self.ui_backend is not None:
+            self.ui_backend.text_accessibility(options.large_text,options.subtitle_size)
+            if self._hint_panel:self.ui_backend.text('hud.tip.title',self.localizer.t('tips.title'))
         if self.hud is not None:
-            self.hud.accessibility(options.hud_scale, options.high_contrast)
+            self.hud.accessibility(options.hud_scale, options.high_contrast,options.vision_mode)
         for action, binding in config.bindings.items():
             if self._bindings.get(action) != binding:
                 self.input.rebind(action, binding)
@@ -2044,9 +2117,13 @@ class GameQueries:
             return sensitivity + tuple(OptionView(action.value, tr("control." + action.value), binding.upper() if binding else tr("options.unbound"))
                 for action, binding in mapping.items())
         if category == "accessibility":
-            return (OptionView("hud_scale", tr("options.hud_scale"), f"{options.hud_scale * 100:.0f}%", options.hud_scale, .8, 1.5),
+            return (OptionView("hud_scale", tr("options.hud_scale"), f"{options.hud_scale * 100:.0f}%", options.hud_scale, .75, 1.5),
                 OptionView("shake_strength", tr("options.shake"), f"{options.shake_strength * 100:.0f}%", options.shake_strength),
-                OptionView("high_contrast", tr("options.contrast"), tr("options.on" if options.high_contrast else "options.off")))
+                *(OptionView(key,tr('options.'+key),tr('options.on' if getattr(options,key) else 'options.off'))
+                    for key in ('high_contrast','show_tips','reduce_flashes','large_text')),
+                OptionView('vision_mode',tr('options.vision_mode'),tr('vision.'+options.vision_mode)),
+                *(OptionView(key,tr('options.'+key),tr('input.'+getattr(options,key))) for key in ('run_mode','block_mode','lock_mode')),
+                OptionView('subtitle_size',tr('options.subtitle_size'),tr('text_size.'+str(options.subtitle_size))))
         return (OptionView("language", tr("options.language_label"), tr("language." + options.language)),)
 
     def player_vitals(self) -> VitalsView:

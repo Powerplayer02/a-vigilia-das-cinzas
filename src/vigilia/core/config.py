@@ -83,6 +83,7 @@ class Config:
     procedural_sfx: bool = False
     audio_buses: dict[str, float] = field(default_factory=lambda: {
         "combat": 1., "ui": .9, "ambient": .6, "music": .7})
+    accessibility_defaults: dict = field(default_factory=dict)
 
 
 def _bindings(data: dict, key: str, defaults: dict[Action, str]) -> dict[Action, str]:
@@ -126,4 +127,5 @@ def load_config(path: Path) -> Config:
                   _bindings(data, "bindings", DEFAULT_KEYMAP),
                   _bindings(data, "gamepad", DEFAULT_PADMAP), vsync,
                   window.get("fullscreen", False), graphics.get("shadow_quality", "medium"),
-                  graphics.get("draw_distance", 100.), agile, music, sfx, buses)
+                  graphics.get("draw_distance", 100.), agile, music, sfx, buses,
+                  data.get('accessibility',{}))

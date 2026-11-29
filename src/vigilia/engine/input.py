@@ -45,6 +45,9 @@ class InputManager:
         self._keys: set[str] = set()
         self._buttons: frozenset[str] = frozenset()
         self._actions: frozenset[Action] = frozenset()
+        self._physical_actions=frozenset()
+        self._toggle_actions=frozenset()
+        self._latched=set()
         self._edges: deque[InputEdge] = deque()
         self._stick = (0.0, 0.0)
         self.mode = InputMode.GAMEPLAY
@@ -85,6 +88,8 @@ class InputManager:
         if mode == self.mode and not force:
             return
         self.mode = mode
+        self._physical_actions=frozenset()
+        self._latched.clear()
         self._edges.clear()
         self._menu_edges.clear()
         self._actions = frozenset()
@@ -96,6 +101,15 @@ class InputManager:
         if enabled != self._agile_enabled:
             self._agile_enabled = enabled
             self.set_mode(self.mode, force=True)
+
+    def configure_modes(self,*,run='hold',block='hold'):
+        if run not in ('hold','toggle') or block not in ('hold','toggle'):raise ValueError('Input mode')
+        toggles=frozenset(action for action,mode in ((Action.RUN,run),(Action.BLOCK,block)) if mode=='toggle')
+        if toggles!=self._toggle_actions:
+            self._toggle_actions=toggles
+            self._latched.clear()
+            self._physical_actions=frozenset()
+            self._refresh()
 
     def menu_request(self) -> InputEdge | None:
         """Captura a abertura de menu no render, antes de avançar qualquer passo."""
@@ -159,6 +173,12 @@ class InputManager:
             ) | frozenset(action for action, button in self._gamepad.items() if button in buttons)
             if not self._agile_enabled:
                 actions -= {Action.DASH, Action.SLIDE, Action.JUMP, Action.SLAM}
+            for action in self._toggle_actions:
+                if action in actions and action not in self._physical_actions:
+                    if action in self._latched:self._latched.remove(action)
+                    else:self._latched.add(action)
+            self._physical_actions=actions
+            actions=(actions-self._toggle_actions)|self._latched
         else:
             actions = frozenset(action for action, bindings in MENU_KEYS.items()
                 if any(keys.issuperset(chord.split("-")) for chord in bindings))
@@ -208,6 +228,8 @@ class InputManager:
         self._keys.clear()
         self._buttons = frozenset()
         self._actions = frozenset()
+        self._physical_actions=frozenset()
+        self._latched.clear()
         self._edges.clear()
         self._menu_edges.clear()
         self._suppressed_keys.clear()

@@ -11,6 +11,7 @@ from pathlib import Path
 from vigilia.core.config import Config
 from vigilia.core.types import Action
 from vigilia.core.locale import LANGUAGES
+from vigilia.core.onboarding import TIP_IDS
 
 
 @dataclass(frozen=True, slots=True)
@@ -23,13 +24,23 @@ class UserOptions:
     hud_scale: float = 1.
     shake_strength: float = 1.
     high_contrast: bool = False
+    show_tips: bool = True
+    reduce_flashes: bool = False
+    large_text: bool = False
+    vision_mode: str = 'none'
+    run_mode: str = 'hold'
+    block_mode: str = 'hold'
+    lock_mode: str = 'toggle'
+    subtitle_size: int = 1
+    seen_tips: tuple[str,...] = ()
 
 
 CONFIG_KEYS = ("width", "height", "vsync", "fullscreen", "shadow_quality", "draw_distance", "mouse_sensitivity", "ultrakill_style")
-OPTION_KEYS = ("language", "master_volume", "music_volume", "sfx_volume", "hud_scale", "shake_strength", "high_contrast")
+OPTION_KEYS = ("language", "master_volume", "music_volume", "sfx_volume", "hud_scale", "shake_strength", "high_contrast",
+    'show_tips','reduce_flashes','large_text','vision_mode','run_mode','block_mode','lock_mode','subtitle_size','seen_tips')
 SECTIONS = {"graphics": CONFIG_KEYS[:6], "audio": ("master_volume", "music_volume", "sfx_volume"),
     "controls": ("mouse_sensitivity", "ultrakill_style"), "language": ("language",),
-    "accessibility": ("hud_scale", "shake_strength", "high_contrast")}
+    "accessibility": OPTION_KEYS[4:]}
 
 
 class BindingConflict(ValueError):
@@ -41,7 +52,9 @@ class BindingConflict(ValueError):
 class SettingsStore:
     def __init__(self, path: Path, defaults: Config, *, legacy_path: Path | None = None):
         self.path = Path(path)
-        self.defaults = UserOptions(replace(defaults, bindings=defaults.bindings.copy(), gamepad=defaults.gamepad.copy()))
+        self.defaults = UserOptions(replace(defaults, bindings=defaults.bindings.copy(), gamepad=defaults.gamepad.copy()),
+            **defaults.accessibility_defaults)
+        self._tips_dirty=False
         self._validate(self.defaults)
         self.options = self.defaults
         source = self.path if self.path.is_file() else legacy_path if legacy_path and legacy_path.is_file() else None
@@ -55,6 +68,9 @@ class SettingsStore:
                 data["gamepad"] = data.get("gamepad", {})
             if data.get("language") == "en":
                 data["language"] = "en_US"
+            if 'seen_tips' in data:
+                if not isinstance(data['seen_tips'],(tuple,list)):raise ValueError('options.invalid')
+                data['seen_tips']=tuple(data['seen_tips'])
             config = replace(self.defaults.config, **{key: data[key] for key in CONFIG_KEYS if key in data},
                 bindings=self.defaults.config.bindings | {Action(key): value for key, value in data.get("bindings", {}).items()},
                 gamepad=self.defaults.config.gamepad | {Action(key): value for key, value in data.get("gamepad", {}).items()})
@@ -72,8 +88,13 @@ class SettingsStore:
                 or type(config.fullscreen) is not bool or config.shadow_quality not in ("off", "low", "medium", "high")
                 or type(config.draw_distance) not in (int, float) or not math.isfinite(config.draw_distance) or not 30 <= config.draw_distance <= 150
                 or type(options.high_contrast) is not bool or type(config.ultrakill_style) is not bool
-                or type(options.hud_scale) not in (int, float) or not math.isfinite(options.hud_scale) or not .8 <= options.hud_scale <= 1.5
+                or type(options.hud_scale) not in (int, float) or not math.isfinite(options.hud_scale) or not .75 <= options.hud_scale <= 1.5
                 or type(options.shake_strength) not in (int, float) or not math.isfinite(options.shake_strength) or not 0 <= options.shake_strength <= 1
+                or not all(type(getattr(options,key)) is bool for key in ('show_tips','reduce_flashes','large_text'))
+                or options.vision_mode not in ('none','protanopia','deuteranopia','tritanopia')
+                or any(getattr(options,key) not in ('hold','toggle') for key in ('run_mode','block_mode','lock_mode'))
+                or type(options.subtitle_size) is not int or options.subtitle_size not in (1,2,3)
+                or not isinstance(options.seen_tips,tuple) or any(tip not in TIP_IDS for tip in options.seen_tips)
                 or not all(type(value) in (int, float) and math.isfinite(value) and 0 <= value <= 1 for value in
                            (options.master_volume, options.music_volume, options.sfx_volume))
                 or not all(isinstance(value, str) and (value == "" or (value.strip() == value and all(value.split("-"))))
@@ -120,6 +141,17 @@ class SettingsStore:
             if temporary is not None and temporary.exists():
                 temporary.unlink()
         self.options = options
+        self._tips_dirty=False
+
+    def remember_tip(self,tip):
+        """Memory only during gameplay; fsync is deferred to a menu/checkpoint."""
+        if tip not in TIP_IDS:raise ValueError('options.invalid')
+        if tip not in self.options.seen_tips:
+            self.options=replace(self.options,seen_tips=self.options.seen_tips+(tip,))
+            self._tips_dirty=True
+
+    def flush_tips(self):
+        if self._tips_dirty:self.save(self.options)
 
     def set(self, key: str, value):
         if key in CONFIG_KEYS:

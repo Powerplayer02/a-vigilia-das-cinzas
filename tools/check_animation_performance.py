@@ -7,9 +7,11 @@ import sys
 ROOT=Path(__file__).resolve().parents[1];sys.path.insert(0,str(ROOT/'src'))
 from vigilia.engine.animation import WARMUP_CLIPS
 from vigilia.model.enemies import ENEMIES
+from vigilia.core.onboarding import TIP_IDS
 
 
-def validate(capped,uncapped,coverage,*,particle_layer=False):
+def validate(capped,uncapped,coverage,*,particle_layer=False,ui_layer=False):
+    particle_layer=particle_layer or ui_layer
     problems=[]
     for name,report,duration in (('capped',capped,60),('uncapped',uncapped,60),('coverage',coverage,120)):
         if (not report.get('eligible_fps_baseline') or not report.get('valid_sample') or report.get('minimized_frames')!=0 or report.get('unfocused_frames',0)!=0
@@ -49,6 +51,11 @@ def validate(capped,uncapped,coverage,*,particle_layer=False):
         if (coverage.get('particle_pool_capacity')!=2000 or coverage.get('particle_admission_limit')!=2000
             or not timing.get('direct_scopes',{}).get('particles',{}).get('calls')):
             problems.append('coverage: particle ceiling or direct CPU timing missing')
+    if ui_layer:
+        ui=coverage.get('ui_feedback_workload',{})
+        if (ui.get('floating_labels_capacity')!=8 or ui.get('peak_active_labels')!=8
+            or set(ui.get('shown_hints',()))!=set(TIP_IDS) or ui.get('numbers_emitted',0)<1000
+            or ui.get('actor_commands_sent')!=0):problems.append('coverage: missing hints, bounded floating feedback or inert actor commands')
     return dict(passed=not problems,problems=problems,
         notes=['Animation median between2 and4ms; accepted with note'] if particle_layer and type(mean) in (int,float) and 2<mean<=4 else [],
         note='Catalog-pose stress over production combat, not proof that each action was played through inputs. Historical stall remains open.')
@@ -57,8 +64,9 @@ def validate(capped,uncapped,coverage,*,particle_layer=False):
 if __name__=='__main__':
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--particle-layer',action='store_true',help='Phase5: 2000-particle coverage and revised median/p95 CPU thresholds')
+    parser.add_argument('--ui-layer',action='store_true',help='Phase6: additionally require all hints and the eight-label feedback pool')
     for key in ('capped','uncapped','coverage','output'):parser.add_argument('--'+key,type=Path,required=True)
     args=parser.parse_args()
-    result=validate(*(json.loads(getattr(args,name).read_text(encoding='utf8')) for name in ('capped','uncapped','coverage')),particle_layer=args.particle_layer)
+    result=validate(*(json.loads(getattr(args,name).read_text(encoding='utf8')) for name in ('capped','uncapped','coverage')),particle_layer=args.particle_layer,ui_layer=args.ui_layer)
     args.output.write_text(json.dumps(result,indent=2),encoding='utf8')
     print(json.dumps(result,indent=2));raise SystemExit(0 if result['passed'] else 1)

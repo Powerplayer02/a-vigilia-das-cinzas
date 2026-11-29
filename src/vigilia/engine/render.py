@@ -70,6 +70,7 @@ class ArenaRenderer:
         self.root.set_shader(shader)
         self.root.set_shader_input("masonry", 0.0)
         self._fire_glow_value=(0,0,1,0)
+        self.reduce_flashes=False
         self.root.set_shader_input('fire_glow',self._fire_glow_value)
         self.root.set_shader_input('light_clock',(0,0,0))
         self._light_offset=None;self._light_paused=False;self._light_pause_started=0.
@@ -347,6 +348,7 @@ class ArenaRenderer:
                     axe: bool, alive: bool, hit: bool, telegraph: bool, ranged: bool = False,
                     knocked_down: bool = False, weapon_style: str = "", shield_equipped: bool = True) -> None:
         """Desenha a arma e o escudo nos mesmos pontos usados pelas consultas Bullet."""
+        hit=hit and not getattr(self,'reduce_flashes',False)
         if identifier not in self._combat_gear:
             weapon = self.root.attach_new_node("arma-articulada")
             self._box(weapon, "lamina", Vec3(), Vec3(.065, 1, .08), (.75, .78, .77, 1))
@@ -730,4 +732,6 @@ class ArenaRenderer:
             if locked is not None:
                 self._targets[locked].show()
             self._locked = locked
+        if locked is not None and not self.reduce_flashes:
+            self._targets[locked].set_h(self._elapsed*55)
         self._pause.show() if paused and self._legacy_hud else self._pause.hide()

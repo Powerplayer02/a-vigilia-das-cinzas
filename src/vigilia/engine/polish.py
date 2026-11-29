@@ -22,6 +22,25 @@ class PresentationPolish:
         self.shake_frames = 0
         self.shake_pixels = 0.
         self.strength = 1.
+        self.reduce_flashes=False
+        self.flash_remaining=0.
+        card=CardMaker('damage-feedback');card.set_frame(-1,1,-1,1)
+        self.damage_overlay=app.render2d.attach_new_node(card.generate())
+        self.damage_overlay.set_bin('fixed',80)
+        self.damage_overlay.set_depth_test(False);self.damage_overlay.set_depth_write(False)
+        self.damage_overlay.set_transparency(TransparencyAttrib.M_alpha)
+        self.damage_overlay.hide()
+
+    def set_flash_reduction(self,reduced):
+        self.reduce_flashes=reduced
+        if reduced:self.flash_remaining=0.;self.damage_overlay.hide()
+
+    def damage_feedback(self):
+        self.shake(2,2)
+        if not self.reduce_flashes:
+            self.flash_remaining=.12
+            self.damage_overlay.set_color(.6,.04,.015,.10)
+            self.damage_overlay.show()
 
     def set_strength(self, value):
         self.strength = max(0., min(1., value))
@@ -45,6 +64,8 @@ class PresentationPolish:
         self.shake_frames, self.shake_pixels = (frames if self.strength else 0), pixels
 
     def reset(self):
+        self.flash_remaining=0.
+        self.damage_overlay.hide()
         self.age = self.duration = 0.
         self.hold = self.covered = False
         self.shake_frames = 0
@@ -53,7 +74,13 @@ class PresentationPolish:
     def update(self, pose, dt, *, paused=False):
         if paused:
             self.overlay.hide()
+            self.damage_overlay.hide()
+            self.flash_remaining=0.
             return pose
+        if self.flash_remaining:
+            self.flash_remaining=max(0.,self.flash_remaining-max(0.,dt))
+            self.damage_overlay.set_color(.6,.04,.015,.10*self.flash_remaining/.12)
+            if not self.flash_remaining:self.damage_overlay.hide()
         if self.duration:
             self.overlay.show()
             self.age += dt

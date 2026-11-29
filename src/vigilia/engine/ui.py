@@ -8,7 +8,7 @@ import math
 from direct.gui.DirectGui import DirectFrame, DirectButton, DirectEntry, DirectSlider
 from direct.gui import DirectGuiGlobals as DGG
 from direct.showbase.DirectObject import DirectObject
-from panda3d.core import TextNode, Filename, LineSegs, Texture, TransparencyAttrib
+from panda3d.core import TextNode, Filename, LineSegs, Texture, TransparencyAttrib,Point2,Point3
 
 from vigilia.core.views import Rect, Color
 from vigilia.core.palette import PALETTE
@@ -29,6 +29,12 @@ class PandaUIBackend(DirectObject):
         self.nodes = {}
         self.labels = {}
         self.label_paths = {}
+        self._text_metrics={}
+        self._large_text=False
+        self._subtitle_size=1
+        self._damage_slots=[]
+        self._damage_cursor=0
+        self._damage_active=False
         self.parents = {}
         self.rects, self.outlines = {}, {}
         self.sprites, self.sprite_names = {}, {}
@@ -131,6 +137,45 @@ class PandaUIBackend(DirectObject):
             path.set_pos(inset, -.01, -size)
             self.labels[key] = label
             self.label_paths[key] = path
+            self._text_metrics[key]=(size,inset)
+            self._size_text(key)
+
+    def _size_text(self,key):
+        size,inset=self._text_metrics[key]
+        if key in ('hud.message','hud.tip.text'):
+            size*= (1.,1.15,1.3)[self._subtitle_size-1]
+        elif not key.startswith('hud') and self._large_text:size*=1.2
+        self.label_paths[key].set_scale(size)
+        self.labels[key].set_wordwrap(max(1,(self.rects[key][2]-inset-8)/size))
+
+    def text_accessibility(self,large,subtitle_size):
+        if (large,subtitle_size)==(self._large_text,self._subtitle_size):return
+        self._large_text,self._subtitle_size=large,subtitle_size
+        for key in self._text_metrics:self._size_text(key)
+
+    def prepare_damage_feedback(self):
+        for index in range(8):
+            key='hud.damage.'+str(index)
+            self.create(key,'label',(0,0,130,36),parent='hud',text='',size=20,color=PALETTE['gold'])
+            self.nodes[key].hide()
+            self._damage_slots.append([key,0.,0.])
+
+    def damage_number(self,amount,position):
+        point=self.app.camera.get_relative_point(self.app.render,Point3(position.x,position.y,position.z+.7))
+        projected=Point2()
+        if not self.app.camLens.project(point,projected):return
+        local=self.root.get_relative_point(self.app.aspect2d,Point3(projected.x*self.app.getAspectRatio(),0,projected.y))
+        slot=self._damage_slots[self._damage_cursor]
+        self._damage_cursor=(self._damage_cursor+1)%len(self._damage_slots)
+        key=slot[0];slot[1]=.6;slot[2]=local.z
+        self.text(key,f'{amount:.0f}')
+        self.nodes[key].set_pos(local.x-20,0,local.z)
+        self.nodes[key].set_alpha_scale(1);self.nodes[key].show()
+        self._damage_active=True
+
+    def clear_damage_feedback(self):
+        for slot in self._damage_slots:slot[1]=0.;self.nodes[slot[0]].hide()
+        self._damage_active=False
 
     def text(self, key: str, value: str) -> None:
         if isinstance(self.nodes[key], DirectEntry):
@@ -201,6 +246,15 @@ class PandaUIBackend(DirectObject):
         self.root.set_alpha_scale(0)
 
     def tick(self, dt):
+        if self._damage_active:
+            active=False
+            for slot in self._damage_slots:
+                if not slot[1]:continue
+                slot[1]=max(0.,slot[1]-max(0.,dt));fraction=slot[1]/.6
+                node=self.nodes[slot[0]];node.set_z(slot[2]+22*(1-fraction));node.set_alpha_scale(fraction)
+                if not slot[1]:node.hide()
+                else:active=True
+            self._damage_active=active
         if self._transition_age < .15:
             self._transition_age += max(0, dt)
             self.root.set_alpha_scale(min(1, self._transition_age / .15))
@@ -236,6 +290,7 @@ class PandaUIBackend(DirectObject):
         self.parents.pop(key)
         self.labels.pop(key, None)
         self.label_paths.pop(key, None)
+        self._text_metrics.pop(key,None)
         self.outlines.pop(key, None)
         self.rects.pop(key, None)
         self.sprites.pop(key, None)

@@ -3,9 +3,9 @@ on:
   workflow_dispatch:
     inputs:
       baseline_ref:
-        description: CPU-optimized animation checkpoint before phase5 particles
+        description: Particle checkpoint before onboarding/accessibility
         required: true
-        default: 8a245a4fce4aa1bd63adcf64f6d32e77ed789db2
+        default: 97ac4ae09cd0939484a9ba6bf361331c488a08b6
   workflow_call:
     inputs:
       baseline_ref:
@@ -36,7 +36,7 @@ jobs:
         run: |
           Copy-Item -LiteralPath candidate/tools/benchmark.py -Destination baseline/tools/benchmark.py
           Copy-Item -LiteralPath candidate/tools/animation_timing.py -Destination baseline/tools/animation_timing.py
-      - name: Phase4 direct CPU and capped checkpoint before particle comparison
+      - name: Reference direct CPU and capped checkpoint before presentation comparison
         shell: pwsh
         run: |
           python baseline/tools/benchmark.py --seconds 30 --warmup-seconds 5 --final-boss --all-enemy-profiles --particles 500 --procedural-music --procedural-sfx --fps-cap 60 --animation-timing --output perf/phase4-checkpoint.json
@@ -58,11 +58,11 @@ jobs:
         continue-on-error: true
         run: python candidate/tools/check_render_performance.py --animation --baseline-capped perf/baseline-capped.json --candidate-capped perf/candidate-capped.json --baseline-uncapped perf/baseline-uncapped.json --candidate-uncapped perf/candidate-uncapped.json --output perf/gate.json
       - name: 120s catalog poses, all six enemy families and2000 particles
-        run: python candidate/tools/benchmark.py --seconds 120 --warmup-seconds 5 --final-boss --enemies 20 --all-enemy-profiles --particles 2000 --procedural-music --procedural-sfx --animation-coverage --animation-timing --output perf/animation-coverage.json
+        run: python candidate/tools/benchmark.py --seconds 120 --warmup-seconds 5 --final-boss --enemies 20 --all-enemy-profiles --particles 2000 --procedural-music --procedural-sfx --animation-coverage --animation-timing --ui-feedback-coverage --output perf/animation-coverage.json
       - name: Require every pose, all boss phases and no frame above50ms
         id: coverage_gate
         continue-on-error: true
-        run: python candidate/tools/check_animation_performance.py --particle-layer --capped perf/candidate-capped.json --uncapped perf/candidate-uncapped.json --coverage perf/animation-coverage.json --output perf/animation-gate.json
+        run: python candidate/tools/check_animation_performance.py --ui-layer --capped perf/candidate-capped.json --uncapped perf/candidate-uncapped.json --coverage perf/animation-coverage.json --output perf/animation-gate.json
       - name: Native asynchronous GPU timer queries (separate diagnostic)
         run: python candidate/tools/diagnose_gpu_timers.py --seconds 10 --particles 2000 --directory perf/gpu-timer-queries
       - name: Fail after collecting both acceptance reports

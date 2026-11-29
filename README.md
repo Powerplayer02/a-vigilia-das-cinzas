@@ -1,16 +1,18 @@
 # A Vigília das Cinzas
 
-Fase 5 disponível para revisão: 19 efeitos de partículas para combate, cinco
-áreas e transições dos chefes, num único pool com teto de 2.000. Animações e
-armas mantêm a sincronia verificada em 35 combinações de ataque/fase; recursos
-visuais são preparados no carregamento e nas transições.
+Fase 6 disponível para revisão: seis dicas de primeira sessão com as teclas
+atuais, HUD75/100/125/150%, texto maior, redução de flashes/tremor, paletas do
+HUD e modos de segurar/alternar. Opções → Acessibilidade permite configurar
+esses recursos. As dicas podem ser desligadas e não alteram dificuldade.
 
-827 testes locais passaram. O estresse de 120 s com 2.000 partículas ficou sem
-perda de foco, minimização ou frame acima de 50 ms (máximo 29,414 ms). O aceite
-gráfico continua **reprovado**: a comparação livre final aumentou a mediana em
-1,286 ms, acima do limite de 1 ms, e o alvo histórico também não foi atingido.
-Fase 6 não iniciada. [Resultados e limites](docs/qa/particles-2026-11-28.md) ·
-[Checkpoint anterior de CPU](docs/qa/animation-cpu-checkpoint-2026-11-28.md).
+882 testes locais passaram;48 verificações nativas de layout/persistência
+passaram em720p/1080p. A otimização separada das partículas passou na comparação
+atual: delta livre+0,139 ms, cap59,99 FPS. O alvo histórico continua aberto.
+A comparação depois da UI foi medida e reprovou no p95: +1,328 ms, acima de
+1 ms. O cap60 passou e o estresse com2.000 partículas/oito rótulos ficou sem
+frames acima de50 ms. Nenhum aceite gráfico integral ou início da fase7.
+[Onboarding e limites](docs/qa/onboarding-2026-11-29.md) ·
+[Otimização e medições anteriores à UI](docs/qa/particles-prefix-2026-11-28.md).
 
 Interface da fase 3: atlas original com 36 símbolos e molduras, cores em
 `data/palette.toml`, uma fonte compartilhada e escala de HUD até 150%.
