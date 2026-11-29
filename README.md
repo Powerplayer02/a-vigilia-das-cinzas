@@ -4,8 +4,10 @@
 seis estados de botão, barras com acabamento e ícones das cinco áreas.
 Há perfis1080p/1440p/4K, mipmaps e fallback procedural. A troca de estado
 reutiliza a malha e a textura.928 testes locais e108 verificações nativas
-de tela passaram, sem estouro de texto. A comparação GPU contra a fase6
-está preparada e ainda não foi executada; a7.2 depende desse guard.
+de tela passaram, sem estouro de texto. A medição longa foi iniciada e
+interrompida por perda de foco;0 de3 pares válidos. O protocolo de247 regiões
+e os939 testes atuais estão prontos; a7.2 continua dependendo desse guard.
+[Tentativas e protocolo longo](docs/qa/sprite-region-gate-2026-11-29.md) ·
 [Entrega e limites da7.1](docs/qa/sprites-refinement-2026-11-29.md) ·
 [Decisão de encerramento da7.0](docs/qa/polish-7.0-decision-2026-11-29.md).
 

@@ -1,0 +1,153 @@
+{
+  "date": "2026-11-29",
+  "phase": "7.1",
+  "status": "long_gate_attempted_no_valid_pair",
+  "production_candidate": "627cedc0a805c584c08451a8ffeee5a6d72e53dc",
+  "baseline": "2efb7a5d92445b4a91a4562aa33f82a17d54ae71",
+  "production_changed": false,
+  "protocol": {
+    "seconds": 300,
+    "repetitions_per_condition": 3,
+    "required_captures": 6,
+    "warmup_seconds_current": 15,
+    "order": [
+      "baseline_01",
+      "candidate_01",
+      "candidate_02",
+      "baseline_02",
+      "baseline_03",
+      "candidate_03"
+    ],
+    "primary": "median(candidate three p95) minus median(baseline three p95)",
+    "budget_ms": 1.5,
+    "cap": 0,
+    "vsync": false,
+    "minimum_capture_minutes": 30,
+    "noise_floor_assumed_ms": null
+  },
+  "native_coverage": [
+    {
+      "path": "artifacts/polish-7.1-2026-11-29/all247-phase6-v2/report.json",
+      "sha256": "476566328c9d9e80a33b78542fa84929b3bc396f7274fd35dd308ab3106c8b45",
+      "regions_visible": 247,
+      "resolved_unique_uvs": 36,
+      "atlas_textures_bound": 1,
+      "atlas_base_ram_bytes": 4194304,
+      "atlas_mip_levels": 1,
+      "unique_geometry_buffers": 247,
+      "same_meshes_at_end": true
+    },
+    {
+      "path": "artifacts/polish-7.1-2026-11-29/all247-candidate-v2/report.json",
+      "sha256": "5a2b9732cc30080c01d035079ffe53b24e2ff2bab5ae995c5079ff9056f6cd45",
+      "regions_visible": 247,
+      "resolved_unique_uvs": 247,
+      "atlas_textures_bound": 1,
+      "atlas_base_ram_bytes": 16777216,
+      "atlas_mip_levels": 12,
+      "unique_geometry_buffers": 2,
+      "same_meshes_at_end": true
+    }
+  ],
+  "attempts": [
+    {
+      "name": "long-regions-01",
+      "status": "interrupted_or_failed",
+      "raw": {
+        "path": "artifacts/polish-7.1-2026-11-29/long-regions-01/baseline_01.json",
+        "sha256": "96f4ad8bb2deed9c8f690a6363ea4567a9fb4ed15757677db57817a2f797b66f"
+      },
+      "manifest": {
+        "path": "artifacts/polish-7.1-2026-11-29/long-regions-01/run.json",
+        "sha256": "91adaea5bbff9d88215f06382e40185e5dbb1b5e0666a96587f6ab158eccf041"
+      },
+      "seconds": 300.001,
+      "frames": 31367,
+      "unfocused_frames": 24230,
+      "minimized_frames": 0,
+      "valid": false,
+      "accepted_for_p95_gate": false,
+      "failure_reason": "focus_lost",
+      "recorded_harness_sha256": {
+        "benchmark.py": "705458846b886b5da0840c7681f56726a65ecce188dae9fbf73b29055d9d57ad",
+        "sprite_workload.py": "1aea22395ee819d12cb5b8a4e1bb51c72c1afd9d83a178c326fdaac27b789789"
+      }
+    },
+    {
+      "name": "long-regions-pair1-02",
+      "status": "interrupted_or_failed",
+      "raw": {
+        "path": "artifacts/polish-7.1-2026-11-29/long-regions-pair1-02/baseline_01.json",
+        "sha256": "450fb572176b8a25e9ce956195de4e385634c84a0b16711380d457511af859f1"
+      },
+      "manifest": {
+        "path": "artifacts/polish-7.1-2026-11-29/long-regions-pair1-02/run.json",
+        "sha256": "a8fe4b6b8f945e263ab27aecd523f2d3bdfff48978aa12750f78020386645131"
+      },
+      "seconds": 276.939346,
+      "frames": 28696,
+      "unfocused_frames": 1,
+      "minimized_frames": 0,
+      "valid": false,
+      "accepted_for_p95_gate": false,
+      "failure_reason": "focus_lost_or_minimized",
+      "recorded_harness_sha256": {
+        "benchmark.py": "452542907db2d6840008a4042ba4ba2f07866f1690c6730c509943b4fc19e632",
+        "sprite_workload.py": "1aea22395ee819d12cb5b8a4e1bb51c72c1afd9d83a178c326fdaac27b789789"
+      }
+    }
+  ],
+  "harness_snapshots": {
+    "long-regions-01": {
+      "verified": {
+        "benchmark.py": {
+          "path": "artifacts/polish-7.1-2026-11-29/long-regions-01-harness/benchmark.py",
+          "sha256": "705458846b886b5da0840c7681f56726a65ecce188dae9fbf73b29055d9d57ad"
+        },
+        "sprite_workload.py": {
+          "path": "artifacts/polish-7.1-2026-11-29/long-regions-01-harness/sprite_workload.py",
+          "sha256": "1aea22395ee819d12cb5b8a4e1bb51c72c1afd9d83a178c326fdaac27b789789"
+        }
+      },
+      "all_recorded_helpers_reproduced": true
+    },
+    "long-regions-pair1-02": {
+      "verified": {
+        "benchmark.py": {
+          "path": "artifacts/polish-7.1-2026-11-29/long-regions-pair1-02-harness/benchmark.py",
+          "sha256": "452542907db2d6840008a4042ba4ba2f07866f1690c6730c509943b4fc19e632"
+        },
+        "sprite_workload.py": {
+          "path": "artifacts/polish-7.1-2026-11-29/long-regions-pair1-02-harness/sprite_workload.py",
+          "sha256": "1aea22395ee819d12cb5b8a4e1bb51c72c1afd9d83a178c326fdaac27b789789"
+        }
+      },
+      "all_recorded_helpers_reproduced": true
+    }
+  },
+  "valid_captures": 0,
+  "valid_pairs": 0,
+  "primary_delta_p95_ms": null,
+  "gate_passed": false,
+  "gate_status": "incomplete_not_numeric_failure",
+  "rejection_policy": "Stop on focus loss, keep raw partial data; no trimming or accepting background frames.",
+  "future_focus_metadata": "One-shot process basename/PID on rejection only; no titles, full paths or input.",
+  "tests": {
+    "passed": 939,
+    "seconds": 46.24,
+    "junit": {
+      "path": "artifacts/polish-7.1-2026-11-29/region-gate-pytest-final.xml",
+      "sha256": "a58a5b458b07826644f57fbad5be09e6c1691fb29f9fd1fdfdd7847692b4bc30"
+    }
+  },
+  "design_only": "docs/design/interface-7.2-draft.md",
+  "runtime_phase7_2_integrated": false,
+  "phase7_2": "blocked_until_three_valid_repetitions_per_condition",
+  "release_acceptance": false,
+  "evidence_archive": {
+    "path": "artifacts/polish-7.1-2026-11-29/long-region-attempts-evidence.zip",
+    "sha256": "e850f7e14aab37a6750993adf52bd11e4bd4765e078cab438d6aadd8db228ee0"
+  },
+  "protected_save_sha256": "f0b24f3a502357b263055447fe0c4942efe55a66fd4e78ec826ed5974cc198c6",
+  "future_capture_title": "Capture name and elapsed seconds in the owned window title, updated once per second identically in both versions"
+}

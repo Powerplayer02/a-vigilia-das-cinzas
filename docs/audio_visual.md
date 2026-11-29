@@ -10,8 +10,10 @@ fica separado. Doze capturas exclusivas foram executadas; a7.0 foi encerrada
 por decisão de escopo, sem aceite baseado em instrumentação.
 [Resultados atuais](qa/polish-7.0-ablations-2026-11-29.md).
 A7.1 refina atlas, estados, barras e ícones do mapa.928 testes locais e108
-verificações nativas passaram; a comparação GPU do lote contra a fase6 está
-pendente. [Entrega e plano de medição](qa/sprites-refinement-2026-11-29.md).
+verificações nativas passaram. A coleta longa foi tentada e rejeitada por
+perda de foco; ainda não existe delta válido. A suíte atual tem939 testes.
+[Estado do gate longo](qa/sprite-region-gate-2026-11-29.md).
+[Entrega da arte](qa/sprites-refinement-2026-11-29.md).
 As seções abaixo preservam o histórico de cada entrega.
 
 ## Partitura original

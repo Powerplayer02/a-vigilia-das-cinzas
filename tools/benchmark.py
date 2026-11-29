@@ -271,6 +271,9 @@ def main() -> None:
     parser.add_argument('--animation-timing',action='store_true',help='Direct timings for logical poses, views and mixer/transform application')
     parser.add_argument('--ui-feedback-coverage',action='store_true',help='Stress all hints and the eight-label damage pool over production combat')
     parser.add_argument('--sprite-gallery',action='store_true',help='Fixed menu/catalog workload; production simulation is paused')
+    parser.add_argument('--sprite-regions',action='store_true',help='Full 247-region gallery, all variants visible simultaneously')
+    parser.add_argument('--abort-on-focus-loss',action='store_true',help='Stop immediately and preserve partial raw samples if an onscreen capture loses focus')
+    parser.add_argument('--capture-title',help='Show this capture label and elapsed seconds in the owned benchmark window title')
     parser.add_argument('--tail-diagnostics',action='store_true',help='Previous-frame UI/GC/fixed-step context; diagnostic only, never an acceptance baseline')
     parser.add_argument('--diagnostic-effects',choices=('full','no-flash','no-shake','no-hints','no-feedback'),help='Temporary presentation ablation, only with --tail-diagnostics')
     parser.add_argument('--all-enemy-profiles',action='store_true',help='Use all six enemy families in the regional stress fixture')
@@ -304,6 +307,7 @@ def main() -> None:
     if args.all_enemy_profiles and not (args.final_boss or args.tide_boss):
         parser.error('--all-enemy-profiles requires a regional boss stress fixture')
     if args.diagnostic_effects and not args.tail_diagnostics:parser.error('--diagnostic-effects requires --tail-diagnostics')
+    if args.sprite_gallery and args.sprite_regions:parser.error('Choose one sprite gallery')
     if args.qa_diagnostics and (args.hitch_directory or args.spike_directory):
         parser.error("O modo QA já possui seu próprio cProfile; não combine gravadores.")
     if args.hitch_directory and args.spike_directory:
@@ -418,9 +422,9 @@ def main() -> None:
             game.alert_enemies()
             app.taskMgr.remove("vigilia-update")
             sprite_workload=None
-            if args.sprite_gallery:
-                from sprite_workload import prepare_gallery
-                sprite_workload=prepare_gallery(game)
+            if args.sprite_gallery or args.sprite_regions:
+                from sprite_workload import prepare_gallery,prepare_region_gallery
+                sprite_workload=prepare_region_gallery(game) if args.sprite_regions else prepare_gallery(game)
             if args.diagnostic_effects in ('no-flash','no-feedback') and hasattr(game._polish,'set_flash_reduction'):
                 game._polish.set_flash_reduction(True)
             if args.diagnostic_effects in ('no-shake','no-feedback'):game._polish.set_strength(0)
@@ -460,6 +464,7 @@ def main() -> None:
             sample_minimized = False
             injected_minimize = injected_restore = False
             measurement_start = 0.0
+            last_title_second = -1
             completed = False
             boss_moves = {}
             previous_boss_attack = None
@@ -480,11 +485,31 @@ def main() -> None:
             app.taskMgr.add(observe_window, "benchmark-window-observer", sort=52)
 
             def benchmark(task):
+                nonlocal last_title_second
                 nonlocal previous, measuring, measurement_start, previous_boss_attack, particle_min, particle_max, minimized_frames, minimized_seconds, sample_minimized, injected_minimize, injected_restore,unfocused_frames,blocking_frames,completed
                 now = time.perf_counter()
                 elapsed = now - previous
                 previous = now
+                if (args.abort_on_focus_loss and measuring and args.window_type=='onscreen'
+                        and (app.mainWinMinimized or not app.win.get_properties().get_foreground())):
+                    from focus_probe import foreground_process
+                    if args.output:
+                        args.output.parent.mkdir(parents=True,exist_ok=True)
+                        args.output.write_text(json.dumps(dict(valid_sample=False,eligible_fps_baseline=False,
+                            failure_reason='focus_lost_or_minimized',window_type='onscreen',
+                            seconds=round(sum(samples),6),frames=len(samples),
+                            frame_times_ms=[round(value*1000,6) for value in samples],
+                            source_build_id=source_id,minimized_frames=int(bool(app.mainWinMinimized)),
+                            unfocused_frames=1,focus_at_rejection=foreground_process()),indent=2),encoding='utf8')
+                    raise RuntimeError('Capture stopped on focus loss; partial samples preserved and rejected.')
                 if tail:tail.interval(elapsed)
+                if args.capture_title and measuring and args.window_type=='onscreen':
+                    second=int(now-measurement_start)
+                    if second!=last_title_second:
+                        title=WindowProperties()
+                        title.set_title(f'Vigilia QA | {args.capture_title} | {min(second,int(args.seconds))}/{int(args.seconds)} s | manter selecionada')
+                        app.win.request_properties(title)
+                        last_title_second=second
                 previous_minimized = sample_minimized or bool(app.mainWinMinimized)
                 sample_minimized = bool(app.mainWinMinimized)
                 if measuring and args.diagnostic_minimize_at is not None:
@@ -558,7 +583,7 @@ def main() -> None:
                         "renderer": app.win.get_gsg().get_driver_renderer(),
                         "camera_to_player_distance":(game._transform.position-Vec3(*app.camera.get_pos())).length(),
                         "window_type": args.window_type,
-                        "presentation_scene":'sprite_gallery' if args.sprite_gallery else 'gameplay',
+                        "presentation_scene":'sprite_regions' if args.sprite_regions else 'sprite_gallery' if args.sprite_gallery else 'gameplay',
                         "qa_diagnostics": args.qa_diagnostics,
                         "source_build_id": qa.build_id if qa else source_id,
                         "eligible_fps_baseline": args.window_type == "onscreen" and not args.spike_directory and args.diagnostic_minimize_at is None and not args.qa_diagnostics and not args.gl_finish and not args.pstats_port and not args.split_flip and not args.profile and not args.hitch_directory and not args.tail_diagnostics,
@@ -638,7 +663,9 @@ def main() -> None:
                             result["spike_captures"] = [timestamp for timestamp, _ in profile.recorder.captures]
                     if animation_workload:result['animation_workload']=animation_workload.report(len(samples))
                     if ui_workload:result['ui_feedback_workload']=ui_workload.report()
-                    if sprite_workload:result['sprite_workload']=sprite_workload
+                    if sprite_workload:
+                        from sprite_workload import gallery_report
+                        result['sprite_workload']=gallery_report(game,sprite_workload)
                     if animation_timing:result['animation_timing']=animation_timing.report()
                     if tail:result['tail_diagnostics']=tail.report()
                     if args.diagnostic_effects:result['diagnostic_effects']=args.diagnostic_effects

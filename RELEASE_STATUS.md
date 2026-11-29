@@ -1,8 +1,10 @@
 # Fechamento da 1.0 — Etapa 5.5
 
 Estado em29/11/2026:7.1 implementada,928 testes locais,108 verificações
-nativas sem estouro de texto. Atlas/estados/barras/mapa refinados; a comparação
-do lote contra a fase6 ainda não foi executada. A7.2 aguarda esse guard.
+nativas sem estouro de texto. Atlas/estados/barras/mapa refinados. A medição
+longa foi iniciada, com duas tentativas inválidas por perda de foco e0 de3
+pares válidos.939 testes locais atuais; a7.2 aguarda esse guard.
+[Protocolo longo e registros](docs/qa/sprite-region-gate-2026-11-29.md).
 [Entrega da7.1](docs/qa/sprites-refinement-2026-11-29.md).
 A7.0 foi encerrada por decisão de escopo, sem apagar a reprovação anterior
 nem declarar causa/otimização comprovada.
@@ -25,7 +27,7 @@ chefes permanecem pendentes. As seções antigas preservam a cronologia.
 
 | Verificação | Estado |
 | --- | --- |
-| Testes locais de regras e contratos | 928 passaram no Windows; os908 anteriores preservados,20 novos do lote7.1 |
+| Testes locais de regras e contratos | 939 passaram no Windows; os928 anteriores preservados,11 novos do protocolo longo |
 | Fechar a janela sem salvar | Corrigido e verificado por Alt+F4 real: zero commits no fechamento |
 | Checkpoint coberto por preto antes do commit | Verificado por leitura do frame apresentado |
 | SQLite | WAL, synchronous=NORMAL (1), estado anterior preservado após fechar |

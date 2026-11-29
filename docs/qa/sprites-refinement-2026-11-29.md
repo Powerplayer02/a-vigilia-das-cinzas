@@ -1,5 +1,10 @@
 # 7.1 — sprites refinados e estados visuais
 
+Registro da entrega da arte. O protocolo foi posteriormente ampliado para
+300 s×3 por condição e todas as247 regiões; as primeiras tentativas perderam
+foco. [Estado atual da medição](sprite-region-gate-2026-11-29.md).
+O texto abaixo preserva o plano e o estado da entrega inicial.
+
 Implementação pronta para revisão. **A comparação de desempenho do lote
 ainda não foi executada**: o usuário escolheu finalizar código/documentação
 e medir depois. A7.0 foi encerrada por
