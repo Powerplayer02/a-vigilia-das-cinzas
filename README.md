@@ -11,9 +11,13 @@ atual: delta livre+0,139 ms, cap59,99 FPS. O alvo histórico continua aberto.
 A comparação depois da UI foi medida e reprovou no p95: +1,328 ms, acima de
 1 ms. O cap60 passou e o estresse com2.000 partículas/oito rótulos ficou sem
 frames acima de50 ms. Nenhum aceite gráfico integral. A7.0 está em investigação:
-comparação escolhida contra a fase5 controlada, diagnóstico preparado e
-nova medição adiada; sprites/UI da7.1 ainda bloqueados.
-As ferramentas e os gates da7.0 têm907 testes locais aprovados.
+comparação contra a fase5 controlada,12 capturas exclusivas executadas e
+causa ainda não isolada; sprites/UI da7.1 continuam bloqueados.
+As mudanças de texto são reais e quase iguais nas duas fases; o aparente
+ganho sem tremor não se repetiu de forma consistente.
+908 testes locais passaram, incluindo a correção de uma borda nos contadores
+por rótulo; os dados originais das capturas foram preservados.
+[Resultados das12 capturas](docs/qa/polish-7.0-ablations-2026-11-29.md) ·
 [Preparo e critérios da7.0](docs/qa/polish-7.0-2026-11-29.md) ·
 [Onboarding e limites](docs/qa/onboarding-2026-11-29.md) ·
 [Otimização e medições anteriores à UI](docs/qa/particles-prefix-2026-11-28.md).

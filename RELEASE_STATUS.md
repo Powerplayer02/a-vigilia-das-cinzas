@@ -5,9 +5,12 @@ revisão,882 testes locais e48 verificações nativas. A correção separada de
 partículas passou no controle comparável (+0,139 ms;59,99 FPS cap60).
 O alvo histórico e o p95 pós-UI permanecem reprovados (+1,328 ms contra1 ms);
 cap60 e estresse120 s passaram. Release não certificada. A7.0 prepara o
-diagnóstico do p95 contra a fase5 controlada; medição exclusiva adiada pelo
-usuário, sem recuperação declarada e sem iniciar7.1.
-Preparo da7.0:907 testes locais aprovados; nenhuma alteração em produção.
+diagnóstico do p95 contra a fase5 controlada:12 capturas exclusivas de30 s
+executadas, sem causa confirmada, sem recuperação declarada e sem iniciar7.1.
+O aparente ganho sem tremor não se repetiu consistentemente; o texto tem
+carga quase igual nas duas fases. Nenhuma alteração no jogo em produção.
+908 testes locais passaram, incluindo a borda corrigida na contagem diagnóstica.
+[Resultados das12 capturas](docs/qa/polish-7.0-ablations-2026-11-29.md).
 [Referência e preparo da7.0](docs/qa/polish-7.0-2026-11-29.md).
 Avaliação humana e comparação ON/OFF dos
 chefes permanecem pendentes. As seções antigas preservam a cronologia.
@@ -15,7 +18,7 @@ chefes permanecem pendentes. As seções antigas preservam a cronologia.
 
 | Verificação | Estado |
 | --- | --- |
-| Testes locais de regras e contratos | 882 passaram no Windows; os 830 da otimização anterior preservados |
+| Testes locais de regras e contratos | 908 passaram no Windows; os882 da fase6 preservados, incluindo26 novos de diagnóstico/gates |
 | Fechar a janela sem salvar | Corrigido e verificado por Alt+F4 real: zero commits no fechamento |
 | Checkpoint coberto por preto antes do commit | Verificado por leitura do frame apresentado |
 | SQLite | WAL, synchronous=NORMAL (1), estado anterior preservado após fechar |

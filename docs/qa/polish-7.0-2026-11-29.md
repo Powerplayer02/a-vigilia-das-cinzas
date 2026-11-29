@@ -1,5 +1,10 @@
 # 7.0 — referência corrigida e diagnóstico preparado
 
+Registro da entrega anterior de preparo. O estado atual e as12 capturas
+exclusivas executadas estão no
+[relatório de ablações](polish-7.0-ablations-2026-11-29.md).
+Os resultados abaixo preservam o contexto e as limitações daquela entrega.
+
 Estado: investigação em andamento; **p95 ainda não recuperado**. A rodada
 gráfica exclusiva foi adiada pelo usuário. Nenhum sprite, menu ou recurso da
 7.1/7.2 foi acrescentado e nenhum código de produção em `src/` foi alterado.

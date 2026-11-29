@@ -66,3 +66,15 @@ def test_close_restores_callbacks_and_same_text_does_not_count_as_a_change():
     r=d.report();d.close()
     assert r['totals']['text_requests']==1 and r['totals']['text_changes']==0
     assert len(gc.callbacks)==callbacks and g.frame is original
+
+
+def test_per_label_counts_exclude_partial_warmup_and_unrendered_final_updates():
+    d,g,now,task=make()
+    try:
+        d.begin();d.backend.text('hud.tip.text','partial');d.interval(.1)
+        g.frame();d.before_render(task);d.after_render(task);d.interval(.01)
+        d.backend.text('hud.tip.text','not yet rendered')
+        report=d.report()
+        assert report['text_changes_by_key']=={'hud.tip.text':1}
+        assert sum(report['text_changes_by_key'].values())==report['totals']['text_changes']==1
+    finally:d.close()

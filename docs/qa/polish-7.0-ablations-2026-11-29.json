@@ -1,0 +1,1824 @@
+{
+  "date": "2026-11-29",
+  "phase": "7.0",
+  "status": "diagnosis_in_progress",
+  "causal_attribution": "not_confirmed",
+  "source_at_capture": "ff72c3625ce2e2c15a76d5e11c8e158505063981",
+  "production_hud_tick_ast_identical_to_phase5": true,
+  "exclusive_sessions_authorized": true,
+  "competitor_game_closed_before_each_session": true,
+  "rounds": {
+    "diagnostic-round-01": {
+      "reference": {
+        "commit": "97ac4ae09cd0939484a9ba6bf361331c488a08b6",
+        "normalized_source_data_sha256": "a2690e89e41dacaf69a866bdb30fa8ebd2d730c9166b91e2b327c8173400fdc0",
+        "files": 126,
+        "scope": "Tracked src/data/main.py; generated assets and harness are not included"
+      },
+      "cases": [
+        {
+          "case": "phase5-tail",
+          "raw_path": "artifacts/polish-7.0-2026-11-29/diagnostic-round-01/phase5-tail.json",
+          "sha256": "18b0c36a265a2098067ef5376da33dace45d0f520a069f43b033572eed0210c2",
+          "median_frame_ms": 10.4662,
+          "p95_frame_ms": 17.4838,
+          "max_frame_ms": 44.971,
+          "frames": 2659,
+          "seconds": 30.011,
+          "source_build_id": "cb51531243fafd49",
+          "benchmark_seed": 37,
+          "window_type": "onscreen",
+          "eligible_fps_baseline": false,
+          "valid_sample": true,
+          "minimized_frames": 0,
+          "unfocused_frames": 0,
+          "text_changes_aligned": 1171.0,
+          "text_requests_aligned": 1171.0,
+          "text_changes_by_key_including_uncommitted_end_frame": {
+            "hud.hp_text": 455,
+            "hud.message": 318,
+            "hud.stamina_text": 390,
+            "hud.statuses": 8
+          },
+          "text_count_boundary_difference": 0.0,
+          "wall_scopes": {
+            "game_ms": {
+              "all": {
+                "frames": 2658,
+                "median_ms": 4.9980499998127925,
+                "p95_ms": 8.631400000012945,
+                "max_ms": 22.398400000383845
+              },
+              "tail": {
+                "frames": 133,
+                "median_ms": 9.578899999723944,
+                "p95_ms": 17.98880000023928,
+                "max_ms": 22.398400000383845
+              }
+            },
+            "render_ms": {
+              "all": {
+                "frames": 2658,
+                "median_ms": 3.9373999998133513,
+                "p95_ms": 8.535300000403367,
+                "max_ms": 32.620500000120956
+              },
+              "tail": {
+                "frames": 133,
+                "median_ms": 8.9401999994152,
+                "p95_ms": 15.393599999697472,
+                "max_ms": 32.620500000120956
+              }
+            },
+            "ui_ms": {
+              "all": {
+                "frames": 2658,
+                "median_ms": 0.015299999176932033,
+                "p95_ms": 0.034499999856052455,
+                "max_ms": 1.2096999998902902
+              },
+              "tail": {
+                "frames": 133,
+                "median_ms": 0.023299999156733975,
+                "p95_ms": 0.07610000011482043,
+                "max_ms": 0.13419999959296547
+              }
+            },
+            "hud_ms": {
+              "all": {
+                "frames": 2658,
+                "median_ms": 0.09669999963080045,
+                "p95_ms": 0.2289000003656838,
+                "max_ms": 1.0830999999598134
+              },
+              "tail": {
+                "frames": 133,
+                "median_ms": 0.16330000016751,
+                "p95_ms": 0.41729999975359533,
+                "max_ms": 1.0830999999598134
+              }
+            },
+            "polish_ms": {
+              "all": {
+                "frames": 2658,
+                "median_ms": 0.0022999993234407157,
+                "p95_ms": 0.00670000008540228,
+                "max_ms": 0.6063000000722241
+              },
+              "tail": {
+                "frames": 133,
+                "median_ms": 0.0038000007407390513,
+                "p95_ms": 0.010200000360782724,
+                "max_ms": 0.10149999980058055
+              }
+            },
+            "hints_ms": {
+              "all": {
+                "frames": 2658,
+                "median_ms": 0.0,
+                "p95_ms": 0.0,
+                "max_ms": 0.0
+              },
+              "tail": {
+                "frames": 133,
+                "median_ms": 0.0,
+                "p95_ms": 0.0,
+                "max_ms": 0.0
+              }
+            },
+            "fixed_ms": {
+              "all": {
+                "frames": 2658,
+                "median_ms": 2.0674499996857776,
+                "p95_ms": 3.542600000400853,
+                "max_ms": 14.827500000137661
+              },
+              "tail": {
+                "frames": 133,
+                "median_ms": 3.5467999996399158,
+                "p95_ms": 10.84649999938847,
+                "max_ms": 14.827500000137661
+              }
+            },
+            "gc_ms": {
+              "all": {
+                "frames": 2658,
+                "median_ms": 0.0,
+                "p95_ms": 0.0,
+                "max_ms": 0.17840000055002747
+              },
+              "tail": {
+                "frames": 133,
+                "median_ms": 0.0,
+                "p95_ms": 0.0,
+                "max_ms": 0.0
+              }
+            }
+          },
+          "font_pages": [
+            5.0
+          ],
+          "gc_total_ms": 0.6349000004775007,
+          "gc_tail_share": 0.0,
+          "fixed2_tail_share": 0.24060150375939848
+        },
+        {
+          "case": "phase6-tail",
+          "raw_path": "artifacts/polish-7.0-2026-11-29/diagnostic-round-01/phase6-tail.json",
+          "sha256": "40dc0544e716daffd2ac214f5c825404c35edc4f6f88bf08f7d7e327bda11633",
+          "median_frame_ms": 11.03345,
+          "p95_frame_ms": 16.772,
+          "max_frame_ms": 44.861,
+          "frames": 2842,
+          "seconds": 30.0,
+          "source_build_id": "052102ac750f3e3c",
+          "benchmark_seed": 37,
+          "window_type": "onscreen",
+          "eligible_fps_baseline": false,
+          "valid_sample": true,
+          "minimized_frames": 0,
+          "unfocused_frames": 0,
+          "text_changes_aligned": 1173.0,
+          "text_requests_aligned": 1173.0,
+          "text_changes_by_key_including_uncommitted_end_frame": {
+            "hud.hp_text": 456,
+            "hud.message": 319,
+            "hud.stamina_text": 390,
+            "hud.tip.text": 1,
+            "hud.statuses": 9
+          },
+          "text_count_boundary_difference": 2.0,
+          "wall_scopes": {
+            "game_ms": {
+              "all": {
+                "frames": 2841,
+                "median_ms": 5.2080000004934845,
+                "p95_ms": 8.769900000515918,
+                "max_ms": 24.491999999554537
+              },
+              "tail": {
+                "frames": 143,
+                "median_ms": 9.615200000553159,
+                "p95_ms": 17.281899999943562,
+                "max_ms": 24.491999999554537
+              }
+            },
+            "render_ms": {
+              "all": {
+                "frames": 2841,
+                "median_ms": 3.7288000003172783,
+                "p95_ms": 6.846699999186967,
+                "max_ms": 22.645600000032573
+              },
+              "tail": {
+                "frames": 143,
+                "median_ms": 7.917599999927916,
+                "p95_ms": 12.524300000222865,
+                "max_ms": 22.645600000032573
+              }
+            },
+            "ui_ms": {
+              "all": {
+                "frames": 2841,
+                "median_ms": 0.014800000826653559,
+                "p95_ms": 0.039000000469968654,
+                "max_ms": 0.14419999934034422
+              },
+              "tail": {
+                "frames": 143,
+                "median_ms": 0.02370000038354192,
+                "p95_ms": 0.050099999498343095,
+                "max_ms": 0.07130000085453503
+              }
+            },
+            "hud_ms": {
+              "all": {
+                "frames": 2841,
+                "median_ms": 0.09359999967273325,
+                "p95_ms": 0.2345000002605957,
+                "max_ms": 0.6536000000778586
+              },
+              "tail": {
+                "frames": 143,
+                "median_ms": 0.17500000012660166,
+                "p95_ms": 0.3821000000243657,
+                "max_ms": 0.6536000000778586
+              }
+            },
+            "polish_ms": {
+              "all": {
+                "frames": 2841,
+                "median_ms": 0.01340000017080456,
+                "p95_ms": 0.04830000034417026,
+                "max_ms": 0.18990000080520986
+              },
+              "tail": {
+                "frames": 143,
+                "median_ms": 0.03670000023703324,
+                "p95_ms": 0.11410000024625333,
+                "max_ms": 0.15449999955308158
+              }
+            },
+            "hints_ms": {
+              "all": {
+                "frames": 2841,
+                "median_ms": 0.017600000319362152,
+                "p95_ms": 0.034300000152143184,
+                "max_ms": 0.16419999974459643
+              },
+              "tail": {
+                "frames": 143,
+                "median_ms": 0.025600000299164094,
+                "p95_ms": 0.050099999498343095,
+                "max_ms": 0.062400000388151966
+              }
+            },
+            "fixed_ms": {
+              "all": {
+                "frames": 2841,
+                "median_ms": 1.9450999998298357,
+                "p95_ms": 4.3126000000484055,
+                "max_ms": 16.139899999870977
+              },
+              "tail": {
+                "frames": 143,
+                "median_ms": 4.2864999995799735,
+                "p95_ms": 10.416300000542833,
+                "max_ms": 16.139899999870977
+              }
+            },
+            "gc_ms": {
+              "all": {
+                "frames": 2841,
+                "median_ms": 0.0,
+                "p95_ms": 0.0,
+                "max_ms": 0.11850000009872019
+              },
+              "tail": {
+                "frames": 143,
+                "median_ms": 0.0,
+                "p95_ms": 0.0,
+                "max_ms": 0.08690000049682567
+              }
+            }
+          },
+          "font_pages": [
+            5.0
+          ],
+          "gc_total_ms": 0.5370999997467152,
+          "gc_tail_share": 0.006993006993006993,
+          "fixed2_tail_share": 0.21678321678321677
+        },
+        {
+          "case": "phase6-no-flash",
+          "raw_path": "artifacts/polish-7.0-2026-11-29/diagnostic-round-01/phase6-no-flash.json",
+          "sha256": "d5fe62fff9b571e7a74bdf1ec21862b54447b4d64fb2fee88867e14d1cf42679",
+          "median_frame_ms": 10.8979,
+          "p95_frame_ms": 20.4901,
+          "max_frame_ms": 44.763,
+          "frames": 2614,
+          "seconds": 30.004,
+          "source_build_id": "052102ac750f3e3c",
+          "benchmark_seed": 37,
+          "window_type": "onscreen",
+          "eligible_fps_baseline": false,
+          "valid_sample": true,
+          "minimized_frames": 0,
+          "unfocused_frames": 0,
+          "text_changes_aligned": 1167.0,
+          "text_requests_aligned": 1167.0,
+          "text_changes_by_key_including_uncommitted_end_frame": {
+            "hud.hp_text": 454,
+            "hud.message": 319,
+            "hud.stamina_text": 386,
+            "hud.tip.text": 1,
+            "hud.statuses": 9
+          },
+          "text_count_boundary_difference": 2.0,
+          "wall_scopes": {
+            "game_ms": {
+              "all": {
+                "frames": 2613,
+                "median_ms": 5.544399999962479,
+                "p95_ms": 9.66359999983979,
+                "max_ms": 24.231200000031095
+              },
+              "tail": {
+                "frames": 131,
+                "median_ms": 11.374400000022433,
+                "p95_ms": 20.659499999965192,
+                "max_ms": 24.231200000031095
+              }
+            },
+            "render_ms": {
+              "all": {
+                "frames": 2613,
+                "median_ms": 4.047000000355183,
+                "p95_ms": 8.957700000792101,
+                "max_ms": 20.242100000359642
+              },
+              "tail": {
+                "frames": 131,
+                "median_ms": 9.759500000654953,
+                "p95_ms": 15.571400000226276,
+                "max_ms": 20.242100000359642
+              }
+            },
+            "ui_ms": {
+              "all": {
+                "frames": 2613,
+                "median_ms": 0.0152000002344721,
+                "p95_ms": 0.03219999962311704,
+                "max_ms": 1.0199000007560244
+              },
+              "tail": {
+                "frames": 131,
+                "median_ms": 0.026400000024295878,
+                "p95_ms": 0.07279999954334926,
+                "max_ms": 1.0199000007560244
+              }
+            },
+            "hud_ms": {
+              "all": {
+                "frames": 2613,
+                "median_ms": 0.09410000075149583,
+                "p95_ms": 0.1840999993873993,
+                "max_ms": 2.0932999996148283
+              },
+              "tail": {
+                "frames": 131,
+                "median_ms": 0.17459999980928842,
+                "p95_ms": 0.418599999647995,
+                "max_ms": 1.2590999995154561
+              }
+            },
+            "polish_ms": {
+              "all": {
+                "frames": 2613,
+                "median_ms": 0.002599999788799323,
+                "p95_ms": 0.02719999974942766,
+                "max_ms": 0.14590000046155183
+              },
+              "tail": {
+                "frames": 131,
+                "median_ms": 0.01049999991664663,
+                "p95_ms": 0.05200000032345997,
+                "max_ms": 0.09479999971517827
+              }
+            },
+            "hints_ms": {
+              "all": {
+                "frames": 2613,
+                "median_ms": 0.017800000023271423,
+                "p95_ms": 0.03119999928458128,
+                "max_ms": 0.335800000357267
+              },
+              "tail": {
+                "frames": 131,
+                "median_ms": 0.026599999728205148,
+                "p95_ms": 0.05739999960496789,
+                "max_ms": 0.16659999982948648
+              }
+            },
+            "fixed_ms": {
+              "all": {
+                "frames": 2613,
+                "median_ms": 2.2910999996383907,
+                "p95_ms": 4.654400000617898,
+                "max_ms": 14.949199998227414
+              },
+              "tail": {
+                "frames": 131,
+                "median_ms": 5.377800000132993,
+                "p95_ms": 12.202300000353716,
+                "max_ms": 14.949199998227414
+              }
+            },
+            "gc_ms": {
+              "all": {
+                "frames": 2613,
+                "median_ms": 0.0,
+                "p95_ms": 0.0,
+                "max_ms": 1.681099999586877
+              },
+              "tail": {
+                "frames": 131,
+                "median_ms": 0.0,
+                "p95_ms": 0.0,
+                "max_ms": 1.681099999586877
+              }
+            }
+          },
+          "font_pages": [
+            5.0
+          ],
+          "gc_total_ms": 2.4008999980651424,
+          "gc_tail_share": 0.030534351145038167,
+          "fixed2_tail_share": 0.4580152671755725
+        },
+        {
+          "case": "phase6-no-shake",
+          "raw_path": "artifacts/polish-7.0-2026-11-29/diagnostic-round-01/phase6-no-shake.json",
+          "sha256": "b3bc981251e9f8f3d861cf8b74665d133dfd6995a1b94e6e760e995cc1d6b304",
+          "median_frame_ms": 9.80335,
+          "p95_frame_ms": 14.9913,
+          "max_frame_ms": 46.826,
+          "frames": 3192,
+          "seconds": 30.011,
+          "source_build_id": "052102ac750f3e3c",
+          "benchmark_seed": 37,
+          "window_type": "onscreen",
+          "eligible_fps_baseline": false,
+          "valid_sample": true,
+          "minimized_frames": 0,
+          "unfocused_frames": 0,
+          "text_changes_aligned": 1178.0,
+          "text_requests_aligned": 1178.0,
+          "text_changes_by_key_including_uncommitted_end_frame": {
+            "hud.hp_text": 456,
+            "hud.message": 318,
+            "hud.stamina_text": 394,
+            "hud.tip.text": 1,
+            "hud.statuses": 9
+          },
+          "text_count_boundary_difference": 0.0,
+          "wall_scopes": {
+            "game_ms": {
+              "all": {
+                "frames": 3191,
+                "median_ms": 4.834500000470143,
+                "p95_ms": 8.085000000392029,
+                "max_ms": 20.23410000037984
+              },
+              "tail": {
+                "frames": 160,
+                "median_ms": 8.481200000005629,
+                "p95_ms": 15.482899999369693,
+                "max_ms": 20.23410000037984
+              }
+            },
+            "render_ms": {
+              "all": {
+                "frames": 3191,
+                "median_ms": 3.4326999993936624,
+                "p95_ms": 5.81770000007964,
+                "max_ms": 23.657400000047346
+              },
+              "tail": {
+                "frames": 160,
+                "median_ms": 6.430800000543968,
+                "p95_ms": 12.22579999921436,
+                "max_ms": 23.657400000047346
+              }
+            },
+            "ui_ms": {
+              "all": {
+                "frames": 3191,
+                "median_ms": 0.013500000022759195,
+                "p95_ms": 0.027999999474559445,
+                "max_ms": 0.3065999999307678
+              },
+              "tail": {
+                "frames": 160,
+                "median_ms": 0.01945000030900701,
+                "p95_ms": 0.04840000019612489,
+                "max_ms": 0.09720000070956303
+              }
+            },
+            "hud_ms": {
+              "all": {
+                "frames": 3191,
+                "median_ms": 0.0881000005392707,
+                "p95_ms": 0.18499999987398041,
+                "max_ms": 0.6177000004754518
+              },
+              "tail": {
+                "frames": 160,
+                "median_ms": 0.14259999989008065,
+                "p95_ms": 0.3152999997837469,
+                "max_ms": 0.5561999996643863
+              }
+            },
+            "polish_ms": {
+              "all": {
+                "frames": 3191,
+                "median_ms": 0.011000000085914508,
+                "p95_ms": 0.02880000010918593,
+                "max_ms": 0.26369999977760017
+              },
+              "tail": {
+                "frames": 160,
+                "median_ms": 0.017750000097294105,
+                "p95_ms": 0.04600000011123484,
+                "max_ms": 0.06639999992330559
+              }
+            },
+            "hints_ms": {
+              "all": {
+                "frames": 3191,
+                "median_ms": 0.01650000012887176,
+                "p95_ms": 0.028700000257231295,
+                "max_ms": 0.6432999998651212
+              },
+              "tail": {
+                "frames": 160,
+                "median_ms": 0.01895000013973913,
+                "p95_ms": 0.04330000047048088,
+                "max_ms": 0.6432999998651212
+              }
+            },
+            "fixed_ms": {
+              "all": {
+                "frames": 3191,
+                "median_ms": 1.8532000003688154,
+                "p95_ms": 3.8425000002462184,
+                "max_ms": 12.1794000006048
+              },
+              "tail": {
+                "frames": 160,
+                "median_ms": 3.617249999933847,
+                "p95_ms": 9.518099998786056,
+                "max_ms": 12.1794000006048
+              }
+            },
+            "gc_ms": {
+              "all": {
+                "frames": 3191,
+                "median_ms": 0.0,
+                "p95_ms": 0.0,
+                "max_ms": 0.18700000055105193
+              },
+              "tail": {
+                "frames": 160,
+                "median_ms": 0.0,
+                "p95_ms": 0.0,
+                "max_ms": 0.0
+              }
+            }
+          },
+          "font_pages": [
+            5.0
+          ],
+          "gc_total_ms": 0.8071000011113938,
+          "gc_tail_share": 0.0,
+          "fixed2_tail_share": 0.15
+        },
+        {
+          "case": "phase6-no-hints",
+          "raw_path": "artifacts/polish-7.0-2026-11-29/diagnostic-round-01/phase6-no-hints.json",
+          "sha256": "5f440e1306af1a8368eefb0d939b0857e34742f8908144a54c879229d0500c02",
+          "median_frame_ms": 10.5142,
+          "p95_frame_ms": 18.7006,
+          "max_frame_ms": 47.902,
+          "frames": 2774,
+          "seconds": 30.009,
+          "source_build_id": "052102ac750f3e3c",
+          "benchmark_seed": 37,
+          "window_type": "onscreen",
+          "eligible_fps_baseline": false,
+          "valid_sample": true,
+          "minimized_frames": 0,
+          "unfocused_frames": 0,
+          "text_changes_aligned": 1176.0,
+          "text_requests_aligned": 1176.0,
+          "text_changes_by_key_including_uncommitted_end_frame": {
+            "hud.hp_text": 456,
+            "hud.message": 322,
+            "hud.stamina_text": 391,
+            "hud.statuses": 9
+          },
+          "text_count_boundary_difference": 2.0,
+          "wall_scopes": {
+            "game_ms": {
+              "all": {
+                "frames": 2773,
+                "median_ms": 4.956799999490613,
+                "p95_ms": 9.239500000148837,
+                "max_ms": 24.975399999675574
+              },
+              "tail": {
+                "frames": 139,
+                "median_ms": 10.686000000532658,
+                "p95_ms": 18.019600000116043,
+                "max_ms": 24.975399999675574
+              }
+            },
+            "render_ms": {
+              "all": {
+                "frames": 2773,
+                "median_ms": 3.9305999998759944,
+                "p95_ms": 7.756500000141386,
+                "max_ms": 23.39029999984632
+              },
+              "tail": {
+                "frames": 139,
+                "median_ms": 8.462600000711973,
+                "p95_ms": 15.543500000603672,
+                "max_ms": 23.39029999984632
+              }
+            },
+            "ui_ms": {
+              "all": {
+                "frames": 2773,
+                "median_ms": 0.014400000509340316,
+                "p95_ms": 0.03310000010969816,
+                "max_ms": 0.41650000002846355
+              },
+              "tail": {
+                "frames": 139,
+                "median_ms": 0.024899999516492244,
+                "p95_ms": 0.06289999964792514,
+                "max_ms": 0.09090000003197929
+              }
+            },
+            "hud_ms": {
+              "all": {
+                "frames": 2773,
+                "median_ms": 0.09410000075149583,
+                "p95_ms": 0.21209999977145344,
+                "max_ms": 3.435100000388047
+              },
+              "tail": {
+                "frames": 139,
+                "median_ms": 0.17969999953493243,
+                "p95_ms": 0.42329999996582046,
+                "max_ms": 3.435100000388047
+              }
+            },
+            "polish_ms": {
+              "all": {
+                "frames": 2773,
+                "median_ms": 0.014100000043981709,
+                "p95_ms": 0.04569999964587623,
+                "max_ms": 0.6972000001042034
+              },
+              "tail": {
+                "frames": 139,
+                "median_ms": 0.035600000046542846,
+                "p95_ms": 0.09589999990566866,
+                "max_ms": 0.2553999993324396
+              }
+            },
+            "hints_ms": {
+              "all": {
+                "frames": 2773,
+                "median_ms": 0.0034000004234258085,
+                "p95_ms": 0.006400000529538374,
+                "max_ms": 0.1914000004035188
+              },
+              "tail": {
+                "frames": 139,
+                "median_ms": 0.005100000635138713,
+                "p95_ms": 0.009700000191514846,
+                "max_ms": 0.022199999875738285
+              }
+            },
+            "fixed_ms": {
+              "all": {
+                "frames": 2773,
+                "median_ms": 2.0685999998022453,
+                "p95_ms": 3.8959000003160327,
+                "max_ms": 18.54390000062267
+              },
+              "tail": {
+                "frames": 139,
+                "median_ms": 4.713499999525084,
+                "p95_ms": 11.273799999798939,
+                "max_ms": 18.54390000062267
+              }
+            },
+            "gc_ms": {
+              "all": {
+                "frames": 2773,
+                "median_ms": 0.0,
+                "p95_ms": 0.0,
+                "max_ms": 0.1340000007985509
+              },
+              "tail": {
+                "frames": 139,
+                "median_ms": 0.0,
+                "p95_ms": 0.0,
+                "max_ms": 0.13189999936003005
+              }
+            }
+          },
+          "font_pages": [
+            5.0
+          ],
+          "gc_total_ms": 0.613000001067121,
+          "gc_tail_share": 0.007194244604316547,
+          "fixed2_tail_share": 0.302158273381295
+        },
+        {
+          "case": "phase6-no-feedback",
+          "raw_path": "artifacts/polish-7.0-2026-11-29/diagnostic-round-01/phase6-no-feedback.json",
+          "sha256": "4523ead9183a1af3c691592956abefebd5beced23b87f4c335cb5231122043f4",
+          "median_frame_ms": 8.9157,
+          "p95_frame_ms": 14.0702,
+          "max_frame_ms": 36.362,
+          "frames": 3379,
+          "seconds": 30.009,
+          "source_build_id": "052102ac750f3e3c",
+          "benchmark_seed": 37,
+          "window_type": "onscreen",
+          "eligible_fps_baseline": false,
+          "valid_sample": true,
+          "minimized_frames": 0,
+          "unfocused_frames": 0,
+          "text_changes_aligned": 1181.0,
+          "text_requests_aligned": 1181.0,
+          "text_changes_by_key_including_uncommitted_end_frame": {
+            "hud.hp_text": 459,
+            "hud.message": 321,
+            "hud.stamina_text": 394,
+            "hud.statuses": 9
+          },
+          "text_count_boundary_difference": 2.0,
+          "wall_scopes": {
+            "game_ms": {
+              "all": {
+                "frames": 3378,
+                "median_ms": 4.519350000009581,
+                "p95_ms": 7.136899999750312,
+                "max_ms": 22.29429999988497
+              },
+              "tail": {
+                "frames": 169,
+                "median_ms": 7.807099999808997,
+                "p95_ms": 14.899799999511742,
+                "max_ms": 22.29429999988497
+              }
+            },
+            "render_ms": {
+              "all": {
+                "frames": 3378,
+                "median_ms": 3.3685500002320623,
+                "p95_ms": 6.005600000207778,
+                "max_ms": 19.242100000155915
+              },
+              "tail": {
+                "frames": 169,
+                "median_ms": 6.927700000233017,
+                "p95_ms": 10.484000000360538,
+                "max_ms": 19.242100000155915
+              }
+            },
+            "ui_ms": {
+              "all": {
+                "frames": 3378,
+                "median_ms": 0.012599999536178075,
+                "p95_ms": 0.023899999177956488,
+                "max_ms": 0.13330000001587905
+              },
+              "tail": {
+                "frames": 169,
+                "median_ms": 0.019300000531075057,
+                "p95_ms": 0.0503999999637017,
+                "max_ms": 0.09790000058274018
+              }
+            },
+            "hud_ms": {
+              "all": {
+                "frames": 3378,
+                "median_ms": 0.08279999974547536,
+                "p95_ms": 0.15499999972234946,
+                "max_ms": 0.7021999999778927
+              },
+              "tail": {
+                "frames": 169,
+                "median_ms": 0.12820000029023504,
+                "p95_ms": 0.29629999971803045,
+                "max_ms": 0.7021999999778927
+              }
+            },
+            "polish_ms": {
+              "all": {
+                "frames": 3378,
+                "median_ms": 0.0018000000636675395,
+                "p95_ms": 0.0033999995139311068,
+                "max_ms": 0.08649999927001772
+              },
+              "tail": {
+                "frames": 169,
+                "median_ms": 0.0029000002541579306,
+                "p95_ms": 0.00830000044516055,
+                "max_ms": 0.019799999790848233
+              }
+            },
+            "hints_ms": {
+              "all": {
+                "frames": 3378,
+                "median_ms": 0.003000000106112566,
+                "p95_ms": 0.005200000487093348,
+                "max_ms": 0.2902999995058053
+              },
+              "tail": {
+                "frames": 169,
+                "median_ms": 0.0038999996831989847,
+                "p95_ms": 0.01049999991664663,
+                "max_ms": 0.0932000002649147
+              }
+            },
+            "fixed_ms": {
+              "all": {
+                "frames": 3378,
+                "median_ms": 1.898449999771401,
+                "p95_ms": 3.546900000401365,
+                "max_ms": 17.770499999642198
+              },
+              "tail": {
+                "frames": 169,
+                "median_ms": 3.472600000350212,
+                "p95_ms": 7.872199999837903,
+                "max_ms": 17.770499999642198
+              }
+            },
+            "gc_ms": {
+              "all": {
+                "frames": 3378,
+                "median_ms": 0.0,
+                "p95_ms": 0.0,
+                "max_ms": 0.14060000012250384
+              },
+              "tail": {
+                "frames": 169,
+                "median_ms": 0.0,
+                "p95_ms": 0.0,
+                "max_ms": 0.14060000012250384
+              }
+            }
+          },
+          "font_pages": [
+            5.0
+          ],
+          "gc_total_ms": 0.6247999999686726,
+          "gc_tail_share": 0.005917159763313609,
+          "fixed2_tail_share": 0.10650887573964497
+        }
+      ]
+    },
+    "diagnostic-repeat-01": {
+      "reference": {
+        "commit": "97ac4ae09cd0939484a9ba6bf361331c488a08b6",
+        "normalized_source_data_sha256": "a2690e89e41dacaf69a866bdb30fa8ebd2d730c9166b91e2b327c8173400fdc0",
+        "files": 126,
+        "scope": "Tracked src/data/main.py; generated assets and harness are not included"
+      },
+      "cases": [
+        {
+          "case": "phase5-start",
+          "raw_path": "artifacts/polish-7.0-2026-11-29/diagnostic-repeat-01/phase5-start.json",
+          "sha256": "c973003d242521cc58bcd13bbd2f19b091166fe55f315ee85b9da60fef8450dd",
+          "median_frame_ms": 10.2704,
+          "p95_frame_ms": 15.8389,
+          "max_frame_ms": 37.407,
+          "frames": 3036,
+          "seconds": 30.001,
+          "source_build_id": "cb51531243fafd49",
+          "benchmark_seed": 37,
+          "window_type": "onscreen",
+          "eligible_fps_baseline": false,
+          "valid_sample": true,
+          "minimized_frames": 0,
+          "unfocused_frames": 0,
+          "text_changes_aligned": 1177.0,
+          "text_requests_aligned": 1177.0,
+          "text_changes_by_key_including_uncommitted_end_frame": {
+            "hud.hp_text": 457,
+            "hud.message": 321,
+            "hud.stamina_text": 392,
+            "hud.statuses": 9
+          },
+          "text_count_boundary_difference": 2.0,
+          "wall_scopes": {
+            "game_ms": {
+              "all": {
+                "frames": 3035,
+                "median_ms": 4.687900000135414,
+                "p95_ms": 8.641700000225683,
+                "max_ms": 18.639599999914935
+              },
+              "tail": {
+                "frames": 152,
+                "median_ms": 8.880349999799364,
+                "p95_ms": 14.443199999732315,
+                "max_ms": 18.639599999914935
+              }
+            },
+            "render_ms": {
+              "all": {
+                "frames": 3035,
+                "median_ms": 3.5499000005074777,
+                "p95_ms": 6.12009999986185,
+                "max_ms": 16.473100000439445
+              },
+              "tail": {
+                "frames": 152,
+                "median_ms": 6.440350000502804,
+                "p95_ms": 12.551499999972293,
+                "max_ms": 16.473100000439445
+              }
+            },
+            "ui_ms": {
+              "all": {
+                "frames": 3035,
+                "median_ms": 0.014299999747890979,
+                "p95_ms": 0.03719999949680641,
+                "max_ms": 0.39370000013150275
+              },
+              "tail": {
+                "frames": 152,
+                "median_ms": 0.02319999975952669,
+                "p95_ms": 0.07619999996677507,
+                "max_ms": 0.11919999997189734
+              }
+            },
+            "hud_ms": {
+              "all": {
+                "frames": 3035,
+                "median_ms": 0.08780000007391209,
+                "p95_ms": 0.25099999947997276,
+                "max_ms": 0.903199999811477
+              },
+              "tail": {
+                "frames": 152,
+                "median_ms": 0.16200000027311035,
+                "p95_ms": 0.36890000046696514,
+                "max_ms": 0.903199999811477
+              }
+            },
+            "polish_ms": {
+              "all": {
+                "frames": 3035,
+                "median_ms": 0.0023000002329354174,
+                "p95_ms": 0.005500000042957254,
+                "max_ms": 0.12260000039532315
+              },
+              "tail": {
+                "frames": 152,
+                "median_ms": 0.003499999820633093,
+                "p95_ms": 0.009700000191514846,
+                "max_ms": 0.0411000000895001
+              }
+            },
+            "hints_ms": {
+              "all": {
+                "frames": 3035,
+                "median_ms": 0.0,
+                "p95_ms": 0.0,
+                "max_ms": 0.0
+              },
+              "tail": {
+                "frames": 152,
+                "median_ms": 0.0,
+                "p95_ms": 0.0,
+                "max_ms": 0.0
+              }
+            },
+            "fixed_ms": {
+              "all": {
+                "frames": 3035,
+                "median_ms": 1.8605000004754402,
+                "p95_ms": 3.926600000340841,
+                "max_ms": 11.600999999245687
+              },
+              "tail": {
+                "frames": 152,
+                "median_ms": 3.1479499998567917,
+                "p95_ms": 8.644100000310573,
+                "max_ms": 11.600999999245687
+              }
+            },
+            "gc_ms": {
+              "all": {
+                "frames": 3035,
+                "median_ms": 0.0,
+                "p95_ms": 0.0,
+                "max_ms": 0.1765000006344053
+              },
+              "tail": {
+                "frames": 152,
+                "median_ms": 0.0,
+                "p95_ms": 0.0,
+                "max_ms": 0.0
+              }
+            }
+          },
+          "font_pages": [
+            5.0
+          ],
+          "gc_total_ms": 0.5857000014657388,
+          "gc_tail_share": 0.0,
+          "fixed2_tail_share": 0.125
+        },
+        {
+          "case": "full-start",
+          "raw_path": "artifacts/polish-7.0-2026-11-29/diagnostic-repeat-01/full-start.json",
+          "sha256": "7b0a6da570fb2591e04bb761897e6273de9c41bcc7a20335d5d804620db6a78b",
+          "median_frame_ms": 10.0401,
+          "p95_frame_ms": 16.3955,
+          "max_frame_ms": 34.267,
+          "frames": 2890,
+          "seconds": 30.004,
+          "source_build_id": "052102ac750f3e3c",
+          "benchmark_seed": 37,
+          "window_type": "onscreen",
+          "eligible_fps_baseline": false,
+          "valid_sample": true,
+          "minimized_frames": 0,
+          "unfocused_frames": 0,
+          "text_changes_aligned": 1178.0,
+          "text_requests_aligned": 1178.0,
+          "text_changes_by_key_including_uncommitted_end_frame": {
+            "hud.hp_text": 458,
+            "hud.message": 321,
+            "hud.stamina_text": 391,
+            "hud.tip.text": 1,
+            "hud.statuses": 9
+          },
+          "text_count_boundary_difference": 2.0,
+          "wall_scopes": {
+            "game_ms": {
+              "all": {
+                "frames": 2889,
+                "median_ms": 4.991699999663979,
+                "p95_ms": 8.046900000408641,
+                "max_ms": 18.498199999157805
+              },
+              "tail": {
+                "frames": 145,
+                "median_ms": 8.268300000054296,
+                "p95_ms": 14.041999999790278,
+                "max_ms": 18.498199999157805
+              }
+            },
+            "render_ms": {
+              "all": {
+                "frames": 2889,
+                "median_ms": 3.8151999997353414,
+                "p95_ms": 7.357299999966926,
+                "max_ms": 17.919099999744503
+              },
+              "tail": {
+                "frames": 145,
+                "median_ms": 8.040699999583012,
+                "p95_ms": 13.616099999126163,
+                "max_ms": 17.919099999744503
+              }
+            },
+            "ui_ms": {
+              "all": {
+                "frames": 2889,
+                "median_ms": 0.013800000488117803,
+                "p95_ms": 0.027600000066740904,
+                "max_ms": 0.3262999998696614
+              },
+              "tail": {
+                "frames": 145,
+                "median_ms": 0.02069999936793465,
+                "p95_ms": 0.07730000015726546,
+                "max_ms": 0.17579999985173345
+              }
+            },
+            "hud_ms": {
+              "all": {
+                "frames": 2889,
+                "median_ms": 0.08789999992586672,
+                "p95_ms": 0.1914000004035188,
+                "max_ms": 0.8058000003074994
+              },
+              "tail": {
+                "frames": 145,
+                "median_ms": 0.14279999959398992,
+                "p95_ms": 0.3562000001693377,
+                "max_ms": 0.8058000003074994
+              }
+            },
+            "polish_ms": {
+              "all": {
+                "frames": 2889,
+                "median_ms": 0.01269999938813271,
+                "p95_ms": 0.036299999919719994,
+                "max_ms": 0.4787999996551662
+              },
+              "tail": {
+                "frames": 145,
+                "median_ms": 0.02880000010918593,
+                "p95_ms": 0.07300000015675323,
+                "max_ms": 0.14570000075764256
+              }
+            },
+            "hints_ms": {
+              "all": {
+                "frames": 2889,
+                "median_ms": 0.016399999367422424,
+                "p95_ms": 0.02679999943211442,
+                "max_ms": 0.3636999999798718
+              },
+              "tail": {
+                "frames": 145,
+                "median_ms": 0.018700000509852543,
+                "p95_ms": 0.04219999937049579,
+                "max_ms": 0.08280000020022271
+              }
+            },
+            "fixed_ms": {
+              "all": {
+                "frames": 2889,
+                "median_ms": 2.102800000102434,
+                "p95_ms": 3.9845000001150765,
+                "max_ms": 14.344800000799296
+              },
+              "tail": {
+                "frames": 145,
+                "median_ms": 3.5247999994680868,
+                "p95_ms": 7.7018000001771725,
+                "max_ms": 14.344800000799296
+              }
+            },
+            "gc_ms": {
+              "all": {
+                "frames": 2889,
+                "median_ms": 0.0,
+                "p95_ms": 0.0,
+                "max_ms": 0.2558999995017075
+              },
+              "tail": {
+                "frames": 145,
+                "median_ms": 0.0,
+                "p95_ms": 0.0,
+                "max_ms": 0.0
+              }
+            }
+          },
+          "font_pages": [
+            5.0
+          ],
+          "gc_total_ms": 0.6917999980942113,
+          "gc_tail_share": 0.0,
+          "fixed2_tail_share": 0.13793103448275862
+        },
+        {
+          "case": "no-shake-first",
+          "raw_path": "artifacts/polish-7.0-2026-11-29/diagnostic-repeat-01/no-shake-first.json",
+          "sha256": "196cd6de5e592ce17e7b1eb36d015305779b733f4927eb341ce9d1ae33d3363f",
+          "median_frame_ms": 10.08615,
+          "p95_frame_ms": 15.6934,
+          "max_frame_ms": 52.99,
+          "frames": 3022,
+          "seconds": 30.006,
+          "source_build_id": "052102ac750f3e3c",
+          "benchmark_seed": 37,
+          "window_type": "onscreen",
+          "eligible_fps_baseline": false,
+          "valid_sample": true,
+          "minimized_frames": 0,
+          "unfocused_frames": 0,
+          "text_changes_aligned": 1177.0,
+          "text_requests_aligned": 1177.0,
+          "text_changes_by_key_including_uncommitted_end_frame": {
+            "hud.hp_text": 456,
+            "hud.message": 320,
+            "hud.stamina_text": 393,
+            "hud.tip.text": 1,
+            "hud.statuses": 9
+          },
+          "text_count_boundary_difference": 2.0,
+          "wall_scopes": {
+            "game_ms": {
+              "all": {
+                "frames": 3021,
+                "median_ms": 5.185700000765792,
+                "p95_ms": 8.418999999776133,
+                "max_ms": 22.761799999898358
+              },
+              "tail": {
+                "frames": 152,
+                "median_ms": 8.790500000031898,
+                "p95_ms": 14.795899999626272,
+                "max_ms": 22.761799999898358
+              }
+            },
+            "render_ms": {
+              "all": {
+                "frames": 3021,
+                "median_ms": 3.654099999948812,
+                "p95_ms": 6.676599999991595,
+                "max_ms": 25.26560000023892
+              },
+              "tail": {
+                "frames": 152,
+                "median_ms": 7.305350000024191,
+                "p95_ms": 12.552099999993516,
+                "max_ms": 25.26560000023892
+              }
+            },
+            "ui_ms": {
+              "all": {
+                "frames": 3021,
+                "median_ms": 0.013399999261309858,
+                "p95_ms": 0.02390000008745119,
+                "max_ms": 0.14709999959450215
+              },
+              "tail": {
+                "frames": 152,
+                "median_ms": 0.01945000030900701,
+                "p95_ms": 0.057499999456922524,
+                "max_ms": 0.14709999959450215
+              }
+            },
+            "hud_ms": {
+              "all": {
+                "frames": 3021,
+                "median_ms": 0.08650000017951243,
+                "p95_ms": 0.14899999951012433,
+                "max_ms": 0.9750999997777399
+              },
+              "tail": {
+                "frames": 152,
+                "median_ms": 0.1365499997518782,
+                "p95_ms": 0.4754999999931897,
+                "max_ms": 0.9750999997777399
+              }
+            },
+            "polish_ms": {
+              "all": {
+                "frames": 3021,
+                "median_ms": 0.012000000424450263,
+                "p95_ms": 0.030899999728717376,
+                "max_ms": 0.28589999965333845
+              },
+              "tail": {
+                "frames": 152,
+                "median_ms": 0.017350000234728213,
+                "p95_ms": 0.05359999977372354,
+                "max_ms": 0.07329999971261714
+              }
+            },
+            "hints_ms": {
+              "all": {
+                "frames": 3021,
+                "median_ms": 0.017700000171316788,
+                "p95_ms": 0.032300000384566374,
+                "max_ms": 0.31320000016421545
+              },
+              "tail": {
+                "frames": 152,
+                "median_ms": 0.020500000118772732,
+                "p95_ms": 0.05249999958323315,
+                "max_ms": 0.1320000001214794
+              }
+            },
+            "fixed_ms": {
+              "all": {
+                "frames": 3021,
+                "median_ms": 2.0755999994435115,
+                "p95_ms": 4.184700000223529,
+                "max_ms": 17.77559999936784
+              },
+              "tail": {
+                "frames": 152,
+                "median_ms": 3.7558499998340267,
+                "p95_ms": 8.907900000849622,
+                "max_ms": 17.77559999936784
+              }
+            },
+            "gc_ms": {
+              "all": {
+                "frames": 3021,
+                "median_ms": 0.0,
+                "p95_ms": 0.0,
+                "max_ms": 0.17759999991540099
+              },
+              "tail": {
+                "frames": 152,
+                "median_ms": 0.0,
+                "p95_ms": 0.0,
+                "max_ms": 0.0
+              }
+            }
+          },
+          "font_pages": [
+            5.0
+          ],
+          "gc_total_ms": 0.7003999990047305,
+          "gc_tail_share": 0.0,
+          "fixed2_tail_share": 0.15789473684210525
+        },
+        {
+          "case": "no-shake-second",
+          "raw_path": "artifacts/polish-7.0-2026-11-29/diagnostic-repeat-01/no-shake-second.json",
+          "sha256": "70cb98cce310fda620a324181b58791a9a262cd3d504e26881bb87146e07397e",
+          "median_frame_ms": 9.9825,
+          "p95_frame_ms": 15.8316,
+          "max_frame_ms": 32.638,
+          "frames": 3051,
+          "seconds": 30.008,
+          "source_build_id": "052102ac750f3e3c",
+          "benchmark_seed": 37,
+          "window_type": "onscreen",
+          "eligible_fps_baseline": false,
+          "valid_sample": true,
+          "minimized_frames": 0,
+          "unfocused_frames": 0,
+          "text_changes_aligned": 1180.0,
+          "text_requests_aligned": 1180.0,
+          "text_changes_by_key_including_uncommitted_end_frame": {
+            "hud.hp_text": 458,
+            "hud.message": 320,
+            "hud.stamina_text": 392,
+            "hud.tip.text": 1,
+            "hud.statuses": 9
+          },
+          "text_count_boundary_difference": 0.0,
+          "wall_scopes": {
+            "game_ms": {
+              "all": {
+                "frames": 3050,
+                "median_ms": 4.494450000038341,
+                "p95_ms": 8.220699999583303,
+                "max_ms": 20.32580000013695
+              },
+              "tail": {
+                "frames": 153,
+                "median_ms": 8.673499999531487,
+                "p95_ms": 13.400700000602228,
+                "max_ms": 20.32580000013695
+              }
+            },
+            "render_ms": {
+              "all": {
+                "frames": 3050,
+                "median_ms": 3.706399999828136,
+                "p95_ms": 6.8620000001828885,
+                "max_ms": 18.142000000807457
+              },
+              "tail": {
+                "frames": 153,
+                "median_ms": 6.173099999614351,
+                "p95_ms": 11.034399999516609,
+                "max_ms": 18.142000000807457
+              }
+            },
+            "ui_ms": {
+              "all": {
+                "frames": 3050,
+                "median_ms": 0.013150000086170621,
+                "p95_ms": 0.03480000032141106,
+                "max_ms": 0.3416999998080428
+              },
+              "tail": {
+                "frames": 153,
+                "median_ms": 0.019799999790848233,
+                "p95_ms": 0.05450000026030466,
+                "max_ms": 0.3416999998080428
+              }
+            },
+            "hud_ms": {
+              "all": {
+                "frames": 3050,
+                "median_ms": 0.08759999946050812,
+                "p95_ms": 0.21710000055463752,
+                "max_ms": 0.7524000002376852
+              },
+              "tail": {
+                "frames": 153,
+                "median_ms": 0.1495000005888869,
+                "p95_ms": 0.42670000038924627,
+                "max_ms": 0.6008000000292668
+              }
+            },
+            "polish_ms": {
+              "all": {
+                "frames": 3050,
+                "median_ms": 0.011199999789823778,
+                "p95_ms": 0.02860000040527666,
+                "max_ms": 0.178799999957846
+              },
+              "tail": {
+                "frames": 153,
+                "median_ms": 0.015900000107649248,
+                "p95_ms": 0.05689999943570001,
+                "max_ms": 0.10059999931399943
+              }
+            },
+            "hints_ms": {
+              "all": {
+                "frames": 3050,
+                "median_ms": 0.016700000742275734,
+                "p95_ms": 0.02970000059576705,
+                "max_ms": 0.6490999994639424
+              },
+              "tail": {
+                "frames": 153,
+                "median_ms": 0.01720000000204891,
+                "p95_ms": 0.04979999994247919,
+                "max_ms": 0.6490999994639424
+              }
+            },
+            "fixed_ms": {
+              "all": {
+                "frames": 3050,
+                "median_ms": 1.8667999997887819,
+                "p95_ms": 3.2748000003266498,
+                "max_ms": 14.04640000055224
+              },
+              "tail": {
+                "frames": 153,
+                "median_ms": 3.0733000003237976,
+                "p95_ms": 7.134500000574917,
+                "max_ms": 14.04640000055224
+              }
+            },
+            "gc_ms": {
+              "all": {
+                "frames": 3050,
+                "median_ms": 0.0,
+                "p95_ms": 0.0,
+                "max_ms": 0.1706000002741348
+              },
+              "tail": {
+                "frames": 153,
+                "median_ms": 0.0,
+                "p95_ms": 0.0,
+                "max_ms": 0.0
+              }
+            }
+          },
+          "font_pages": [
+            5.0
+          ],
+          "gc_total_ms": 0.6008999989717267,
+          "gc_tail_share": 0.0,
+          "fixed2_tail_share": 0.08496732026143791
+        },
+        {
+          "case": "full-end",
+          "raw_path": "artifacts/polish-7.0-2026-11-29/diagnostic-repeat-01/full-end.json",
+          "sha256": "88550fa82da4cbbb5f46e73e624c244e2361f9b489b2837513627ee484a82401",
+          "median_frame_ms": 9.39015,
+          "p95_frame_ms": 15.8235,
+          "max_frame_ms": 36.805,
+          "frames": 3038,
+          "seconds": 30.007,
+          "source_build_id": "052102ac750f3e3c",
+          "benchmark_seed": 37,
+          "window_type": "onscreen",
+          "eligible_fps_baseline": false,
+          "valid_sample": true,
+          "minimized_frames": 0,
+          "unfocused_frames": 0,
+          "text_changes_aligned": 1183.0,
+          "text_requests_aligned": 1183.0,
+          "text_changes_by_key_including_uncommitted_end_frame": {
+            "hud.hp_text": 458,
+            "hud.message": 321,
+            "hud.stamina_text": 394,
+            "hud.tip.text": 1,
+            "hud.statuses": 9
+          },
+          "text_count_boundary_difference": 0.0,
+          "wall_scopes": {
+            "game_ms": {
+              "all": {
+                "frames": 3037,
+                "median_ms": 4.66729999970994,
+                "p95_ms": 6.756900000254973,
+                "max_ms": 20.54110000062792
+              },
+              "tail": {
+                "frames": 152,
+                "median_ms": 7.113900000149442,
+                "p95_ms": 12.224899999637273,
+                "max_ms": 20.54110000062792
+              }
+            },
+            "render_ms": {
+              "all": {
+                "frames": 3037,
+                "median_ms": 3.5698000001502805,
+                "p95_ms": 7.4772999996639555,
+                "max_ms": 16.21530000011262
+              },
+              "tail": {
+                "frames": 152,
+                "median_ms": 7.737199999610311,
+                "p95_ms": 10.968499999762571,
+                "max_ms": 16.21530000011262
+              }
+            },
+            "ui_ms": {
+              "all": {
+                "frames": 3037,
+                "median_ms": 0.013700000636163168,
+                "p95_ms": 0.027999999474559445,
+                "max_ms": 0.2887999999074964
+              },
+              "tail": {
+                "frames": 152,
+                "median_ms": 0.018400000044493936,
+                "p95_ms": 0.04940000053466065,
+                "max_ms": 0.0836000008348492
+              }
+            },
+            "hud_ms": {
+              "all": {
+                "frames": 3037,
+                "median_ms": 0.08919999982026638,
+                "p95_ms": 0.18389999968349002,
+                "max_ms": 1.037699999869801
+              },
+              "tail": {
+                "frames": 152,
+                "median_ms": 0.1262999999198655,
+                "p95_ms": 0.35339999976713443,
+                "max_ms": 1.037699999869801
+              }
+            },
+            "polish_ms": {
+              "all": {
+                "frames": 3037,
+                "median_ms": 0.012299999980314169,
+                "p95_ms": 0.039399999877787195,
+                "max_ms": 0.3588999998100917
+              },
+              "tail": {
+                "frames": 152,
+                "median_ms": 0.027150000278197695,
+                "p95_ms": 0.06850000045233173,
+                "max_ms": 0.20560000029945513
+              }
+            },
+            "hints_ms": {
+              "all": {
+                "frames": 3037,
+                "median_ms": 0.01539999993838137,
+                "p95_ms": 0.03099999958067201,
+                "max_ms": 0.1750999999785563
+              },
+              "tail": {
+                "frames": 152,
+                "median_ms": 0.017700000171316788,
+                "p95_ms": 0.03889999970851932,
+                "max_ms": 0.13409999974101083
+              }
+            },
+            "fixed_ms": {
+              "all": {
+                "frames": 3037,
+                "median_ms": 1.9421000006332179,
+                "p95_ms": 3.0702000003657304,
+                "max_ms": 10.529900000619818
+              },
+              "tail": {
+                "frames": 152,
+                "median_ms": 2.9448499999489286,
+                "p95_ms": 6.642899999860674,
+                "max_ms": 10.529900000619818
+              }
+            },
+            "gc_ms": {
+              "all": {
+                "frames": 3037,
+                "median_ms": 0.0,
+                "p95_ms": 0.0,
+                "max_ms": 0.13029999990976648
+              },
+              "tail": {
+                "frames": 152,
+                "median_ms": 0.0,
+                "p95_ms": 0.0,
+                "max_ms": 0.0
+              }
+            }
+          },
+          "font_pages": [
+            5.0
+          ],
+          "gc_total_ms": 0.5944000004092231,
+          "gc_tail_share": 0.0,
+          "fixed2_tail_share": 0.08552631578947369
+        },
+        {
+          "case": "phase5-end",
+          "raw_path": "artifacts/polish-7.0-2026-11-29/diagnostic-repeat-01/phase5-end.json",
+          "sha256": "8cc5a75b6b54ef358647d0b32005dd37a4443c6df63a4242ef7aee8f9532b6c3",
+          "median_frame_ms": 9.513,
+          "p95_frame_ms": 15.158,
+          "max_frame_ms": 45.964,
+          "frames": 3197,
+          "seconds": 30.005,
+          "source_build_id": "cb51531243fafd49",
+          "benchmark_seed": 37,
+          "window_type": "onscreen",
+          "eligible_fps_baseline": false,
+          "valid_sample": true,
+          "minimized_frames": 0,
+          "unfocused_frames": 0,
+          "text_changes_aligned": 1172.0,
+          "text_requests_aligned": 1172.0,
+          "text_changes_by_key_including_uncommitted_end_frame": {
+            "hud.hp_text": 455,
+            "hud.message": 319,
+            "hud.stamina_text": 391,
+            "hud.statuses": 9
+          },
+          "text_count_boundary_difference": 2.0,
+          "wall_scopes": {
+            "game_ms": {
+              "all": {
+                "frames": 3196,
+                "median_ms": 4.861349999828235,
+                "p95_ms": 8.190499999727763,
+                "max_ms": 26.622800000041025
+              },
+              "tail": {
+                "frames": 160,
+                "median_ms": 8.703949999926408,
+                "p95_ms": 16.3697999996657,
+                "max_ms": 26.622800000041025
+              }
+            },
+            "render_ms": {
+              "all": {
+                "frames": 3196,
+                "median_ms": 3.475299999990966,
+                "p95_ms": 6.210200000168697,
+                "max_ms": 16.112200000861776
+              },
+              "tail": {
+                "frames": 160,
+                "median_ms": 7.607300000017858,
+                "p95_ms": 12.35629999973753,
+                "max_ms": 16.112200000861776
+              }
+            },
+            "ui_ms": {
+              "all": {
+                "frames": 3196,
+                "median_ms": 0.013099999705445953,
+                "p95_ms": 0.02409999979136046,
+                "max_ms": 0.36730000010720687
+              },
+              "tail": {
+                "frames": 160,
+                "median_ms": 0.019300000531075057,
+                "p95_ms": 0.0579999996261904,
+                "max_ms": 0.36730000010720687
+              }
+            },
+            "hud_ms": {
+              "all": {
+                "frames": 3196,
+                "median_ms": 0.08189999971364159,
+                "p95_ms": 0.13630000012199162,
+                "max_ms": 0.793100000009872
+              },
+              "tail": {
+                "frames": 160,
+                "median_ms": 0.12955000011061202,
+                "p95_ms": 0.3494000002319808,
+                "max_ms": 0.793100000009872
+              }
+            },
+            "polish_ms": {
+              "all": {
+                "frames": 3196,
+                "median_ms": 0.002100000529026147,
+                "p95_ms": 0.004399999852466863,
+                "max_ms": 0.3561000003173831
+              },
+              "tail": {
+                "frames": 160,
+                "median_ms": 0.0033000001167238224,
+                "p95_ms": 0.00960000033956021,
+                "max_ms": 0.0731999998606625
+              }
+            },
+            "hints_ms": {
+              "all": {
+                "frames": 3196,
+                "median_ms": 0.0,
+                "p95_ms": 0.0,
+                "max_ms": 0.0
+              },
+              "tail": {
+                "frames": 160,
+                "median_ms": 0.0,
+                "p95_ms": 0.0,
+                "max_ms": 0.0
+              }
+            },
+            "fixed_ms": {
+              "all": {
+                "frames": 3196,
+                "median_ms": 2.009700000144221,
+                "p95_ms": 4.047800000080315,
+                "max_ms": 16.46069999969768
+              },
+              "tail": {
+                "frames": 160,
+                "median_ms": 3.8709999998900457,
+                "p95_ms": 9.397200000421435,
+                "max_ms": 16.46069999969768
+              }
+            },
+            "gc_ms": {
+              "all": {
+                "frames": 3196,
+                "median_ms": 0.0,
+                "p95_ms": 0.0,
+                "max_ms": 0.14449999980570283
+              },
+              "tail": {
+                "frames": 160,
+                "median_ms": 0.0,
+                "p95_ms": 0.0,
+                "max_ms": 0.0
+              }
+            }
+          },
+          "font_pages": [
+            5.0
+          ],
+          "gc_total_ms": 0.6061000003683148,
+          "gc_tail_share": 0.0,
+          "fixed2_tail_share": 0.1625
+        }
+      ]
+    }
+  },
+  "repeat_contrasts": {
+    "first_no_shake_minus_full_p95_ms": -0.7021,
+    "second_no_shake_minus_full_p95_ms": 0.0081,
+    "phase5_end_minus_start_p95_ms": -0.6809
+  },
+  "acceptance_measurement": false,
+  "original_valid_uncapped_p95_delta_ms": 1.3283,
+  "historical_absolute_target": "separate_not_met",
+  "production_optimization_applied": false,
+  "phase7_1": "blocked",
+  "protected_save_sha256": "f0b24f3a502357b263055447fe0c4942efe55a66fd4e78ec826ed5974cc198c6",
+  "interpretation_limits": [
+    "Instrumented 30s captures are diagnostics, not the 60s acceptance pair.",
+    "A single ordered ablation does not isolate session drift, sampling of fixed steps or OS waits.",
+    "HUD CPU wall time does not include all lazy text geometry costs during render.",
+    "Per-key legacy counters include the final uncommitted update; aligned interval counts are the authoritative totals."
+  ],
+  "evidence_archive": {
+    "path": "artifacts/polish-7.0-2026-11-29/ablations-12-evidence.zip",
+    "sha256": "74997b5475f0831025efc450e0e1e5b88d27fa78c3438cad8c094b000c21ee22"
+  },
+  "local_tests": {
+    "passed": 908,
+    "seconds": 25.88,
+    "junit_path": "artifacts/polish-7.0-2026-11-29/pytest-908.xml",
+    "junit_sha256": "0b4e35335be5b8d5ff015b2fff82b0297407cc44b2d35367b46e27ed37fc5341"
+  },
+  "counter_alignment_fix": {
+    "applied_after_captures": true,
+    "production_changed": false,
+    "regression_test": "test_per_label_counts_exclude_partial_warmup_and_unrendered_final_updates",
+    "raw_captures_rewritten": false
+  }
+}

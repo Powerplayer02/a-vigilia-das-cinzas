@@ -28,6 +28,7 @@ class TailDiagnostics:
         self.current=[0.]*len(FIELDS)
         self.n=0;self.enabled=False;self.partial=True;self.render_done=False
         self.text_changes_by_key={}
+        self._pending_text_changes={}
         self._render_start=0.;self._gc_start=None;self.originals=[]
         self.wrap_time(game,'frame','game_ms')
         self.wrap_time(game,'_fixed_step','fixed_ms','fixed_steps')
@@ -50,7 +51,7 @@ class TailDiagnostics:
                 self.current[IX['text_requests']]+=1
                 if label is not None and label.get_text()!=before:
                     self.current[IX['text_changes']]+=1
-                    self.text_changes_by_key[key]=self.text_changes_by_key.get(key,0)+1
+                    self._pending_text_changes[key]=self._pending_text_changes.get(key,0)+1
                     if key.startswith('hud.tip'):self.current[IX['tip_text']]+=1
                     if key.startswith('hud.damage'):self.current[IX['damage_text']]+=1
             self.originals.append((self.backend,'text',original));self.backend.text=text
@@ -97,7 +98,11 @@ class TailDiagnostics:
                 if self.n>=self.capacity:raise RuntimeError('Tail diagnostic capacity exhausted')
                 self.intervals[self.n]=seconds*1000
                 for index in range(len(FIELDS)):self.columns[index][self.n]=self.current[index]
+                # Match per-key totals to the same completed renders as columns.
+                for key,count in self._pending_text_changes.items():
+                    self.text_changes_by_key[key]=self.text_changes_by_key.get(key,0)+count
                 self.n+=1
+        for key in self._pending_text_changes:self._pending_text_changes[key]=0
         for index in range(len(FIELDS)):self.current[index]=0.
         self.render_done=False
 
