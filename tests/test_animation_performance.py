@@ -30,7 +30,15 @@ def test_complete_native_coverage_can_pass():
     assert gate.validate(*reports())['passed']
 
 
-@pytest.mark.parametrize('field,value',(('minimized_frames',1),('unfocused_frames',1),('pstats_connected',True),('gl_finish',True),('seconds',119)))
+def test_coverage_can_be_checked_without_claiming_the_historical_absolute_target():
+    capped,uncapped,coverage=reports()
+    uncapped.update(median_frame_ms=6.6,p95_frame_ms=11.6)
+    assert not gate.validate(capped,uncapped,coverage)['passed']
+    result=gate.validate(capped,uncapped,coverage,include_historical_target=False)
+    assert result['passed'] and result['historical_target_evaluated'] is False
+
+
+@pytest.mark.parametrize('field,value',(('minimized_frames',1),('unfocused_frames',1),('pstats_connected',True),('gl_finish',True),('seconds',119),('tail_diagnostics',{}),('diagnostic_effects','no-shake')))
 def test_contaminated_or_short_coverage_cannot_pass(field,value):
     capped,uncapped,coverage=reports();coverage[field]=value
     assert not gate.validate(capped,uncapped,coverage)['passed']

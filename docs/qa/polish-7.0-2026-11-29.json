@@ -1,0 +1,917 @@
+{
+  "date": "2026-11-29",
+  "phase": "7.0",
+  "status": "prepared_measurement_deferred",
+  "reference_decision": "Controlled phase5 pair; historical phase3 absolute target remains separate",
+  "budgets": {
+    "median_regression_ms": 0.2,
+    "p95_regression_ms": 1.0,
+    "exceptional_p95_regression_ms": 1.5,
+    "tradeoff_accepted": false
+  },
+  "historical_target": {
+    "median_ms": 3.665,
+    "p95_ms": 7.0191,
+    "status": "not_met_separate"
+  },
+  "preserved_controls": {
+    "phase5-uncapped": {
+      "path": "artifacts/onboarding-2026-11-28/phase5-uncapped.json",
+      "sha256": "cf2e68b06ed1644ea5039ddf628ec21f5f6d9c4c635b2a3d27dedf99f2cf7f64",
+      "median_frame_ms": 6.6055,
+      "p95_frame_ms": 10.6922,
+      "max_frame_ms": 19.794,
+      "fps": 145.5,
+      "seconds": 60.009,
+      "frames": 8731,
+      "eligible_fps_baseline": true,
+      "valid_sample": true,
+      "minimized_frames": 0,
+      "unfocused_frames": 0,
+      "source_build_id": "cb51531243fafd49"
+    },
+    "phase6-uncapped": {
+      "path": "artifacts/onboarding-2026-11-28/phase6-uncapped.json",
+      "sha256": "47bc78af7f73fc5fcd1db043a5702d5eb36114d622e95942c2b7e3e23645cce0",
+      "median_frame_ms": 6.36145,
+      "p95_frame_ms": 12.0205,
+      "max_frame_ms": 25.378,
+      "fps": 137.7,
+      "seconds": 60.001,
+      "frames": 8262,
+      "eligible_fps_baseline": true,
+      "valid_sample": true,
+      "minimized_frames": 0,
+      "unfocused_frames": 0,
+      "source_build_id": "052102ac750f3e3c"
+    },
+    "phase6-capped": {
+      "path": "artifacts/onboarding-2026-11-28/phase6-capped.json",
+      "sha256": "fb98a880dbee1cfc504cc976886f63980e094f0230898c34c859fe6be5c59071",
+      "median_frame_ms": 16.6668,
+      "p95_frame_ms": 16.7392,
+      "max_frame_ms": 31.976,
+      "fps": 59.83,
+      "seconds": 60.002,
+      "frames": 3590,
+      "eligible_fps_baseline": true,
+      "valid_sample": true,
+      "minimized_frames": 0,
+      "unfocused_frames": 0,
+      "source_build_id": "052102ac750f3e3c"
+    },
+    "phase6-coverage": {
+      "path": "artifacts/onboarding-2026-11-28/phase6-coverage.json",
+      "sha256": "5fbc5b06fbf0591c969852e7119f284c1e32cc413c88dd1197e573976f089c66",
+      "median_frame_ms": 12.3495,
+      "p95_frame_ms": 16.5668,
+      "max_frame_ms": 36.47,
+      "fps": 81.31,
+      "seconds": 120.004,
+      "frames": 9757,
+      "eligible_fps_baseline": true,
+      "valid_sample": true,
+      "minimized_frames": 0,
+      "unfocused_frames": 0,
+      "source_build_id": "052102ac750f3e3c"
+    }
+  },
+  "controlled_gate": {
+    "passed": false,
+    "problems": [
+      "Polish exceeds phase5 median +0.2ms or p95 +1.0ms budget"
+    ],
+    "uncapped_delta_median_ms": -0.2441,
+    "uncapped_delta_p95_ms": 1.3283,
+    "comparison_scope": "polish_vs_controlled_phase5",
+    "tradeoff_requires_decision": true,
+    "note": "Local GPU comparison does not resolve historical stalls or human gameplay difficulty."
+  },
+  "previous_coverage_only_gate": {
+    "passed": true,
+    "problems": [],
+    "historical_target_evaluated": false,
+    "notes": [
+      "Animation median between2 and4ms; accepted with note"
+    ],
+    "note": "Catalog-pose stress over production combat, not proof that each action was played through inputs. Historical stall remains open."
+  },
+  "diagnostics": {
+    "acceptance": false,
+    "concurrent_game": "RobloxPlayerBeta observed; no exclusive session",
+    "caution": "Instrumented offscreen correctness/correlation only; not performance acceptance or causal attribution",
+    "reports": {
+      "probe": {
+        "path": "artifacts/polish-7.0-2026-11-29/probe.json",
+        "sha256": "4b3cf5a372fec854a85a52c2db134ba777778ef907a320762a15afdbaed89510",
+        "eligible_fps_baseline": false,
+        "window_type": "offscreen",
+        "summary": {
+          "frames": 837,
+          "median_ms": 5.416200000126992,
+          "p95_ms": 10.474299999714276,
+          "max_ms": 15.925700000025245
+        },
+        "totals": {
+          "text_requests": 147.0,
+          "text_changes": 147.0,
+          "tip_text": 1.0,
+          "damage_text": 0.0,
+          "legacy_text": 0.0,
+          "created": 0.0,
+          "destroyed": 0.0,
+          "scale_calls": 0.0,
+          "font_calls": 0.0,
+          "gc_count": 4.0,
+          "gc_ms": 0.24709999934202642
+        },
+        "font_page_counts": [
+          5.0
+        ],
+        "groups": {
+          "text_changes": {
+            "active": {
+              "frames": 99,
+              "median_ms": 9.939600000052451,
+              "p95_ms": 13.17109999990862,
+              "max_ms": 15.925700000025245
+            },
+            "inactive": {
+              "frames": 738,
+              "median_ms": 5.123600000160877,
+              "p95_ms": 9.122400000251218,
+              "max_ms": 15.520399999786605
+            },
+            "tail_frames": 34,
+            "tail_share": 0.8095238095238095
+          },
+          "legacy_text": {
+            "active": {
+              "frames": 0
+            },
+            "inactive": {
+              "frames": 837,
+              "median_ms": 5.416200000126992,
+              "p95_ms": 10.474299999714276,
+              "max_ms": 15.925700000025245
+            },
+            "tail_frames": 0,
+            "tail_share": 0.0
+          },
+          "fades": {
+            "active": {
+              "frames": 0
+            },
+            "inactive": {
+              "frames": 837,
+              "median_ms": 5.416200000126992,
+              "p95_ms": 10.474299999714276,
+              "max_ms": 15.925700000025245
+            },
+            "tail_frames": 0,
+            "tail_share": 0.0
+          },
+          "labels": {
+            "active": {
+              "frames": 0
+            },
+            "inactive": {
+              "frames": 837,
+              "median_ms": 5.416200000126992,
+              "p95_ms": 10.474299999714276,
+              "max_ms": 15.925700000025245
+            },
+            "tail_frames": 0,
+            "tail_share": 0.0
+          },
+          "hint": {
+            "active": {
+              "frames": 837,
+              "median_ms": 5.416200000126992,
+              "p95_ms": 10.474299999714276,
+              "max_ms": 15.925700000025245
+            },
+            "inactive": {
+              "frames": 0
+            },
+            "tail_frames": 42,
+            "tail_share": 1.0
+          },
+          "flash": {
+            "active": {
+              "frames": 400,
+              "median_ms": 5.928150000045207,
+              "p95_ms": 11.5445000001273,
+              "max_ms": 15.925700000025245
+            },
+            "inactive": {
+              "frames": 437,
+              "median_ms": 4.957699999977194,
+              "p95_ms": 9.20170000017606,
+              "max_ms": 13.360299999931158
+            },
+            "tail_frames": 39,
+            "tail_share": 0.9285714285714286
+          },
+          "flash_work": {
+            "active": {
+              "frames": 412,
+              "median_ms": 5.938450000030571,
+              "p95_ms": 11.5445000001273,
+              "max_ms": 15.925700000025245
+            },
+            "inactive": {
+              "frames": 425,
+              "median_ms": 4.887899999630463,
+              "p95_ms": 9.141900000031455,
+              "max_ms": 13.360299999931158
+            },
+            "tail_frames": 40,
+            "tail_share": 0.9523809523809523
+          },
+          "shake": {
+            "active": {
+              "frames": 68,
+              "median_ms": 8.44690000008086,
+              "p95_ms": 13.038800000231276,
+              "max_ms": 15.925700000025245
+            },
+            "inactive": {
+              "frames": 769,
+              "median_ms": 5.2883999996993225,
+              "p95_ms": 9.785200000351324,
+              "max_ms": 15.520399999786605
+            },
+            "tail_frames": 23,
+            "tail_share": 0.5476190476190477
+          },
+          "damage_events": {
+            "active": {
+              "frames": 35,
+              "median_ms": 10.96030000007886,
+              "p95_ms": 14.452400000209309,
+              "max_ms": 15.925700000025245
+            },
+            "inactive": {
+              "frames": 802,
+              "median_ms": 5.307700000003024,
+              "p95_ms": 9.730899999794929,
+              "max_ms": 15.520399999786605
+            },
+            "tail_frames": 23,
+            "tail_share": 0.5476190476190477
+          },
+          "gc_count": {
+            "active": {
+              "frames": 4,
+              "median_ms": 7.317350000221268,
+              "p95_ms": 9.271500000068045,
+              "max_ms": 9.271500000068045
+            },
+            "inactive": {
+              "frames": 833,
+              "median_ms": 5.395600000156264,
+              "p95_ms": 10.474299999714276,
+              "max_ms": 15.925700000025245
+            },
+            "tail_frames": 0,
+            "tail_share": 0.0
+          },
+          "scale_calls": {
+            "active": {
+              "frames": 0
+            },
+            "inactive": {
+              "frames": 837,
+              "median_ms": 5.416200000126992,
+              "p95_ms": 10.474299999714276,
+              "max_ms": 15.925700000025245
+            },
+            "tail_frames": 0,
+            "tail_share": 0.0
+          },
+          "font_calls": {
+            "active": {
+              "frames": 0
+            },
+            "inactive": {
+              "frames": 837,
+              "median_ms": 5.416200000126992,
+              "p95_ms": 10.474299999714276,
+              "max_ms": 15.925700000025245
+            },
+            "tail_frames": 0,
+            "tail_share": 0.0
+          },
+          "atlas_changes": {
+            "active": {
+              "frames": 0
+            },
+            "inactive": {
+              "frames": 837,
+              "median_ms": 5.416200000126992,
+              "p95_ms": 10.474299999714276,
+              "max_ms": 15.925700000025245
+            },
+            "tail_frames": 0,
+            "tail_share": 0.0
+          },
+          "fixed0": {
+            "active": {
+              "frames": 537,
+              "median_ms": 4.452099999980419,
+              "p95_ms": 6.33239999979196,
+              "max_ms": 8.513000000220927
+            },
+            "inactive": {
+              "frames": 300,
+              "median_ms": 8.501150000029156,
+              "p95_ms": 11.869299999943905,
+              "max_ms": 15.925700000025245
+            },
+            "tail_frames": 0,
+            "tail_share": 0.0
+          },
+          "fixed1": {
+            "active": {
+              "frames": 300,
+              "median_ms": 8.501150000029156,
+              "p95_ms": 11.869299999943905,
+              "max_ms": 15.925700000025245
+            },
+            "inactive": {
+              "frames": 537,
+              "median_ms": 4.452099999980419,
+              "p95_ms": 6.33239999979196,
+              "max_ms": 8.513000000220927
+            },
+            "tail_frames": 42,
+            "tail_share": 1.0
+          },
+          "fixed2plus": {
+            "active": {
+              "frames": 0
+            },
+            "inactive": {
+              "frames": 837,
+              "median_ms": 5.416200000126992,
+              "p95_ms": 10.474299999714276,
+              "max_ms": 15.925700000025245
+            },
+            "tail_frames": 0,
+            "tail_share": 0.0
+          }
+        }
+      },
+      "phase5-tail": {
+        "path": "artifacts/polish-7.0-2026-11-29/phase5-tail.json",
+        "sha256": "08980c8e2206477df23920b9ef650c834f5a8a35a3e86eeb2caf851741b65e8c",
+        "eligible_fps_baseline": false,
+        "window_type": "offscreen",
+        "summary": {
+          "frames": 3123,
+          "median_ms": 9.331599999768514,
+          "p95_ms": 15.633299999990413,
+          "max_ms": 38.339799999903335
+        },
+        "totals": {
+          "text_requests": 1180.0,
+          "text_changes": 1180.0,
+          "tip_text": 0.0,
+          "damage_text": 0.0,
+          "legacy_text": 0.0,
+          "created": 0.0,
+          "destroyed": 0.0,
+          "scale_calls": 0.0,
+          "font_calls": 0.0,
+          "gc_count": 6.0,
+          "gc_ms": 0.7905000002210727
+        },
+        "font_page_counts": [
+          5.0
+        ],
+        "groups": {
+          "text_changes": {
+            "active": {
+              "frames": 740,
+              "median_ms": 12.45904999996128,
+              "p95_ms": 19.7942999998304,
+              "max_ms": 35.67750000001979
+            },
+            "inactive": {
+              "frames": 2383,
+              "median_ms": 8.064500000273256,
+              "p95_ms": 13.713899999856949,
+              "max_ms": 38.339799999903335
+            },
+            "tail_frames": 123,
+            "tail_share": 0.7834394904458599
+          },
+          "legacy_text": {
+            "active": {
+              "frames": 0
+            },
+            "inactive": {
+              "frames": 3123,
+              "median_ms": 9.331599999768514,
+              "p95_ms": 15.633299999990413,
+              "max_ms": 38.339799999903335
+            },
+            "tail_frames": 0,
+            "tail_share": 0.0
+          },
+          "fades": {
+            "active": {
+              "frames": 0
+            },
+            "inactive": {
+              "frames": 3123,
+              "median_ms": 9.331599999768514,
+              "p95_ms": 15.633299999990413,
+              "max_ms": 38.339799999903335
+            },
+            "tail_frames": 0,
+            "tail_share": 0.0
+          },
+          "labels": {
+            "active": {
+              "frames": 0
+            },
+            "inactive": {
+              "frames": 3123,
+              "median_ms": 9.331599999768514,
+              "p95_ms": 15.633299999990413,
+              "max_ms": 38.339799999903335
+            },
+            "tail_frames": 0,
+            "tail_share": 0.0
+          },
+          "hint": {
+            "active": {
+              "frames": 0
+            },
+            "inactive": {
+              "frames": 3123,
+              "median_ms": 9.331599999768514,
+              "p95_ms": 15.633299999990413,
+              "max_ms": 38.339799999903335
+            },
+            "tail_frames": 0,
+            "tail_share": 0.0
+          },
+          "flash": {
+            "active": {
+              "frames": 0
+            },
+            "inactive": {
+              "frames": 3123,
+              "median_ms": 9.331599999768514,
+              "p95_ms": 15.633299999990413,
+              "max_ms": 38.339799999903335
+            },
+            "tail_frames": 0,
+            "tail_share": 0.0
+          },
+          "flash_work": {
+            "active": {
+              "frames": 0
+            },
+            "inactive": {
+              "frames": 3123,
+              "median_ms": 9.331599999768514,
+              "p95_ms": 15.633299999990413,
+              "max_ms": 38.339799999903335
+            },
+            "tail_frames": 0,
+            "tail_share": 0.0
+          },
+          "shake": {
+            "active": {
+              "frames": 0
+            },
+            "inactive": {
+              "frames": 3123,
+              "median_ms": 9.331599999768514,
+              "p95_ms": 15.633299999990413,
+              "max_ms": 38.339799999903335
+            },
+            "tail_frames": 0,
+            "tail_share": 0.0
+          },
+          "damage_events": {
+            "active": {
+              "frames": 0
+            },
+            "inactive": {
+              "frames": 3123,
+              "median_ms": 9.331599999768514,
+              "p95_ms": 15.633299999990413,
+              "max_ms": 38.339799999903335
+            },
+            "tail_frames": 0,
+            "tail_share": 0.0
+          },
+          "gc_count": {
+            "active": {
+              "frames": 6,
+              "median_ms": 11.289649999980611,
+              "p95_ms": 19.35670000011669,
+              "max_ms": 19.35670000011669
+            },
+            "inactive": {
+              "frames": 3117,
+              "median_ms": 9.319899999809422,
+              "p95_ms": 15.633299999990413,
+              "max_ms": 38.339799999903335
+            },
+            "tail_frames": 1,
+            "tail_share": 0.006369426751592357
+          },
+          "scale_calls": {
+            "active": {
+              "frames": 0
+            },
+            "inactive": {
+              "frames": 3123,
+              "median_ms": 9.331599999768514,
+              "p95_ms": 15.633299999990413,
+              "max_ms": 38.339799999903335
+            },
+            "tail_frames": 0,
+            "tail_share": 0.0
+          },
+          "font_calls": {
+            "active": {
+              "frames": 0
+            },
+            "inactive": {
+              "frames": 3123,
+              "median_ms": 9.331599999768514,
+              "p95_ms": 15.633299999990413,
+              "max_ms": 38.339799999903335
+            },
+            "tail_frames": 0,
+            "tail_share": 0.0
+          },
+          "atlas_changes": {
+            "active": {
+              "frames": 0
+            },
+            "inactive": {
+              "frames": 3123,
+              "median_ms": 9.331599999768514,
+              "p95_ms": 15.633299999990413,
+              "max_ms": 38.339799999903335
+            },
+            "tail_frames": 0,
+            "tail_share": 0.0
+          },
+          "fixed0": {
+            "active": {
+              "frames": 1337,
+              "median_ms": 6.263699999635719,
+              "p95_ms": 9.545699999762292,
+              "max_ms": 12.726100000236329
+            },
+            "inactive": {
+              "frames": 1786,
+              "median_ms": 11.4443999998457,
+              "p95_ms": 17.149199999948905,
+              "max_ms": 38.339799999903335
+            },
+            "tail_frames": 0,
+            "tail_share": 0.0
+          },
+          "fixed1": {
+            "active": {
+              "frames": 1772,
+              "median_ms": 11.422150000043985,
+              "p95_ms": 16.86779999999999,
+              "max_ms": 38.339799999903335
+            },
+            "inactive": {
+              "frames": 1351,
+              "median_ms": 6.288100000347185,
+              "p95_ms": 9.828599999764265,
+              "max_ms": 33.37310000006255
+            },
+            "tail_frames": 143,
+            "tail_share": 0.910828025477707
+          },
+          "fixed2plus": {
+            "active": {
+              "frames": 14,
+              "median_ms": 26.668650000146954,
+              "p95_ms": 33.37310000006255,
+              "max_ms": 33.37310000006255
+            },
+            "inactive": {
+              "frames": 3109,
+              "median_ms": 9.308099999998376,
+              "p95_ms": 15.464499999779946,
+              "max_ms": 38.339799999903335
+            },
+            "tail_frames": 14,
+            "tail_share": 0.08917197452229299
+          }
+        }
+      },
+      "phase6-tail": {
+        "path": "artifacts/polish-7.0-2026-11-29/phase6-tail.json",
+        "sha256": "56128021467a582c99246028b31af99fa15cda09755cb784099f3de78b2a3f1a",
+        "eligible_fps_baseline": false,
+        "window_type": "offscreen",
+        "summary": {
+          "frames": 2567,
+          "median_ms": 10.468000000400934,
+          "p95_ms": 22.10079999986192,
+          "max_ms": 78.38710000032734
+        },
+        "totals": {
+          "text_requests": 1165.0,
+          "text_changes": 1165.0,
+          "tip_text": 1.0,
+          "damage_text": 0.0,
+          "legacy_text": 0.0,
+          "created": 0.0,
+          "destroyed": 0.0,
+          "scale_calls": 0.0,
+          "font_calls": 0.0,
+          "gc_count": 6.0,
+          "gc_ms": 0.5389000002651301
+        },
+        "font_page_counts": [
+          5.0
+        ],
+        "groups": {
+          "text_changes": {
+            "active": {
+              "frames": 721,
+              "median_ms": 13.708699999824603,
+              "p95_ms": 28.514300000097137,
+              "max_ms": 78.38710000032734
+            },
+            "inactive": {
+              "frames": 1846,
+              "median_ms": 9.314599999925122,
+              "p95_ms": 19.135699999878852,
+              "max_ms": 42.7481000001535
+            },
+            "tail_frames": 79,
+            "tail_share": 0.6124031007751938
+          },
+          "legacy_text": {
+            "active": {
+              "frames": 0
+            },
+            "inactive": {
+              "frames": 2567,
+              "median_ms": 10.468000000400934,
+              "p95_ms": 22.10079999986192,
+              "max_ms": 78.38710000032734
+            },
+            "tail_frames": 0,
+            "tail_share": 0.0
+          },
+          "fades": {
+            "active": {
+              "frames": 0
+            },
+            "inactive": {
+              "frames": 2567,
+              "median_ms": 10.468000000400934,
+              "p95_ms": 22.10079999986192,
+              "max_ms": 78.38710000032734
+            },
+            "tail_frames": 0,
+            "tail_share": 0.0
+          },
+          "labels": {
+            "active": {
+              "frames": 0
+            },
+            "inactive": {
+              "frames": 2567,
+              "median_ms": 10.468000000400934,
+              "p95_ms": 22.10079999986192,
+              "max_ms": 78.38710000032734
+            },
+            "tail_frames": 0,
+            "tail_share": 0.0
+          },
+          "hint": {
+            "active": {
+              "frames": 601,
+              "median_ms": 10.984999999891443,
+              "p95_ms": 19.644999999854917,
+              "max_ms": 29.393100000106642
+            },
+            "inactive": {
+              "frames": 1966,
+              "median_ms": 10.280449999982011,
+              "p95_ms": 23.19050000005518,
+              "max_ms": 78.38710000032734
+            },
+            "tail_frames": 17,
+            "tail_share": 0.13178294573643412
+          },
+          "flash": {
+            "active": {
+              "frames": 1903,
+              "median_ms": 10.605200000100012,
+              "p95_ms": 22.809699999925215,
+              "max_ms": 78.38710000032734
+            },
+            "inactive": {
+              "frames": 664,
+              "median_ms": 9.986450000042169,
+              "p95_ms": 20.277400000395573,
+              "max_ms": 42.93210000014369
+            },
+            "tail_frames": 105,
+            "tail_share": 0.813953488372093
+          },
+          "flash_work": {
+            "active": {
+              "frames": 1987,
+              "median_ms": 10.659900000064226,
+              "p95_ms": 22.897399999692425,
+              "max_ms": 78.38710000032734
+            },
+            "inactive": {
+              "frames": 580,
+              "median_ms": 9.87659999987045,
+              "p95_ms": 19.898600000033184,
+              "max_ms": 42.93210000014369
+            },
+            "tail_frames": 112,
+            "tail_share": 0.8682170542635659
+          },
+          "shake": {
+            "active": {
+              "frames": 598,
+              "median_ms": 13.364250000222455,
+              "p95_ms": 29.019900000093912,
+              "max_ms": 78.38710000032734
+            },
+            "inactive": {
+              "frames": 1969,
+              "median_ms": 9.812799999963318,
+              "p95_ms": 19.609200000104465,
+              "max_ms": 42.93210000014369
+            },
+            "tail_frames": 72,
+            "tail_share": 0.5581395348837209
+          },
+          "damage_events": {
+            "active": {
+              "frames": 319,
+              "median_ms": 14.446700000007695,
+              "p95_ms": 30.466400000022986,
+              "max_ms": 78.38710000032734
+            },
+            "inactive": {
+              "frames": 2248,
+              "median_ms": 9.921150000309353,
+              "p95_ms": 20.218299999669398,
+              "max_ms": 46.294700000089506
+            },
+            "tail_frames": 52,
+            "tail_share": 0.40310077519379844
+          },
+          "gc_count": {
+            "active": {
+              "frames": 6,
+              "median_ms": 12.567150000222682,
+              "p95_ms": 19.358400000328402,
+              "max_ms": 19.358400000328402
+            },
+            "inactive": {
+              "frames": 2561,
+              "median_ms": 10.464599999977509,
+              "p95_ms": 22.10079999986192,
+              "max_ms": 78.38710000032734
+            },
+            "tail_frames": 0,
+            "tail_share": 0.0
+          },
+          "scale_calls": {
+            "active": {
+              "frames": 0
+            },
+            "inactive": {
+              "frames": 2567,
+              "median_ms": 10.468000000400934,
+              "p95_ms": 22.10079999986192,
+              "max_ms": 78.38710000032734
+            },
+            "tail_frames": 0,
+            "tail_share": 0.0
+          },
+          "font_calls": {
+            "active": {
+              "frames": 0
+            },
+            "inactive": {
+              "frames": 2567,
+              "median_ms": 10.468000000400934,
+              "p95_ms": 22.10079999986192,
+              "max_ms": 78.38710000032734
+            },
+            "tail_frames": 0,
+            "tail_share": 0.0
+          },
+          "atlas_changes": {
+            "active": {
+              "frames": 0
+            },
+            "inactive": {
+              "frames": 2567,
+              "median_ms": 10.468000000400934,
+              "p95_ms": 22.10079999986192,
+              "max_ms": 78.38710000032734
+            },
+            "tail_frames": 0,
+            "tail_share": 0.0
+          },
+          "fixed0": {
+            "active": {
+              "frames": 883,
+              "median_ms": 6.884299999910581,
+              "p95_ms": 10.782000000290282,
+              "max_ms": 27.446900000086316
+            },
+            "inactive": {
+              "frames": 1684,
+              "median_ms": 12.404150000065783,
+              "p95_ms": 24.883300000055897,
+              "max_ms": 78.38710000032734
+            },
+            "tail_frames": 2,
+            "tail_share": 0.015503875968992248
+          },
+          "fixed1": {
+            "active": {
+              "frames": 1583,
+              "median_ms": 12.142600000061066,
+              "p95_ms": 21.319299999959185,
+              "max_ms": 52.10269999997763
+            },
+            "inactive": {
+              "frames": 984,
+              "median_ms": 7.1947999999792955,
+              "p95_ms": 24.443799999971816,
+              "max_ms": 78.38710000032734
+            },
+            "tail_frames": 69,
+            "tail_share": 0.5348837209302325
+          },
+          "fixed2plus": {
+            "active": {
+              "frames": 101,
+              "median_ms": 24.23629999975674,
+              "p95_ms": 46.294700000089506,
+              "max_ms": 78.38710000032734
+            },
+            "inactive": {
+              "frames": 2466,
+              "median_ms": 10.30904999993254,
+              "p95_ms": 19.673100000090926,
+              "max_ms": 52.10269999997763
+            },
+            "tail_frames": 58,
+            "tail_share": 0.4496124031007752
+          }
+        }
+      }
+    }
+  },
+  "reference_verification": {
+    "commit": "97ac4ae09cd0939484a9ba6bf361331c488a08b6",
+    "normalized_source_data_sha256": "a2690e89e41dacaf69a866bdb30fa8ebd2d730c9166b91e2b327c8173400fdc0",
+    "files": 126,
+    "scope": "Tracked src/data/main.py; generated assets and harness are not included"
+  },
+  "prepared_suites": [
+    "diagnostic",
+    "acceptance"
+  ],
+  "production_changes": [],
+  "sprites_ui_additions": false,
+  "tests": {
+    "local_passed": 907,
+    "seconds": 24.56,
+    "junit": {
+      "path": "artifacts/polish-7.0-2026-11-29/pytest-907.xml",
+      "sha256": "f9228f180ce7a476574bd9c16362b43d3d610c765cb4c6de4a8e126a05d587fe"
+    }
+  },
+  "protected_save_sha256": "f0b24f3a502357b263055447fe0c4942efe55a66fd4e78ec826ed5974cc198c6",
+  "pending": [
+    "exclusive diagnostic",
+    "cost attribution",
+    "justified optimization if indicated",
+    "controlled acceptance pair and stress"
+  ],
+  "phase7_1": "blocked_until_7.0_acceptance"
+}

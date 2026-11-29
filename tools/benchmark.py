@@ -270,6 +270,8 @@ def main() -> None:
     parser.add_argument("--animation-coverage",action="store_true",help="Catalog-pose stress over production combat, not an input playthrough")
     parser.add_argument('--animation-timing',action='store_true',help='Direct timings for logical poses, views and mixer/transform application')
     parser.add_argument('--ui-feedback-coverage',action='store_true',help='Stress all hints and the eight-label damage pool over production combat')
+    parser.add_argument('--tail-diagnostics',action='store_true',help='Previous-frame UI/GC/fixed-step context; diagnostic only, never an acceptance baseline')
+    parser.add_argument('--diagnostic-effects',choices=('full','no-flash','no-shake','no-hints','no-feedback'),help='Temporary presentation ablation, only with --tail-diagnostics')
     parser.add_argument('--all-enemy-profiles',action='store_true',help='Use all six enemy families in the regional stress fixture')
     parser.add_argument("--gl-finish",action="store_true",help="Synchronization diagnostic; excludes FPS baseline eligibility")
     parser.add_argument("--deep-profile", action="store_true")
@@ -300,6 +302,7 @@ def main() -> None:
         parser.error("Meça por ao menos um segundo.")
     if args.all_enemy_profiles and not (args.final_boss or args.tide_boss):
         parser.error('--all-enemy-profiles requires a regional boss stress fixture')
+    if args.diagnostic_effects and not args.tail_diagnostics:parser.error('--diagnostic-effects requires --tail-diagnostics')
     if args.qa_diagnostics and (args.hitch_directory or args.spike_directory):
         parser.error("O modo QA já possui seu próprio cProfile; não combine gravadores.")
     if args.hitch_directory and args.spike_directory:
@@ -348,6 +351,7 @@ def main() -> None:
         if args.window_type == "onscreen":
             app.win.request_properties(restore_window)
         profile = None
+        tail = None
         qa = None
         gpu_process = gpu_file = None
         try:
@@ -412,6 +416,15 @@ def main() -> None:
             game.keyboard("control", True)
             game.alert_enemies()
             app.taskMgr.remove("vigilia-update")
+            if args.diagnostic_effects in ('no-flash','no-feedback') and hasattr(game._polish,'set_flash_reduction'):
+                game._polish.set_flash_reduction(True)
+            if args.diagnostic_effects in ('no-shake','no-feedback'):game._polish.set_strength(0)
+            if args.diagnostic_effects in ('no-hints','no-feedback') and hasattr(game,'_onboarding'):
+                game._onboarding.configure(False)
+                if game._hint_panel:game._hint_panel.hide()
+            if args.tail_diagnostics:
+                from tail_diagnostics import TailDiagnostics
+                tail=TailDiagnostics(game,app,args.seconds)
             ui_workload=None
             if args.ui_feedback_coverage:
                 from onboarding_workload import UIFeedbackWorkload
@@ -466,6 +479,7 @@ def main() -> None:
                 now = time.perf_counter()
                 elapsed = now - previous
                 previous = now
+                if tail:tail.interval(elapsed)
                 previous_minimized = sample_minimized or bool(app.mainWinMinimized)
                 sample_minimized = bool(app.mainWinMinimized)
                 if measuring and args.diagnostic_minimize_at is not None:
@@ -515,6 +529,7 @@ def main() -> None:
                     if animation_workload:animation_workload.begin()
                     if ui_workload:ui_workload.begin()
                     if animation_timing:animation_timing.begin()
+                    if tail:tail.begin()
                     if profile is not None:
                         profile.measuring = True
                     return task.cont
@@ -540,7 +555,7 @@ def main() -> None:
                         "window_type": args.window_type,
                         "qa_diagnostics": args.qa_diagnostics,
                         "source_build_id": qa.build_id if qa else source_id,
-                        "eligible_fps_baseline": args.window_type == "onscreen" and not args.spike_directory and args.diagnostic_minimize_at is None and not args.qa_diagnostics and not args.gl_finish and not args.pstats_port and not args.split_flip and not args.profile and not args.hitch_directory,
+                        "eligible_fps_baseline": args.window_type == "onscreen" and not args.spike_directory and args.diagnostic_minimize_at is None and not args.qa_diagnostics and not args.gl_finish and not args.pstats_port and not args.split_flip and not args.profile and not args.hitch_directory and not args.tail_diagnostics,
                         "pstats_connected":PStatClient.is_connected(),
                         "gl_finish":args.gl_finish,
                         "animation_coverage_fixture":args.animation_coverage,
@@ -618,6 +633,8 @@ def main() -> None:
                     if animation_workload:result['animation_workload']=animation_workload.report(len(samples))
                     if ui_workload:result['ui_feedback_workload']=ui_workload.report()
                     if animation_timing:result['animation_timing']=animation_timing.report()
+                    if tail:result['tail_diagnostics']=tail.report()
+                    if args.diagnostic_effects:result['diagnostic_effects']=args.diagnostic_effects
                     if args.output:
                         args.output.parent.mkdir(parents=True, exist_ok=True)
                         args.output.write_text(json.dumps(result, ensure_ascii=False, indent=2), encoding="utf-8")
@@ -631,6 +648,7 @@ def main() -> None:
             if not completed:
                 raise RuntimeError("Benchmark interrompido antes de concluir a amostra; nenhum aceite foi produzido.")
         finally:
+            if tail is not None:tail.close()
             if gpu_process is not None:
                 gpu_process.terminate()
                 gpu_process.wait(timeout=5)

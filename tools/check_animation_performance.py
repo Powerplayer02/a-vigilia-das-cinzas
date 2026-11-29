@@ -10,21 +10,22 @@ from vigilia.model.enemies import ENEMIES
 from vigilia.core.onboarding import TIP_IDS
 
 
-def validate(capped,uncapped,coverage,*,particle_layer=False,ui_layer=False):
+def validate(capped,uncapped,coverage,*,particle_layer=False,ui_layer=False,include_historical_target=True):
     particle_layer=particle_layer or ui_layer
     problems=[]
     for name,report,duration in (('capped',capped,60),('uncapped',uncapped,60),('coverage',coverage,120)):
         if (not report.get('eligible_fps_baseline') or not report.get('valid_sample') or report.get('minimized_frames')!=0 or report.get('unfocused_frames',0)!=0
             or report.get('window_type')!='onscreen' or report.get('seconds',0)<duration
             or report.get('warmup_seconds',0)<5 or report.get('qa_diagnostics') or report.get('pstats_connected')
-            or report.get('gl_finish') or 'profile' in report):problems.append(name+': invalid duration, window or instrumentation')
+            or report.get('gl_finish') or 'profile' in report or 'tail_diagnostics' in report
+            or 'diagnostic_effects' in report):problems.append(name+': invalid duration, window or instrumentation')
         count=2000 if particle_layer and name=='coverage' else 500
         if (report.get('scenario')!='final_boss_20' or report.get('enemies')!=20
             or report.get('particles_min_max')!=[count,count] or report.get('audio_enabled') is not True):
             problems.append(name+': wrong stress workload')
     if capped.get('fps_cap')!=60 or capped.get('median_frame_ms',100)>16.7:problems.append('capped: exceeds16.7ms median')
     if uncapped.get('fps_cap')!=0:problems.append('uncapped: must have no cap')
-    if abs(uncapped.get('median_frame_ms',100)-3.665)>1 or abs(uncapped.get('p95_frame_ms',100)-7.0191)>1:
+    if include_historical_target and (abs(uncapped.get('median_frame_ms',100)-3.665)>1 or abs(uncapped.get('p95_frame_ms',100)-7.0191)>1):
         problems.append('uncapped: median/p95 outside +/-1ms of accepted baseline')
     if coverage.get('max_frame_ms',100)>50:problems.append('coverage: frame above50ms')
     workload=coverage.get('animation_workload',{})
@@ -57,6 +58,7 @@ def validate(capped,uncapped,coverage,*,particle_layer=False,ui_layer=False):
             or set(ui.get('shown_hints',()))!=set(TIP_IDS) or ui.get('numbers_emitted',0)<1000
             or ui.get('actor_commands_sent')!=0):problems.append('coverage: missing hints, bounded floating feedback or inert actor commands')
     return dict(passed=not problems,problems=problems,
+        historical_target_evaluated=include_historical_target,
         notes=['Animation median between2 and4ms; accepted with note'] if particle_layer and type(mean) in (int,float) and 2<mean<=4 else [],
         note='Catalog-pose stress over production combat, not proof that each action was played through inputs. Historical stall remains open.')
 
@@ -65,8 +67,9 @@ if __name__=='__main__':
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--particle-layer',action='store_true',help='Phase5: 2000-particle coverage and revised median/p95 CPU thresholds')
     parser.add_argument('--ui-layer',action='store_true',help='Phase6: additionally require all hints and the eight-label feedback pool')
+    parser.add_argument('--coverage-only',action='store_true',help='Keep the historical absolute target separate; requires a separate controlled comparison for release acceptance')
     for key in ('capped','uncapped','coverage','output'):parser.add_argument('--'+key,type=Path,required=True)
     args=parser.parse_args()
-    result=validate(*(json.loads(getattr(args,name).read_text(encoding='utf8')) for name in ('capped','uncapped','coverage')),particle_layer=args.particle_layer,ui_layer=args.ui_layer)
+    result=validate(*(json.loads(getattr(args,name).read_text(encoding='utf8')) for name in ('capped','uncapped','coverage')),particle_layer=args.particle_layer,ui_layer=args.ui_layer,include_historical_target=not args.coverage_only)
     args.output.write_text(json.dumps(result,indent=2),encoding='utf8')
     print(json.dumps(result,indent=2));raise SystemExit(0 if result['passed'] else 1)

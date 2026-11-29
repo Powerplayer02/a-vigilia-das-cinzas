@@ -4,7 +4,11 @@ Estado em29/11/2026: fase6 de onboarding/acessibilidade implementada para
 revisão,882 testes locais e48 verificações nativas. A correção separada de
 partículas passou no controle comparável (+0,139 ms;59,99 FPS cap60).
 O alvo histórico e o p95 pós-UI permanecem reprovados (+1,328 ms contra1 ms);
-cap60 e estresse120 s passaram. Release não certificada e fase7 não iniciada.
+cap60 e estresse120 s passaram. Release não certificada. A7.0 prepara o
+diagnóstico do p95 contra a fase5 controlada; medição exclusiva adiada pelo
+usuário, sem recuperação declarada e sem iniciar7.1.
+Preparo da7.0:907 testes locais aprovados; nenhuma alteração em produção.
+[Referência e preparo da7.0](docs/qa/polish-7.0-2026-11-29.md).
 Avaliação humana e comparação ON/OFF dos
 chefes permanecem pendentes. As seções antigas preservam a cronologia.
 [Resultados e limites atuais](docs/qa/onboarding-2026-11-29.md).

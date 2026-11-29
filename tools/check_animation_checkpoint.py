@@ -12,7 +12,8 @@ def validate(report):
         or report.get('unfocused_frames',0)!=0
         or report.get('seconds',0)<30 or report.get('warmup_seconds',0)<5
         or report.get('fps_cap')!=60 or report.get('pstats_connected')
-        or report.get('gl_finish') or report.get('qa_diagnostics') or 'profile' in report):
+        or report.get('gl_finish') or report.get('qa_diagnostics') or 'profile' in report
+        or 'tail_diagnostics' in report or 'diagnostic_effects' in report):
         problems.append('Invalid duration, window, cap or instrumentation')
     if (report.get('scenario')!='final_boss_20' or report.get('enemies')!=20
         or report.get('boss_phase')!=3 or report.get('particles_min_max')!=[500,500]

@@ -31,3 +31,9 @@ def test_minimized_short_or_missing_fixed_step_counter_cannot_pass():
     sample=report();sample['minimized_frames']=1;sample['seconds']=29
     sample['animation_timing']['direct_scopes']={}
     assert len(module.validate(sample)['problems'])==2
+
+
+@pytest.mark.parametrize('field',('tail_diagnostics','diagnostic_effects'))
+def test_frame_diagnostics_never_become_a_cpu_acceptance_sample(field):
+    sample=report();sample[field]={}
+    assert not module.validate(sample)['passed']

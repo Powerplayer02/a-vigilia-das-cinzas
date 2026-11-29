@@ -1,6 +1,7 @@
 """The release gate rejects invalid sampling and frame-time regressions."""
 from importlib.util import module_from_spec, spec_from_file_location
 from pathlib import Path
+import pytest
 
 spec=spec_from_file_location('render_gate',Path(__file__).parents[1]/'tools/check_render_performance.py')
 module=module_from_spec(spec)
@@ -49,3 +50,44 @@ def test_animation_budget_does_not_reuse_the_smaller_hud_only_budget():
 def test_focus_loss_cannot_pass_even_if_the_window_was_not_minimized():
     data=reports();data['candidate_uncapped']['unfocused_frames']=1
     assert not module.validate(data,hud_only=False)['passed']
+
+
+@pytest.mark.parametrize('field,value',(('tail_diagnostics',{}),('diagnostic_effects','no-flash'),('gl_finish',True),('pstats_connected',True)))
+def test_instrumentation_cannot_pass_even_with_eligible_flag_set(field,value):
+    data=reports();data['candidate_uncapped'][field]=value
+    assert not module.validate(data,polish=True)['passed']
+
+
+def test_polish_uses_controlled_phase5_and_keeps_historical_budget_separate():
+    data=reports()
+    for key in ('baseline_uncapped','candidate_uncapped'):
+        data[key].update(median_frame_ms=6.6055,p95_frame_ms=10.6922)
+    data['candidate_uncapped'].update(median_frame_ms=6.36145,p95_frame_ms=12.0205)
+    result=module.validate(data,polish=True)
+    assert not result['passed'] and result['tradeoff_requires_decision']
+    assert result['uncapped_delta_p95_ms']==1.3283
+    data['candidate_uncapped']['p95_frame_ms']=11.6922
+    assert module.validate(data,polish=True)['passed']
+    data['candidate_uncapped']['median_frame_ms']=6.8056
+    assert not module.validate(data,polish=True)['passed']
+
+
+def test_polish_does_not_reject_an_improvement_larger_than_one_ms():
+    data=reports();data['candidate_uncapped']['p95_frame_ms']-=2
+    assert module.validate(data,polish=True)['passed']
+
+
+@pytest.mark.parametrize('value',(float('nan'),float('inf'),None,-1))
+def test_missing_or_non_finite_metric_never_passes_polish(value):
+    data=reports();data['candidate_uncapped']['p95_frame_ms']=value
+    assert not module.validate(data,polish=True)['passed']
+
+
+@pytest.mark.parametrize('key,field,value',(('candidate_capped','fps_cap',0),
+    ('candidate_uncapped','fps_cap',60),('candidate_capped','benchmark_seed','37')))
+def test_polish_requires_actual_caps_and_an_integer_boss_seed(key,field,value):
+    data=reports()
+    if field=='benchmark_seed':
+        for report in data.values():report[field]=value
+    else:data[key][field]=value
+    assert not module.validate(data,polish=True)['passed']

@@ -5,6 +5,9 @@ corrigida e checkpoint de CPU medido. A fase5 foi otimizada e passou no novo
 controle comparável. A fase6 adiciona onboarding/acessibilidade; a medição
 separada pós-UI passou no cap/estresse e reprovou no p95. Revisão atual:
 [onboarding e limites](qa/onboarding-2026-11-29.md).
+Na7.0, a referência escolhida é a fase5 do par controlado; o alvo histórico
+fica separado. Diagnóstico e gates preparados, medição exclusiva pendente,
+sem novos sprites/UI. [Estado da investigação](qa/polish-7.0-2026-11-29.md).
 As seções abaixo preservam o histórico de cada entrega.
 
 ## Partitura original
