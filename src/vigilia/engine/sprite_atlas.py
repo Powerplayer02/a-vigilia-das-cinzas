@@ -9,25 +9,30 @@ import json
 from pathlib import Path
 import struct
 import zlib
+from functools import lru_cache
 
 import numpy as np
 from panda3d.core import (Filename, Texture, Geom, GeomNode, GeomVertexData,
-    GeomVertexFormat, GeomVertexWriter, GeomTriangles, TransparencyAttrib)
+    GeomVertexFormat, GeomVertexWriter, GeomTriangles, TransparencyAttrib, TextureStage)
 
-from vigilia.core.palette import PALETTE
+from vigilia.core.palette import PALETTE, THEMES
 
-REVISION, SIZE, CELL, GUTTER = 1, 1024, 128, 8
+REVISION, SIZE, CELL, GUTTER = 2, 2048, 128, 4
+PROFILES=('1080p','1440p','4k')
+ICON_STATES=('normal','focus','disabled')
+BUTTON_STATES=('normal','hover','pressed','disabled','focus','gamepad')
 NAMES = ("panel", "button", "ember", "sword", "axe", "katana", "staff", "mace",
     "shield", "helm", "armor", "ring", "flask", "shard", "heart", "stamina",
     "soul", "bleed", "poison", "frost", "curse", "healing", "spell", "map",
     "bonfire", "player", "settings", "volume", "controls", "save", "exit",
-    "back", "confirm", "chevron", "levels", "credits")
+    "back", "confirm", "chevron", "levels", "credits",'area_patio','area_forge',
+    'area_marsh','area_cathedral','area_ossuary','bar')
 
 
 class Ink:
-    def __init__(self, palette):
-        self.pixels = np.zeros((224, 224, 4), dtype=np.uint8)
-        self.y, self.x = np.mgrid[:224, :224] / 2.24 + .5 / 2.24
+    def __init__(self, palette, size=112):
+        self.pixels = np.zeros((size*2, size*2, 4), dtype=np.uint8)
+        self.y, self.x = (np.mgrid[:size*2, :size*2]+.5)*100/(size*2)
         self.palette = palette
 
     def paint(self, mask, color="ink"):
@@ -54,8 +59,8 @@ class Ink:
         self.paint(distance <= radius if width is None else abs(distance-radius) <= width/2, color)
 
 
-def draw_icon(name, palette=PALETTE):
-    p = Ink(palette)
+def draw_icon(name, palette=PALETTE, size=112):
+    p = Ink(palette,size)
     if name in ("panel", "button"):
         p.line([(5,20),(5,5),(20,5)], 1.2, "border")
         p.line([(80,5),(95,5),(95,20)], 1.2, "border")
@@ -174,53 +179,213 @@ def draw_icon(name, palette=PALETTE):
     elif name == "credits":
         p.polygon([(28,76),(36,43),(73,13),(86,23),(63,62)],"gold")
         p.line([(23,86),(72,35)],3,"ink"); p.line([(18,90),(80,90)],2,"border")
-    return np.rint(p.pixels.reshape(112,2,112,2,4).mean(axis=(1,3))).astype(np.uint8)
+    elif name=='area_patio':
+        p.line([(19,87),(19,42),(29,23),(50,12),(71,23),(81,42),(81,87)],7,'border')
+        p.line([(34,86),(34,44),(50,29),(66,44),(66,86)],5,'gold')
+        p.polygon([(50,51),(60,68),(50,78),(40,68)],'gold')
+    elif name=='area_forge':
+        p.polygon([(12,29),(87,29),(77,45),(60,49),(59,68),(76,80),(25,80),(39,66),(39,49),(25,44)],'muted')
+        p.line([(22,24),(74,24)],4,'gold');p.line([(45,52),(55,52)],4,'gold')
+    elif name=='area_marsh':
+        for x,h in ((26,34),(50,15),(74,39)):
+            p.line([(x,76),(x,h)],3,'stamina');p.line([(x,h+12),(x-10,h+3)],4,'stamina')
+        for y in (78,88):p.line([(14,y),(30,y-3),(50,y+2),(70,y-3),(86,y)],3,'mana')
+    elif name=='area_cathedral':
+        p.line([(18,87),(18,43),(50,8),(82,43),(82,87)],5,'mana')
+        p.line([(34,86),(34,49),(50,30),(66,49),(66,86)],4,'gold')
+        p.line([(50,42),(50,78)],4);p.line([(39,57),(61,57)],4)
+    elif name=='area_ossuary':
+        p.polygon([(17,88),(17,57),(26,43),(36,57),(36,88),(42,88),(42,33),(50,17),(58,33),(58,88),(64,88),(64,57),(74,43),(83,57),(83,88)],'muted')
+        p.circle(50,47,7,'panel');p.line([(13,90),(87,90)],3,'gold')
+    return np.rint(p.pixels.reshape(size,2,size,2,4).mean(axis=(1,3))).astype(np.uint8)
 
 
-def build_rgba(palette=PALETTE):
-    canvas = np.zeros((SIZE, SIZE, 4), dtype=np.uint8)
-    for index, name in enumerate(NAMES):
-        tile = np.pad(draw_icon(name, palette), ((GUTTER,GUTTER),(GUTTER,GUTTER),(0,0)), mode="edge")
-        x,y = index % 8 * CELL, index // 8 * CELL
-        canvas[y:y+CELL,x:x+CELL] = tile
+def profile_for_height(height):
+    return '1080p' if height<=1080 else '1440p' if height<=1440 else '4k'
+
+
+@lru_cache(maxsize=1)
+def regions():
+    """One stable UV layout for all three art profiles, including extruded gutters."""
+    requests=[]
+    for name in NAMES:
+        states=BUTTON_STATES if name=='button' else ICON_STATES
+        sizes={'large':(96,96)} if name in ('panel','button') else {'large':(144,24)} if name=='bar' else {'small':(72,72),'large':(144,144)}
+        for detail,(width,height) in sizes.items():
+            requests.extend((f'{name}:{detail}:{state}',width+2*GUTTER,height+2*GUTTER) for state in states)
+    requests.append(('ember:crest:normal',520,520))
+    free=[(0,0,SIZE,SIZE)];result={}
+    for key,width,height in sorted(requests,key=lambda r:(-r[1]*r[2],r[0])):
+        fits=[(min(w-width,h-height),max(w-width,h-height),y,x) for x,y,w,h in free if width<=w and height<=h]
+        if not fits:raise RuntimeError('Sprite atlas capacity exceeded: '+key)
+        _,_,y,x=min(fits);right,bottom=x+width,y+height
+        remaining=[]
+        for fx,fy,fw,fh in free:
+            if fx>=right or fx+fw<=x or fy>=bottom or fy+fh<=y:
+                remaining.append((fx,fy,fw,fh));continue
+            if fx<x:remaining.append((fx,fy,x-fx,fh))
+            if fx+fw>right:remaining.append((right,fy,fx+fw-right,fh))
+            if fy<y:remaining.append((fx,fy,fw,y-fy))
+            if fy+fh>bottom:remaining.append((fx,bottom,fw,fy+fh-bottom))
+        free=[r for i,r in enumerate(remaining) if not any(i!=j and r[0]>=s[0] and r[1]>=s[1] and r[0]+r[2]<=s[0]+s[2] and r[1]+r[3]<=s[1]+s[3] and (r!=s or j<i) for j,s in enumerate(remaining))]
+        result[key]=(x+GUTTER,y+GUTTER,width-2*GUTTER,height-2*GUTTER)
+    return result
+
+
+def _theme(name):
+    if name in ('ember','bonfire','flask','area_forge'):return THEMES['bonfire']
+    if name in ('spell','healing','staff','frost','area_cathedral'):return THEMES['magic']
+    if name in ('poison','curse','area_marsh','area_ossuary'):return THEMES['enemy']
+    if name in ('ring','credits','levels','soul'):return THEMES['boss']
+    return THEMES['combat']
+
+
+def _finish(raw,name,detail,profile,state,seed):
+    h,w=raw.shape[:2];y,x=np.mgrid[:h,:w]/max(1,w-1)
+    rgb=raw[:,:,:3].astype(np.float32)/255;alpha=raw[:,:,3].astype(np.float32)/255
+    # Fixed light from the upper left; etched detail is omitted on small icons.
+    shade=.76+.20*(1-y)+.13*(1-x)
+    if detail!='small':
+        phase=int(hashlib.sha256((name+str(seed)).encode()).hexdigest()[:4],16)
+        shade+=.035*np.sin((x*39+y*13+phase)*(1 if profile=='1080p' else 1.4 if profile=='1440p' else 1.8))
+        shade+=.06*np.maximum(0,1-abs(x+y-.75)*18)
+    rgb=np.clip(rgb*shade[:,:,None],0,1)
+    outline=np.maximum.reduce([np.roll(alpha,(dy,dx),(0,1)) for dx,dy in ((0,0),(-1,0),(1,0),(0,-1),(0,1))])
+    shadow=np.roll(outline,(max(1,h//48),max(1,w//72)),(0,1))*.65
+    edge=np.maximum(0,outline-alpha)
+    color=np.array(_theme(name)['shadow'][:3])
+    total=np.maximum(alpha,np.maximum(edge*.9,shadow))
+    ink=rgb*alpha[:,:,None]+color[None,None,:]*np.maximum(0,total-alpha)[:,:,None]
+    if state=='focus':
+        glow=np.maximum.reduce([np.roll(outline,(dy,dx),(0,1)) for dx,dy in ((-2,0),(2,0),(0,-2),(0,2))])
+        extra=np.maximum(0,glow-total)*.45;ink+=extra[:,:,None]*np.array(_theme(name)['rim'][:3]);total+=extra
+        ink*=1.08
+    elif state=='disabled':
+        gray=ink.mean(axis=2);ink=gray[:,:,None]*np.array([.65,.69,.71]);total*=.60;ink*=.60
+    result=np.zeros_like(raw)
+    result[:,:,:3]=np.rint(np.clip(ink/np.maximum(total[:,:,None],.00001),0,1)*255).astype(np.uint8)
+    result[:,:,3]=np.rint(np.clip(total,0,1)*255).astype(np.uint8)
+    return result
+
+
+def _frame(name,state,palette):
+    p=Ink(palette,96)
+    accent='muted' if state=='disabled' else 'gold'
+    width=1.6 if state in ('hover','focus','gamepad') else .9
+    for a,b,c in (((5,24),(5,5),(24,5)),((76,5),(95,5),(95,24)),((95,76),(95,95),(76,95)),((24,95),(5,95),(5,76))):
+        p.line([a,b,c],width,accent if name=='button' else 'border')
+    p.line([(24,5),(76,5)],.7,'border');p.line([(24,95),(76,95)],.7,'border')
+    p.line([(5,24),(5,76)],.6,'border');p.line([(95,24),(95,76)],.6,'border')
+    if state in ('focus','gamepad'):
+        for x,y in ((7,7),(93,7),(93,93),(7,93)):
+            p.polygon([(x,y-3),(x+3,y),(x,y+3),(x-3,y)],accent)
+    if state=='gamepad':
+        for x in (44,56):p.circle(x,7,2,'ink')
+    elif state=='hover':p.line([(25,9),(75,9)],1.8,'ink')
+    elif state=='pressed':
+        p.line([(9,25),(9,9),(75,9)],2,'panel');p.line([(25,91),(91,91),(91,25)],1.6,'muted')
+    elif state=='normal':p.polygon([(47,5),(50,8),(53,5),(50,2)],accent)
+    return np.rint(p.pixels.reshape(96,2,96,2,4).mean(axis=(1,3))).astype(np.uint8)
+
+
+def build_rgba(palette=PALETTE,*,profile='1080p',seed=17):
+    if profile not in PROFILES:raise ValueError('Unknown sprite profile: '+profile)
+    canvas=np.zeros((SIZE,SIZE,4),dtype=np.uint8);base={}
+    for key,(x,y,w,h) in regions().items():
+        name,detail,state=key.split(':')
+        if name in ('panel','button'):tile=_frame(name,state,palette)
+        elif name=='bar':
+            yy,xx=np.mgrid[:h,:w];value=.57+.36*(1-yy/max(1,h-1))+.04*np.sin(xx*.22)
+            value[1:3]=1.;value[-2:]=.4
+            tile=np.empty((h,w,4),dtype=np.uint8);tile[:,:,:3]=np.rint(value[:,:,None]*255);tile[:,:,3]=255
+            if state=='disabled':tile[:,:,:3]//=2
+            elif state=='focus':tile[:,:,:3]=np.minimum(tile[:,:,:3].astype(int)+15,255)
+        else:
+            if (name,detail) not in base:base[name,detail]=draw_icon(name,palette,w)
+            tile=_finish(base[name,detail],name,detail,profile,state,seed)
+        tile=np.pad(tile,((GUTTER,GUTTER),(GUTTER,GUTTER),(0,0)),mode='edge')
+        canvas[y-GUTTER:y+h+GUTTER,x-GUTTER:x+w+GUTTER]=tile
     return canvas
 
 
 def palette_digest(palette=PALETTE):
-    return hashlib.sha256(json.dumps(dict(palette),sort_keys=True).encode()).hexdigest()
+    return hashlib.sha256(json.dumps(dict(colors=dict(palette),themes={k:dict(v) for k,v in THEMES.items()}),sort_keys=True).encode()).hexdigest()
 
 
-def write_atlas(directory: Path, palette=PALETTE):
+def write_atlas(directory: Path, palette=PALETTE,*,profile='1080p',seed=17):
     directory.mkdir(parents=True, exist_ok=True)
-    pixels = build_rgba(palette)
+    pixels = build_rgba(palette,profile=profile,seed=seed)
     def chunk(name, data):
         return struct.pack('!I',len(data))+name+data+struct.pack('!I',zlib.crc32(name+data)&0xffffffff)
     raw = b''.join(b'\0'+row.tobytes() for row in pixels)
     png = b'\x89PNG\r\n\x1a\n'+chunk(b'IHDR',struct.pack('!2I5B',SIZE,SIZE,8,6,0,0,0))+chunk(b'IDAT',zlib.compress(raw,9))+chunk(b'IEND',b'')
-    (directory/'atlas.png').write_bytes(png)
-    report = dict(revision=REVISION,size=SIZE,cell=CELL,gutter=GUTTER,names=list(NAMES),
+    stem='atlas' if profile=='1080p' else 'atlas-'+profile
+    (directory/(stem+'.png')).write_bytes(png)
+    report = dict(revision=REVISION,size=SIZE,gutter=GUTTER,names=list(NAMES),profile=profile,seed=seed,
+        regions={key:list(value) for key,value in regions().items()},states=list(ICON_STATES),button_states=list(BUTTON_STATES),
         palette_sha256=palette_digest(palette),png_sha256=hashlib.sha256(png).hexdigest())
-    (directory/'atlas.json').write_text(json.dumps(report,indent=2),encoding='utf8')
+    (directory/(stem+'.json')).write_text(json.dumps(report,indent=2)+'\n',encoding='utf8')
     return report
 
 
+@lru_cache(maxsize=256)
+def sprite_mesh(width,height,frame):
+    if frame:
+        corner=min(12,width/3,height/3)
+        xs,ys=(0,corner,width-corner,width),(0,corner,height-corner,height)
+        us,vs=(0,.22,.78,1),(1,.78,.22,0)
+    else:xs,ys,us,vs=(0,width),(0,height),(0,1),(1,0)
+    data=GeomVertexData('ui-sprite',GeomVertexFormat.get_v3t2(),Geom.UH_static)
+    vertex,uv=GeomVertexWriter(data,'vertex'),GeomVertexWriter(data,'texcoord')
+    triangles=GeomTriangles(Geom.UH_static);count=0
+    for row in range(len(ys)-1):
+        for col in range(len(xs)-1):
+            if frame and row==col==1:continue
+            for cx,cy in ((col,row),(col+1,row),(col+1,row+1),(col,row+1)):
+                vertex.add_data3(xs[cx],-.005,-ys[cy]);uv.add_data2(us[cx],vs[cy])
+            triangles.add_vertices(count,count+2,count+1);triangles.add_vertices(count,count+3,count+2);count+=4
+    geom=Geom(data);geom.add_primitive(triangles)
+    return geom
+
+
 class SpriteAtlas:
-    def __init__(self, directory: Path | None = None, palette=PALETTE):
+    def __init__(self, directory: Path | None = None, palette=PALETTE,*,height=720):
         self.texture = Texture('vigilia-ui-atlas')
+        self.directory,self.palette=directory,palette
+        self.profile=None
+        self.art_profile=None
+        self.select_profile(height)
+
+    def select_profile(self,height):
+        profile=profile_for_height(height)
+        if self.profile==profile:return
+        self.profile=profile
         self.source = 'procedural'
         try:
-            report = json.loads((directory/'atlas.json').read_text(encoding='utf8'))
-            path = directory/'atlas.png'
+            stem='atlas' if profile=='1080p' else 'atlas-'+profile
+            report = json.loads((self.directory/(stem+'.json')).read_text(encoding='utf8'))
+            path = self.directory/(stem+'.png')
             valid = (report['revision']==REVISION and report['names']==list(NAMES)
-                and report['palette_sha256']==palette_digest(palette)
+                and report['profile']==profile and report['regions']=={k:list(v) for k,v in regions().items()}
+                and report['palette_sha256']==palette_digest(self.palette)
                 and report['png_sha256']==hashlib.sha256(path.read_bytes()).hexdigest())
-            if valid and self.texture.read(Filename.from_os_specific(str(path))) and self.texture.get_x_size()==SIZE and self.texture.get_y_size()==SIZE:
+            candidate=Texture('ui-profile-candidate')
+            if valid and candidate.read(Filename.from_os_specific(str(path))) and candidate.get_x_size()==SIZE and candidate.get_y_size()==SIZE:
+                self.texture.setup_2d_texture(SIZE,SIZE,Texture.T_unsigned_byte,Texture.F_rgba8)
+                self.texture.set_ram_image_as(candidate.get_ram_image_as('RGBA'),'RGBA')
                 self.source = 'atlas'
+                self.art_profile=profile
         except (OSError, ValueError, TypeError, KeyError):
             pass
         if self.source != 'atlas':
+            if self.art_profile is not None:
+                # Missing assets during a resize retain the boot image. Never
+                # regenerate an atlas on a settings/input/render callback.
+                self.source='retained'
+                return
             self.texture.setup_2d_texture(SIZE,SIZE,Texture.T_unsigned_byte,Texture.F_rgba8)
-            self.texture.set_ram_image_as(np.flipud(build_rgba(palette)).tobytes(),'RGBA')
+            self.texture.set_ram_image_as(np.flipud(build_rgba(self.palette,profile=profile)).tobytes(),'RGBA')
+            self.art_profile=profile
         self.texture.set_minfilter(Texture.FT_linear_mipmap_linear)
         self.texture.set_magfilter(Texture.FT_linear)
         self.texture.set_wrap_u(Texture.WM_clamp)
@@ -228,37 +393,30 @@ class SpriteAtlas:
         self.texture.generate_ram_mipmap_images()
 
     @staticmethod
-    def uv(name):
-        index = NAMES.index(name if name in NAMES else 'shard')
-        x,y = index%8*CELL+GUTTER,index//8*CELL+GUTTER
-        return x/SIZE,(x+112)/SIZE,1-(y+112)/SIZE,1-y/SIZE
+    def uv(name,detail='large',state='normal'):
+        name=name if name in NAMES else 'shard'
+        if name in ('panel','button','bar'):detail='large'
+        if f'{name}:{detail}:{state}' not in regions():
+            detail='large' if detail=='crest' else detail
+            state='focus' if state in ('hover','pressed','gamepad') else 'normal'
+        x,y,w,h=regions()[f'{name}:{detail}:{state}']
+        return x/SIZE,(x+w)/SIZE,1-(y+h)/SIZE,1-y/SIZE
+
+    def configure(self,path,name,side,*,state='normal'):
+        detail='crest' if name=='ember' and side>100 and state=='normal' else 'small' if side<=28 else 'large'
+        left,right,bottom,top=self.uv(name,detail,state)
+        stage=TextureStage.get_default()
+        path.set_tex_scale(stage,right-left,top-bottom)
+        path.set_tex_offset(stage,left,bottom)
+        path.set_tag('sprite',name);path.set_tag('sprite-state',state);path.set_tag('sprite-detail',detail)
 
     def attach(self, parent, name, rect, *, frame=False):
         x,y,width,height = rect
-        left,right,bottom,top = self.uv(name)
-        if frame:
-            corner=min(12,width/3,height/3)
-            xs,ys=(x,x+corner,x+width-corner,x+width),(y,y+corner,y+height-corner,y+height)
-            us,vs=(left,left+(right-left)*.22,right-(right-left)*.22,right),(top,top-(top-bottom)*.22,bottom+(top-bottom)*.22,bottom)
-        else:
-            xs,ys,us,vs=(x,x+width),(y,y+height),(left,right),(top,bottom)
-        data=GeomVertexData('ui-sprite',GeomVertexFormat.get_v3t2(),Geom.UH_static)
-        vertex,uv=GeomVertexWriter(data,'vertex'),GeomVertexWriter(data,'texcoord')
-        triangles=GeomTriangles(Geom.UH_static)
-        count=0
-        for row in range(len(ys)-1):
-            for col in range(len(xs)-1):
-                # Frame centers contain no ink: avoid a transparent full-panel draw.
-                if frame and row == col == 1:
-                    continue
-                for cx,cy in ((col,row),(col+1,row),(col+1,row+1),(col,row+1)):
-                    vertex.add_data3(xs[cx],-.005,-ys[cy]); uv.add_data2(us[cx],vs[cy])
-                triangles.add_vertices(count,count+2,count+1); triangles.add_vertices(count,count+3,count+2)
-                count+=4
-        geom=Geom(data); geom.add_primitive(triangles)
-        node=GeomNode(name); node.add_geom(geom)
+        node=GeomNode(name); node.add_geom(sprite_mesh(width,height,frame))
         path=parent.attach_new_node(node)
+        path.set_pos(x,0,-y)
         path.set_texture(self.texture)
         path.set_transparency(TransparencyAttrib.M_alpha)
         path.set_depth_test(False); path.set_depth_write(False)
+        self.configure(path,name,max(width,height))
         return path

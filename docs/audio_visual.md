@@ -6,9 +6,12 @@ controle comparável. A fase6 adiciona onboarding/acessibilidade; a medição
 separada pós-UI passou no cap/estresse e reprovou no p95. Revisão atual:
 [onboarding e limites](qa/onboarding-2026-11-29.md).
 Na7.0, a referência escolhida é a fase5 do par controlado; o alvo histórico
-fica separado. Doze capturas exclusivas foram executadas; a causa continua
-em investigação, sem novos sprites/UI e sem aceite baseado em instrumentação.
+fica separado. Doze capturas exclusivas foram executadas; a7.0 foi encerrada
+por decisão de escopo, sem aceite baseado em instrumentação.
 [Resultados atuais](qa/polish-7.0-ablations-2026-11-29.md).
+A7.1 refina atlas, estados, barras e ícones do mapa.928 testes locais e108
+verificações nativas passaram; a comparação GPU do lote contra a fase6 está
+pendente. [Entrega e plano de medição](qa/sprites-refinement-2026-11-29.md).
 As seções abaixo preservam o histórico de cada entrega.
 
 ## Partitura original

@@ -1,15 +1,22 @@
 # Fechamento da 1.0 — Etapa 5.5
 
-Estado em29/11/2026: fase6 de onboarding/acessibilidade implementada para
+Estado em29/11/2026:7.1 implementada,928 testes locais,108 verificações
+nativas sem estouro de texto. Atlas/estados/barras/mapa refinados; a comparação
+do lote contra a fase6 ainda não foi executada. A7.2 aguarda esse guard.
+[Entrega da7.1](docs/qa/sprites-refinement-2026-11-29.md).
+A7.0 foi encerrada por decisão de escopo, sem apagar a reprovação anterior
+nem declarar causa/otimização comprovada.
+[Decisão e critérios atualizados](docs/qa/polish-7.0-decision-2026-11-29.md).
+
+A fase6 de onboarding/acessibilidade foi implementada para
 revisão,882 testes locais e48 verificações nativas. A correção separada de
 partículas passou no controle comparável (+0,139 ms;59,99 FPS cap60).
 O alvo histórico e o p95 pós-UI permanecem reprovados (+1,328 ms contra1 ms);
-cap60 e estresse120 s passaram. Release não certificada. A7.0 prepara o
-diagnóstico do p95 contra a fase5 controlada:12 capturas exclusivas de30 s
-executadas, sem causa confirmada, sem recuperação declarada e sem iniciar7.1.
+cap60 e estresse120 s passaram. Release não certificada. O diagnóstico da7.0
+comparou a fase5 controlada:12 capturas exclusivas de30 s executadas,
+sem causa confirmada nem recuperação declarada.
 O aparente ganho sem tremor não se repetiu consistentemente; o texto tem
-carga quase igual nas duas fases. Nenhuma alteração no jogo em produção.
-908 testes locais passaram, incluindo a borda corrigida na contagem diagnóstica.
+carga quase igual nas duas fases. Os908 testes dessa entrega foram preservados.
 [Resultados das12 capturas](docs/qa/polish-7.0-ablations-2026-11-29.md).
 [Referência e preparo da7.0](docs/qa/polish-7.0-2026-11-29.md).
 Avaliação humana e comparação ON/OFF dos
@@ -18,7 +25,7 @@ chefes permanecem pendentes. As seções antigas preservam a cronologia.
 
 | Verificação | Estado |
 | --- | --- |
-| Testes locais de regras e contratos | 908 passaram no Windows; os882 da fase6 preservados, incluindo26 novos de diagnóstico/gates |
+| Testes locais de regras e contratos | 928 passaram no Windows; os908 anteriores preservados,20 novos do lote7.1 |
 | Fechar a janela sem salvar | Corrigido e verificado por Alt+F4 real: zero commits no fechamento |
 | Checkpoint coberto por preto antes do commit | Verificado por leitura do frame apresentado |
 | SQLite | WAL, synchronous=NORMAL (1), estado anterior preservado após fechar |

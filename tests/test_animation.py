@@ -126,6 +126,7 @@ def test_hud_bar_easing_accepts_a_new_target_mid_transition():
     backend=PandaUIBackend.__new__(PandaUIBackend)
     backend.root=NodePath('ui');backend.nodes={'hp':NodePath('fill')}
     backend._damage_active=False
+    backend._button_pulses={}
     backend._bar_targets={};backend._bar_active=set();backend._panel_fades={};backend._closing_panels=[]
     backend._transition_age=.15
     backend.fraction('hp',1);backend.fraction('hp',.2);backend.tick(.04)
@@ -142,6 +143,7 @@ def test_menu_closed_mid_fade_does_not_flash_back_to_full_opacity():
     backend=PandaUIBackend.__new__(PandaUIBackend)
     backend.root=NodePath('ui');backend.nodes={}
     backend._damage_active=False
+    backend._button_pulses={}
     backend._bar_active=set();backend._panel_fades={};backend._transition_age=.15
     ghost=NodePath('closing');ghost.set_alpha_scale(.25)
     backend._closing_panels=[[ghost,0.,.25]]

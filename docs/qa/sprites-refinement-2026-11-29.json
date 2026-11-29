@@ -1,0 +1,175 @@
+{
+  "date": "2026-11-29",
+  "phase": "7.1",
+  "status": "implemented_performance_measurement_pending",
+  "phase7_0": "closed_by_explicit_user_scope_acceptance",
+  "scope_decision": "docs/qa/polish-7.0-decision-2026-11-29.md",
+  "parent_before_implementation": "8a0c560061517e486e0ab37ae86e7448a2197821",
+  "atlases": [
+    {
+      "profile": "1080p",
+      "size": 2048,
+      "seed": 17,
+      "regions": 247,
+      "symbols": 42,
+      "png": {
+        "path": "assets/ui_atlas/atlas.png",
+        "sha256": "9fbe5d2c9a1b2c7709e360b6fbb7da044402951713c0754395993e57da126e11",
+        "bytes": 1075572
+      },
+      "metadata": {
+        "path": "assets/ui_atlas/atlas.json",
+        "sha256": "109ce0833346b7a15b42a4f70c528d8a428e008d6a2b98b2e14bd4023ca9e392"
+      }
+    },
+    {
+      "profile": "1440p",
+      "size": 2048,
+      "seed": 17,
+      "regions": 247,
+      "symbols": 42,
+      "png": {
+        "path": "assets/ui_atlas/atlas-1440p.png",
+        "sha256": "edd51e0e2e9caf85f95ba2174618bc577eb1618ca8a64f2f1695d3cb62588bae",
+        "bytes": 1192962
+      },
+      "metadata": {
+        "path": "assets/ui_atlas/atlas-1440p.json",
+        "sha256": "15396c31ae392d6f9b8142b0bcb594ffe02e4c3ef4f02de99720bbac88bbdafd"
+      }
+    },
+    {
+      "profile": "4k",
+      "size": 2048,
+      "seed": 17,
+      "regions": 247,
+      "symbols": 42,
+      "png": {
+        "path": "assets/ui_atlas/atlas-4k.png",
+        "sha256": "115496b14b23debce32be6b37c162acb997c569ad2e997c9db0d7a51a06f0d20",
+        "bytes": 1256545
+      },
+      "metadata": {
+        "path": "assets/ui_atlas/atlas-4k.json",
+        "sha256": "55abd59a27a4e832eb392c5171d746abb882d88e2a52f2492102d2931b632cac"
+      }
+    }
+  ],
+  "native": [
+    {
+      "path": "artifacts/polish-7.1-2026-11-29/gallery-1080-final/report.json",
+      "sha256": "d32384900379f0ff7cde334cee0fe78f0c4f0a834be574ae40772a89a737a8cf",
+      "resolution": [
+        1920,
+        1080
+      ],
+      "screens": 27,
+      "overflows": 0,
+      "atlas_source": "atlas",
+      "atlas_profile": "1080p",
+      "mipmaps": 12,
+      "shared_font": true,
+      "empty_assets": false,
+      "font_sha256": "bfb7bb691513f12e734dc346c03a03f784912432d7e3fa8e56efcf906fe86b3d"
+    },
+    {
+      "path": "artifacts/polish-7.1-2026-11-29/gallery-1440/report.json",
+      "sha256": "0c8660fdad99556694e617e258f85b6f67d5b28de8b3cd0e7cc1f1095671fdab",
+      "resolution": [
+        2560,
+        1440
+      ],
+      "screens": 27,
+      "overflows": 0,
+      "atlas_source": "atlas",
+      "atlas_profile": "1440p",
+      "mipmaps": 12,
+      "shared_font": true,
+      "empty_assets": false,
+      "font_sha256": "bfb7bb691513f12e734dc346c03a03f784912432d7e3fa8e56efcf906fe86b3d"
+    },
+    {
+      "path": "artifacts/polish-7.1-2026-11-29/gallery-4k-final/report.json",
+      "sha256": "3db61ec51d0cc71c0ef7afbc8f2410e5c2209de223cffc46c326bb6b03f38fb7",
+      "resolution": [
+        3840,
+        2160
+      ],
+      "screens": 27,
+      "overflows": 0,
+      "atlas_source": "atlas",
+      "atlas_profile": "4k",
+      "mipmaps": 12,
+      "shared_font": true,
+      "empty_assets": false,
+      "font_sha256": "bfb7bb691513f12e734dc346c03a03f784912432d7e3fa8e56efcf906fe86b3d"
+    },
+    {
+      "path": "artifacts/polish-7.1-2026-11-29/empty-1440/report.json",
+      "sha256": "63d1d0147ae36c324267cc06da06f65bcd9b3f13c801d57556dd1baac1f67028",
+      "resolution": [
+        2560,
+        1440
+      ],
+      "screens": 27,
+      "overflows": 0,
+      "atlas_source": "procedural",
+      "atlas_profile": "1440p",
+      "mipmaps": 12,
+      "shared_font": true,
+      "empty_assets": true,
+      "font_sha256": null
+    }
+  ],
+  "total_native_screens": 108,
+  "tests": {
+    "local_passed": 928,
+    "previous_preserved": 908,
+    "new_cases": 20,
+    "seconds": 42.17,
+    "junit": {
+      "path": "artifacts/polish-7.1-2026-11-29/pytest-final.xml",
+      "sha256": "6e025b3119d4d0ab780ca462709b4880aaf77281a6ae55573e879daf4a12ae9e"
+    }
+  },
+  "reference": {
+    "commit": "2efb7a5d92445b4a91a4562aa33f82a17d54ae71",
+    "normalized_source_data_sha256": "a08d78582e882881fbf7c5e147e46d13fac4d76266753226e16c6e01af4b31c8",
+    "files": 128,
+    "scope": "Tracked src/data/main.py; generated assets and harness are not included",
+    "atlas_png_sha256": "ca13b61b1118558dc15c62793261536c24653dd360a45b772e2f3fb35e1173f5",
+    "font_sha256": "bfb7bb691513f12e734dc346c03a03f784912432d7e3fa8e56efcf906fe86b3d"
+  },
+  "performance": {
+    "executed": false,
+    "reason": "User selected: Finalize codigo e documentacao; medimos depois",
+    "budget_p95_delta_vs_phase6_ms": 1.5,
+    "release_acceptance": false,
+    "phase7_2": "wait_for_batch_guard",
+    "historical_phase3_target": "separate",
+    "original_phase6_vs_phase5_p95_delta_ms": 1.3283,
+    "prepared_cases": 7,
+    "plan": {
+      "path": "artifacts/polish-7.1-2026-11-29/batch-plan.json",
+      "sha256": "061742c62b5c198973e2fba0fa914042fccafe3c4fc31818b5c4f30b0a1b3b59"
+    }
+  },
+  "final_release_protocol": {
+    "phase": "7.4",
+    "seconds_per_capture": 300,
+    "repetitions_per_condition": 3,
+    "conditions": [
+      "phase5",
+      "phase7.3",
+      "release"
+    ],
+    "statistical_equivalence_claim": false
+  },
+  "limitations": [
+    "Native UI fixtures are not a human playthrough or GPU performance acceptance.",
+    "Gamepad visual state only; no physical device validated.",
+    "Individual sprite median cost at0.05ms has not been measured."
+  ],
+  "fixed_step_ast_unchanged": true,
+  "protected_save_sha256": "f0b24f3a502357b263055447fe0c4942efe55a66fd4e78ec826ed5974cc198c6"
+}

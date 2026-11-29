@@ -1,6 +1,15 @@
 # A Vigília das Cinzas
 
-Fase 6 disponível para revisão: seis dicas de primeira sessão com as teclas
+7.1 implementada para revisão: atlas2048 com42 símbolos,247 regiões,
+seis estados de botão, barras com acabamento e ícones das cinco áreas.
+Há perfis1080p/1440p/4K, mipmaps e fallback procedural. A troca de estado
+reutiliza a malha e a textura.928 testes locais e108 verificações nativas
+de tela passaram, sem estouro de texto. A comparação GPU contra a fase6
+está preparada e ainda não foi executada; a7.2 depende desse guard.
+[Entrega e limites da7.1](docs/qa/sprites-refinement-2026-11-29.md) ·
+[Decisão de encerramento da7.0](docs/qa/polish-7.0-decision-2026-11-29.md).
+
+A fase6 permanece: seis dicas de primeira sessão com as teclas
 atuais, HUD75/100/125/150%, texto maior, redução de flashes/tremor, paletas do
 HUD e modos de segurar/alternar. Opções → Acessibilidade permite configurar
 esses recursos. As dicas podem ser desligadas e não alteram dificuldade.
@@ -10,19 +19,18 @@ passaram em720p/1080p. A otimização separada das partículas passou na compara
 atual: delta livre+0,139 ms, cap59,99 FPS. O alvo histórico continua aberto.
 A comparação depois da UI foi medida e reprovou no p95: +1,328 ms, acima de
 1 ms. O cap60 passou e o estresse com2.000 partículas/oito rótulos ficou sem
-frames acima de50 ms. Nenhum aceite gráfico integral. A7.0 está em investigação:
-comparação contra a fase5 controlada,12 capturas exclusivas executadas e
-causa ainda não isolada; sprites/UI da7.1 continuam bloqueados.
+frames acima de50 ms. Nenhum aceite gráfico integral. A7.0 foi encerrada
+por decisão de escopo do usuário após12 capturas exclusivas inconclusivas.
+O resultado anterior não foi apagado nem declarado corrigido.
 As mudanças de texto são reais e quase iguais nas duas fases; o aparente
 ganho sem tremor não se repetiu de forma consistente.
-908 testes locais passaram, incluindo a correção de uma borda nos contadores
-por rótulo; os dados originais das capturas foram preservados.
+Os dados originais das capturas foram preservados.
 [Resultados das12 capturas](docs/qa/polish-7.0-ablations-2026-11-29.md) ·
 [Preparo e critérios da7.0](docs/qa/polish-7.0-2026-11-29.md) ·
 [Onboarding e limites](docs/qa/onboarding-2026-11-29.md) ·
 [Otimização e medições anteriores à UI](docs/qa/particles-prefix-2026-11-28.md).
 
-Interface da fase 3: atlas original com 36 símbolos e molduras, cores em
+Interface inicial da fase3: atlas original com36 símbolos e molduras, cores em
 `data/palette.toml`, uma fonte compartilhada e escala de HUD até 150%.
 Ícones e material da arena têm reserva procedural se `assets/` estiver vazio.
 Geração opcional: `python tools/sprite_gen.py`.

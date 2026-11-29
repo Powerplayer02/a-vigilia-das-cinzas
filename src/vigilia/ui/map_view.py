@@ -5,6 +5,9 @@ from vigilia.core.mathx import Vec3
 from vigilia.ui.widgets import Panel, Label, Sprite
 from vigilia.ui.text_render import TITLE, GOLD, MUTED, SECONDARY
 
+AREA_ICONS={'patio_da_vigilia':'area_patio','forno_da_vigilia':'area_forge',
+    'pantano_das_cinzas':'area_marsh','catedral_submersa':'area_cathedral','ruinas_subterraneas':'area_ossuary'}
+
 
 class MapView:
     def __init__(self, backend, query: IMapDataProvider):
@@ -51,6 +54,10 @@ class MapView:
             px, py = self.project(Vec3(x, y + height))
             Panel(b, "menu.map.region." + region.id, (px, py, width * scale, height * scale),
                   parent=self.content.key, color=(.13, .17, .18, 1) if region.id == "patio_da_vigilia" else (.20, .15, .09, 1))
+            if region.id in state[0]:
+                side=min(24,max(12,width*scale*.2),max(12,height*scale*.2))
+                Sprite(b,'menu.map.area_icon.'+region.id,AREA_ICONS.get(region.id,'map'),
+                    (px+width*scale-side-5,py+height*scale-side-5,side,side),parent=self.content.key)
             Label(b, "menu.map.name." + region.id, (b.t("area." + region.id) if self.focused else str(all_regions.index(region)+1)), (px + 6, py + 8, width * scale - 12, 46),
                   parent=self.content.key, size=14, color=GOLD)
         for marker in self.query.bonfires():

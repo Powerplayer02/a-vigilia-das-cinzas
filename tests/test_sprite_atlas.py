@@ -10,7 +10,7 @@ import pytest
 from vigilia.core.palette import PALETTE, DEFAULTS, load_palette
 from vigilia.core.views import StatusView
 from vigilia.engine.sprite_atlas import (NAMES, CELL, GUTTER, SIZE, SpriteAtlas,
-    build_rgba, write_atlas)
+    build_rgba, write_atlas,regions)
 from vigilia.engine.ui import fallback_text
 from vigilia.ui.hud import HUD
 from ui_fakes import BackendFake, QueryFake
@@ -37,9 +37,9 @@ def test_engine_font_fallback_keeps_readable_equivalents_for_missing_glyphs():
 
 def test_each_icon_is_distinct_nonempty_and_has_extruded_gutter(atlas_pixels):
     hashes=[]
-    for index,name in enumerate(NAMES):
-        x,y=index%8*CELL,index//8*CELL
-        tile=atlas_pixels[y:y+CELL,x:x+CELL]
+    for name in NAMES:
+        x,y,w,h=regions()[name+':large:normal']
+        tile=atlas_pixels[y-GUTTER:y+h+GUTTER,x-GUTTER:x+w+GUTTER]
         assert np.count_nonzero(tile[:,:,3]) > 50, name
         assert np.array_equal(tile[:GUTTER], np.repeat(tile[GUTTER:GUTTER+1],GUTTER,axis=0))
         assert np.array_equal(tile[:,:GUTTER], np.repeat(tile[:,GUTTER:GUTTER+1],GUTTER,axis=1))
@@ -47,7 +47,7 @@ def test_each_icon_is_distinct_nonempty_and_has_extruded_gutter(atlas_pixels):
             hashes.append(hashlib.sha256(tile.tobytes()).hexdigest())
         left,right,bottom,top=SpriteAtlas.uv(name)
         assert 0<=left<right<=1 and 0<=bottom<top<=1
-        assert right-left == top-bottom == 112/SIZE
+        assert right-left==w/SIZE and top-bottom==h/SIZE
     assert len(set(hashes))==len(hashes)
 
 
@@ -59,7 +59,7 @@ def test_disk_and_empty_assets_have_identical_mipmapped_texture(tmp_path):
     for atlas in (disk,fallback):
         assert atlas.texture.get_minfilter()==Texture.FT_linear_mipmap_linear
         assert atlas.texture.get_magfilter()==Texture.FT_linear
-        assert atlas.texture.get_num_ram_mipmap_images() == 11
+        assert atlas.texture.get_num_ram_mipmap_images() == 12
     assert report['png_sha256']==hashlib.sha256((tmp_path/'atlas.png').read_bytes()).hexdigest()
     (tmp_path/'atlas.png').write_bytes(b'corrupt')
     assert SpriteAtlas(tmp_path).source=='procedural'

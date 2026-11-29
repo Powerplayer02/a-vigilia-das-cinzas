@@ -62,7 +62,9 @@ def verify(output, width, height, empty_assets=False):
                     if low.x < -2 or high.x > w+3 or -low.z > h+4:
                         overflow.append(dict(key=key,content=b.labels[key].get_text(),
                             rendered=[round(low.x,2),round(high.x,2),round(-low.z,2)],box=[w,h]))
-                rows.append(dict(screen=name,image=path.name,overflows=overflow))
+                sprites=sorted({node.get_tag('sprite') for node in b.root.find_all_matches('**') if node.has_tag('sprite')})
+                assert len(sprites)>=2,name
+                rows.append(dict(screen=name,image=path.name,overflows=overflow,sprites=sprites))
 
             capture('main-menu')
             game.front.show(AppState.SLOT_SELECT); capture('slots')
@@ -100,12 +102,19 @@ def verify(output, width, height, empty_assets=False):
                 active_boss=lambda:BossView('Custódio da Última Brasa',734,4700,3))
             game.hud.tick(); capture('hud-boss')
             game.hud.accessibility(1.5,True); capture('hud-accessible')
+            from sprite_workload import prepare_gallery
+            prepare_gallery(game);capture('sprite-states')
+            if hasattr(b,'button_state'):
+                for state in ('normal','hover','pressed','disabled','focus','gamepad'):
+                    key='qa.sprites.state.'+state
+                    assert b._button_surfaces[key].get_tag('sprite-state')==state
             assert all(label.get_font().this==b.font.this for label in b.labels.values())
             result=dict(resolution=[width,height],screens=rows,atlas_source=b.atlas.source,
                 mipmaps=b.atlas.texture.get_num_ram_mipmap_images(),shared_font=True,
                 font_source='cmss12 (engine fallback)' if empty_assets else 'assets/fonts/ui.ttf',
                 font_sha256=None if empty_assets else hashlib.sha256((assets/'fonts/ui.ttf').read_bytes()).hexdigest(),
                 empty_assets=empty_assets,scope='Presentation fixtures; not human perception or gameplay difficulty')
+            result['atlas_profile']=getattr(b.atlas,'profile','legacy')
             (output/'report.json').write_text(json.dumps(result,indent=2,ensure_ascii=False),encoding='utf8')
             print(json.dumps(dict(resolution=result['resolution'],screens=len(rows),
                 overflows=sum(len(r['overflows']) for r in rows),atlas_source=result['atlas_source']),indent=2))

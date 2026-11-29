@@ -1,8 +1,7 @@
 {
-  "revision": 1,
-  "size": 1024,
-  "cell": 128,
-  "gutter": 8,
+  "revision": 2,
+  "size": 2048,
+  "gutter": 4,
   "names": [
     "panel",
     "button",
@@ -39,8 +38,1513 @@
     "confirm",
     "chevron",
     "levels",
-    "credits"
+    "credits",
+    "area_patio",
+    "area_forge",
+    "area_marsh",
+    "area_cathedral",
+    "area_ossuary",
+    "bar"
   ],
-  "palette_sha256": "a1cf64205c55b24c02d864536ea3db6ae9c0c41f94f45dfeea9a11e1bcc55208",
-  "png_sha256": "ca13b61b1118558dc15c62793261536c24653dd360a45b772e2f3fb35e1173f5"
+  "profile": "1080p",
+  "seed": 17,
+  "regions": {
+    "ember:crest:normal": [
+      4,
+      4,
+      512,
+      512
+    ],
+    "area_cathedral:large:disabled": [
+      524,
+      4,
+      144,
+      144
+    ],
+    "area_cathedral:large:focus": [
+      676,
+      4,
+      144,
+      144
+    ],
+    "area_cathedral:large:normal": [
+      828,
+      4,
+      144,
+      144
+    ],
+    "area_forge:large:disabled": [
+      980,
+      4,
+      144,
+      144
+    ],
+    "area_forge:large:focus": [
+      1132,
+      4,
+      144,
+      144
+    ],
+    "area_forge:large:normal": [
+      1284,
+      4,
+      144,
+      144
+    ],
+    "area_marsh:large:disabled": [
+      1436,
+      4,
+      144,
+      144
+    ],
+    "area_marsh:large:focus": [
+      1588,
+      4,
+      144,
+      144
+    ],
+    "area_marsh:large:normal": [
+      1740,
+      4,
+      144,
+      144
+    ],
+    "area_ossuary:large:disabled": [
+      1892,
+      4,
+      144,
+      144
+    ],
+    "area_ossuary:large:focus": [
+      524,
+      156,
+      144,
+      144
+    ],
+    "area_ossuary:large:normal": [
+      676,
+      156,
+      144,
+      144
+    ],
+    "area_patio:large:disabled": [
+      828,
+      156,
+      144,
+      144
+    ],
+    "area_patio:large:focus": [
+      980,
+      156,
+      144,
+      144
+    ],
+    "area_patio:large:normal": [
+      1132,
+      156,
+      144,
+      144
+    ],
+    "armor:large:disabled": [
+      1284,
+      156,
+      144,
+      144
+    ],
+    "armor:large:focus": [
+      1436,
+      156,
+      144,
+      144
+    ],
+    "armor:large:normal": [
+      1588,
+      156,
+      144,
+      144
+    ],
+    "axe:large:disabled": [
+      1740,
+      156,
+      144,
+      144
+    ],
+    "axe:large:focus": [
+      1892,
+      156,
+      144,
+      144
+    ],
+    "axe:large:normal": [
+      524,
+      308,
+      144,
+      144
+    ],
+    "back:large:disabled": [
+      676,
+      308,
+      144,
+      144
+    ],
+    "back:large:focus": [
+      828,
+      308,
+      144,
+      144
+    ],
+    "back:large:normal": [
+      980,
+      308,
+      144,
+      144
+    ],
+    "bleed:large:disabled": [
+      1132,
+      308,
+      144,
+      144
+    ],
+    "bleed:large:focus": [
+      1284,
+      308,
+      144,
+      144
+    ],
+    "bleed:large:normal": [
+      1436,
+      308,
+      144,
+      144
+    ],
+    "bonfire:large:disabled": [
+      1588,
+      308,
+      144,
+      144
+    ],
+    "bonfire:large:focus": [
+      1740,
+      308,
+      144,
+      144
+    ],
+    "bonfire:large:normal": [
+      1892,
+      308,
+      144,
+      144
+    ],
+    "chevron:large:disabled": [
+      524,
+      460,
+      144,
+      144
+    ],
+    "chevron:large:focus": [
+      4,
+      524,
+      144,
+      144
+    ],
+    "chevron:large:normal": [
+      156,
+      524,
+      144,
+      144
+    ],
+    "confirm:large:disabled": [
+      308,
+      524,
+      144,
+      144
+    ],
+    "confirm:large:focus": [
+      676,
+      460,
+      144,
+      144
+    ],
+    "confirm:large:normal": [
+      828,
+      460,
+      144,
+      144
+    ],
+    "controls:large:disabled": [
+      980,
+      460,
+      144,
+      144
+    ],
+    "controls:large:focus": [
+      1132,
+      460,
+      144,
+      144
+    ],
+    "controls:large:normal": [
+      1284,
+      460,
+      144,
+      144
+    ],
+    "credits:large:disabled": [
+      1436,
+      460,
+      144,
+      144
+    ],
+    "credits:large:focus": [
+      1588,
+      460,
+      144,
+      144
+    ],
+    "credits:large:normal": [
+      1740,
+      460,
+      144,
+      144
+    ],
+    "curse:large:disabled": [
+      1892,
+      460,
+      144,
+      144
+    ],
+    "curse:large:focus": [
+      4,
+      676,
+      144,
+      144
+    ],
+    "curse:large:normal": [
+      4,
+      828,
+      144,
+      144
+    ],
+    "ember:large:disabled": [
+      4,
+      980,
+      144,
+      144
+    ],
+    "ember:large:focus": [
+      4,
+      1132,
+      144,
+      144
+    ],
+    "ember:large:normal": [
+      4,
+      1284,
+      144,
+      144
+    ],
+    "exit:large:disabled": [
+      4,
+      1436,
+      144,
+      144
+    ],
+    "exit:large:focus": [
+      4,
+      1588,
+      144,
+      144
+    ],
+    "exit:large:normal": [
+      4,
+      1740,
+      144,
+      144
+    ],
+    "flask:large:disabled": [
+      4,
+      1892,
+      144,
+      144
+    ],
+    "flask:large:focus": [
+      156,
+      676,
+      144,
+      144
+    ],
+    "flask:large:normal": [
+      156,
+      828,
+      144,
+      144
+    ],
+    "frost:large:disabled": [
+      156,
+      980,
+      144,
+      144
+    ],
+    "frost:large:focus": [
+      156,
+      1132,
+      144,
+      144
+    ],
+    "frost:large:normal": [
+      156,
+      1284,
+      144,
+      144
+    ],
+    "healing:large:disabled": [
+      156,
+      1436,
+      144,
+      144
+    ],
+    "healing:large:focus": [
+      156,
+      1588,
+      144,
+      144
+    ],
+    "healing:large:normal": [
+      156,
+      1740,
+      144,
+      144
+    ],
+    "heart:large:disabled": [
+      156,
+      1892,
+      144,
+      144
+    ],
+    "heart:large:focus": [
+      308,
+      676,
+      144,
+      144
+    ],
+    "heart:large:normal": [
+      308,
+      828,
+      144,
+      144
+    ],
+    "helm:large:disabled": [
+      308,
+      980,
+      144,
+      144
+    ],
+    "helm:large:focus": [
+      308,
+      1132,
+      144,
+      144
+    ],
+    "helm:large:normal": [
+      308,
+      1284,
+      144,
+      144
+    ],
+    "katana:large:disabled": [
+      308,
+      1436,
+      144,
+      144
+    ],
+    "katana:large:focus": [
+      308,
+      1588,
+      144,
+      144
+    ],
+    "katana:large:normal": [
+      308,
+      1740,
+      144,
+      144
+    ],
+    "levels:large:disabled": [
+      308,
+      1892,
+      144,
+      144
+    ],
+    "levels:large:focus": [
+      460,
+      612,
+      144,
+      144
+    ],
+    "levels:large:normal": [
+      460,
+      764,
+      144,
+      144
+    ],
+    "mace:large:disabled": [
+      460,
+      916,
+      144,
+      144
+    ],
+    "mace:large:focus": [
+      460,
+      1068,
+      144,
+      144
+    ],
+    "mace:large:normal": [
+      460,
+      1220,
+      144,
+      144
+    ],
+    "map:large:disabled": [
+      460,
+      1372,
+      144,
+      144
+    ],
+    "map:large:focus": [
+      460,
+      1524,
+      144,
+      144
+    ],
+    "map:large:normal": [
+      460,
+      1676,
+      144,
+      144
+    ],
+    "player:large:disabled": [
+      460,
+      1828,
+      144,
+      144
+    ],
+    "player:large:focus": [
+      612,
+      612,
+      144,
+      144
+    ],
+    "player:large:normal": [
+      764,
+      612,
+      144,
+      144
+    ],
+    "poison:large:disabled": [
+      916,
+      612,
+      144,
+      144
+    ],
+    "poison:large:focus": [
+      1068,
+      612,
+      144,
+      144
+    ],
+    "poison:large:normal": [
+      1220,
+      612,
+      144,
+      144
+    ],
+    "ring:large:disabled": [
+      1372,
+      612,
+      144,
+      144
+    ],
+    "ring:large:focus": [
+      1524,
+      612,
+      144,
+      144
+    ],
+    "ring:large:normal": [
+      1676,
+      612,
+      144,
+      144
+    ],
+    "save:large:disabled": [
+      1828,
+      612,
+      144,
+      144
+    ],
+    "save:large:focus": [
+      612,
+      764,
+      144,
+      144
+    ],
+    "save:large:normal": [
+      612,
+      916,
+      144,
+      144
+    ],
+    "settings:large:disabled": [
+      612,
+      1068,
+      144,
+      144
+    ],
+    "settings:large:focus": [
+      612,
+      1220,
+      144,
+      144
+    ],
+    "settings:large:normal": [
+      612,
+      1372,
+      144,
+      144
+    ],
+    "shard:large:disabled": [
+      612,
+      1524,
+      144,
+      144
+    ],
+    "shard:large:focus": [
+      612,
+      1676,
+      144,
+      144
+    ],
+    "shard:large:normal": [
+      612,
+      1828,
+      144,
+      144
+    ],
+    "shield:large:disabled": [
+      764,
+      764,
+      144,
+      144
+    ],
+    "shield:large:focus": [
+      916,
+      764,
+      144,
+      144
+    ],
+    "shield:large:normal": [
+      1068,
+      764,
+      144,
+      144
+    ],
+    "soul:large:disabled": [
+      1220,
+      764,
+      144,
+      144
+    ],
+    "soul:large:focus": [
+      1372,
+      764,
+      144,
+      144
+    ],
+    "soul:large:normal": [
+      1524,
+      764,
+      144,
+      144
+    ],
+    "spell:large:disabled": [
+      1676,
+      764,
+      144,
+      144
+    ],
+    "spell:large:focus": [
+      1828,
+      764,
+      144,
+      144
+    ],
+    "spell:large:normal": [
+      764,
+      916,
+      144,
+      144
+    ],
+    "staff:large:disabled": [
+      764,
+      1068,
+      144,
+      144
+    ],
+    "staff:large:focus": [
+      764,
+      1220,
+      144,
+      144
+    ],
+    "staff:large:normal": [
+      764,
+      1372,
+      144,
+      144
+    ],
+    "stamina:large:disabled": [
+      764,
+      1524,
+      144,
+      144
+    ],
+    "stamina:large:focus": [
+      764,
+      1676,
+      144,
+      144
+    ],
+    "stamina:large:normal": [
+      764,
+      1828,
+      144,
+      144
+    ],
+    "sword:large:disabled": [
+      916,
+      916,
+      144,
+      144
+    ],
+    "sword:large:focus": [
+      1068,
+      916,
+      144,
+      144
+    ],
+    "sword:large:normal": [
+      1220,
+      916,
+      144,
+      144
+    ],
+    "volume:large:disabled": [
+      1372,
+      916,
+      144,
+      144
+    ],
+    "volume:large:focus": [
+      1524,
+      916,
+      144,
+      144
+    ],
+    "volume:large:normal": [
+      1676,
+      916,
+      144,
+      144
+    ],
+    "button:large:disabled": [
+      1828,
+      916,
+      96,
+      96
+    ],
+    "button:large:focus": [
+      1932,
+      916,
+      96,
+      96
+    ],
+    "button:large:gamepad": [
+      1828,
+      1020,
+      96,
+      96
+    ],
+    "button:large:hover": [
+      1932,
+      1020,
+      96,
+      96
+    ],
+    "button:large:normal": [
+      916,
+      1068,
+      96,
+      96
+    ],
+    "button:large:pressed": [
+      1020,
+      1068,
+      96,
+      96
+    ],
+    "panel:large:disabled": [
+      1124,
+      1068,
+      96,
+      96
+    ],
+    "panel:large:focus": [
+      1228,
+      1068,
+      96,
+      96
+    ],
+    "panel:large:normal": [
+      1332,
+      1068,
+      96,
+      96
+    ],
+    "area_cathedral:small:disabled": [
+      1436,
+      1068,
+      72,
+      72
+    ],
+    "area_cathedral:small:focus": [
+      1516,
+      1068,
+      72,
+      72
+    ],
+    "area_cathedral:small:normal": [
+      1596,
+      1068,
+      72,
+      72
+    ],
+    "area_forge:small:disabled": [
+      1676,
+      1068,
+      72,
+      72
+    ],
+    "area_forge:small:focus": [
+      1756,
+      1124,
+      72,
+      72
+    ],
+    "area_forge:small:normal": [
+      1836,
+      1124,
+      72,
+      72
+    ],
+    "area_marsh:small:disabled": [
+      1916,
+      1124,
+      72,
+      72
+    ],
+    "area_marsh:small:focus": [
+      1436,
+      1148,
+      72,
+      72
+    ],
+    "area_marsh:small:normal": [
+      1516,
+      1148,
+      72,
+      72
+    ],
+    "area_ossuary:small:disabled": [
+      1596,
+      1148,
+      72,
+      72
+    ],
+    "area_ossuary:small:focus": [
+      1676,
+      1148,
+      72,
+      72
+    ],
+    "area_ossuary:small:normal": [
+      1756,
+      1204,
+      72,
+      72
+    ],
+    "area_patio:small:disabled": [
+      1836,
+      1204,
+      72,
+      72
+    ],
+    "area_patio:small:focus": [
+      1916,
+      1204,
+      72,
+      72
+    ],
+    "area_patio:small:normal": [
+      916,
+      1172,
+      72,
+      72
+    ],
+    "armor:small:disabled": [
+      996,
+      1172,
+      72,
+      72
+    ],
+    "armor:small:focus": [
+      1076,
+      1172,
+      72,
+      72
+    ],
+    "armor:small:normal": [
+      1156,
+      1172,
+      72,
+      72
+    ],
+    "axe:small:disabled": [
+      1236,
+      1172,
+      72,
+      72
+    ],
+    "axe:small:focus": [
+      1316,
+      1172,
+      72,
+      72
+    ],
+    "axe:small:normal": [
+      1396,
+      1228,
+      72,
+      72
+    ],
+    "back:small:disabled": [
+      1476,
+      1228,
+      72,
+      72
+    ],
+    "back:small:focus": [
+      1556,
+      1228,
+      72,
+      72
+    ],
+    "back:small:normal": [
+      1636,
+      1228,
+      72,
+      72
+    ],
+    "bleed:small:disabled": [
+      1716,
+      1284,
+      72,
+      72
+    ],
+    "bleed:small:focus": [
+      1796,
+      1284,
+      72,
+      72
+    ],
+    "bleed:small:normal": [
+      1876,
+      1284,
+      72,
+      72
+    ],
+    "bonfire:small:disabled": [
+      1956,
+      1284,
+      72,
+      72
+    ],
+    "bonfire:small:focus": [
+      916,
+      1252,
+      72,
+      72
+    ],
+    "bonfire:small:normal": [
+      996,
+      1252,
+      72,
+      72
+    ],
+    "chevron:small:disabled": [
+      1076,
+      1252,
+      72,
+      72
+    ],
+    "chevron:small:focus": [
+      1156,
+      1252,
+      72,
+      72
+    ],
+    "chevron:small:normal": [
+      1236,
+      1252,
+      72,
+      72
+    ],
+    "confirm:small:disabled": [
+      1316,
+      1252,
+      72,
+      72
+    ],
+    "confirm:small:focus": [
+      1396,
+      1308,
+      72,
+      72
+    ],
+    "confirm:small:normal": [
+      1476,
+      1308,
+      72,
+      72
+    ],
+    "controls:small:disabled": [
+      1556,
+      1308,
+      72,
+      72
+    ],
+    "controls:small:focus": [
+      1636,
+      1308,
+      72,
+      72
+    ],
+    "controls:small:normal": [
+      1716,
+      1364,
+      72,
+      72
+    ],
+    "credits:small:disabled": [
+      1796,
+      1364,
+      72,
+      72
+    ],
+    "credits:small:focus": [
+      1876,
+      1364,
+      72,
+      72
+    ],
+    "credits:small:normal": [
+      1956,
+      1364,
+      72,
+      72
+    ],
+    "curse:small:disabled": [
+      916,
+      1332,
+      72,
+      72
+    ],
+    "curse:small:focus": [
+      996,
+      1332,
+      72,
+      72
+    ],
+    "curse:small:normal": [
+      1076,
+      1332,
+      72,
+      72
+    ],
+    "ember:small:disabled": [
+      1156,
+      1332,
+      72,
+      72
+    ],
+    "ember:small:focus": [
+      1236,
+      1332,
+      72,
+      72
+    ],
+    "ember:small:normal": [
+      1316,
+      1332,
+      72,
+      72
+    ],
+    "exit:small:disabled": [
+      1396,
+      1388,
+      72,
+      72
+    ],
+    "exit:small:focus": [
+      1476,
+      1388,
+      72,
+      72
+    ],
+    "exit:small:normal": [
+      1556,
+      1388,
+      72,
+      72
+    ],
+    "flask:small:disabled": [
+      1636,
+      1388,
+      72,
+      72
+    ],
+    "flask:small:focus": [
+      1716,
+      1444,
+      72,
+      72
+    ],
+    "flask:small:normal": [
+      1796,
+      1444,
+      72,
+      72
+    ],
+    "frost:small:disabled": [
+      1876,
+      1444,
+      72,
+      72
+    ],
+    "frost:small:focus": [
+      1956,
+      1444,
+      72,
+      72
+    ],
+    "frost:small:normal": [
+      916,
+      1412,
+      72,
+      72
+    ],
+    "healing:small:disabled": [
+      996,
+      1412,
+      72,
+      72
+    ],
+    "healing:small:focus": [
+      1076,
+      1412,
+      72,
+      72
+    ],
+    "healing:small:normal": [
+      1156,
+      1412,
+      72,
+      72
+    ],
+    "heart:small:disabled": [
+      1236,
+      1412,
+      72,
+      72
+    ],
+    "heart:small:focus": [
+      1316,
+      1412,
+      72,
+      72
+    ],
+    "heart:small:normal": [
+      1396,
+      1468,
+      72,
+      72
+    ],
+    "helm:small:disabled": [
+      1476,
+      1468,
+      72,
+      72
+    ],
+    "helm:small:focus": [
+      1556,
+      1468,
+      72,
+      72
+    ],
+    "helm:small:normal": [
+      1636,
+      1468,
+      72,
+      72
+    ],
+    "katana:small:disabled": [
+      1716,
+      1524,
+      72,
+      72
+    ],
+    "katana:small:focus": [
+      1796,
+      1524,
+      72,
+      72
+    ],
+    "katana:small:normal": [
+      1876,
+      1524,
+      72,
+      72
+    ],
+    "levels:small:disabled": [
+      1956,
+      1524,
+      72,
+      72
+    ],
+    "levels:small:focus": [
+      916,
+      1604,
+      72,
+      72
+    ],
+    "levels:small:normal": [
+      916,
+      1492,
+      72,
+      72
+    ],
+    "mace:small:disabled": [
+      916,
+      1684,
+      72,
+      72
+    ],
+    "mace:small:focus": [
+      916,
+      1764,
+      72,
+      72
+    ],
+    "mace:small:normal": [
+      916,
+      1844,
+      72,
+      72
+    ],
+    "map:small:disabled": [
+      916,
+      1924,
+      72,
+      72
+    ],
+    "map:small:focus": [
+      996,
+      1492,
+      72,
+      72
+    ],
+    "map:small:normal": [
+      1076,
+      1492,
+      72,
+      72
+    ],
+    "player:small:disabled": [
+      1156,
+      1492,
+      72,
+      72
+    ],
+    "player:small:focus": [
+      1236,
+      1492,
+      72,
+      72
+    ],
+    "player:small:normal": [
+      1316,
+      1492,
+      72,
+      72
+    ],
+    "poison:small:disabled": [
+      1396,
+      1548,
+      72,
+      72
+    ],
+    "poison:small:focus": [
+      1476,
+      1548,
+      72,
+      72
+    ],
+    "poison:small:normal": [
+      1556,
+      1548,
+      72,
+      72
+    ],
+    "ring:small:disabled": [
+      1636,
+      1548,
+      72,
+      72
+    ],
+    "ring:small:focus": [
+      1716,
+      1604,
+      72,
+      72
+    ],
+    "ring:small:normal": [
+      1796,
+      1604,
+      72,
+      72
+    ],
+    "save:small:disabled": [
+      1876,
+      1604,
+      72,
+      72
+    ],
+    "save:small:focus": [
+      1956,
+      1604,
+      72,
+      72
+    ],
+    "save:small:normal": [
+      996,
+      1684,
+      72,
+      72
+    ],
+    "settings:small:disabled": [
+      996,
+      1572,
+      72,
+      72
+    ],
+    "settings:small:focus": [
+      996,
+      1764,
+      72,
+      72
+    ],
+    "settings:small:normal": [
+      996,
+      1844,
+      72,
+      72
+    ],
+    "shard:small:disabled": [
+      996,
+      1924,
+      72,
+      72
+    ],
+    "shard:small:focus": [
+      1076,
+      1572,
+      72,
+      72
+    ],
+    "shard:small:normal": [
+      1156,
+      1572,
+      72,
+      72
+    ],
+    "shield:small:disabled": [
+      1236,
+      1572,
+      72,
+      72
+    ],
+    "shield:small:focus": [
+      1316,
+      1572,
+      72,
+      72
+    ],
+    "shield:small:normal": [
+      1396,
+      1628,
+      72,
+      72
+    ],
+    "soul:small:disabled": [
+      1476,
+      1628,
+      72,
+      72
+    ],
+    "soul:small:focus": [
+      1556,
+      1628,
+      72,
+      72
+    ],
+    "soul:small:normal": [
+      1636,
+      1628,
+      72,
+      72
+    ],
+    "spell:small:disabled": [
+      1076,
+      1652,
+      72,
+      72
+    ],
+    "spell:small:focus": [
+      1156,
+      1652,
+      72,
+      72
+    ],
+    "spell:small:normal": [
+      1236,
+      1652,
+      72,
+      72
+    ],
+    "staff:small:disabled": [
+      1316,
+      1652,
+      72,
+      72
+    ],
+    "staff:small:focus": [
+      1076,
+      1732,
+      72,
+      72
+    ],
+    "staff:small:normal": [
+      1076,
+      1812,
+      72,
+      72
+    ],
+    "stamina:small:disabled": [
+      1076,
+      1892,
+      72,
+      72
+    ],
+    "stamina:small:focus": [
+      1076,
+      1972,
+      72,
+      72
+    ],
+    "stamina:small:normal": [
+      1156,
+      1732,
+      72,
+      72
+    ],
+    "sword:small:disabled": [
+      1156,
+      1812,
+      72,
+      72
+    ],
+    "sword:small:focus": [
+      1156,
+      1892,
+      72,
+      72
+    ],
+    "sword:small:normal": [
+      1156,
+      1972,
+      72,
+      72
+    ],
+    "volume:small:disabled": [
+      1236,
+      1732,
+      72,
+      72
+    ],
+    "volume:small:focus": [
+      1236,
+      1812,
+      72,
+      72
+    ],
+    "volume:small:normal": [
+      1236,
+      1892,
+      72,
+      72
+    ],
+    "bar:large:disabled": [
+      460,
+      2004,
+      144,
+      24
+    ],
+    "bar:large:focus": [
+      612,
+      2004,
+      144,
+      24
+    ],
+    "bar:large:normal": [
+      764,
+      1980,
+      144,
+      24
+    ]
+  },
+  "states": [
+    "normal",
+    "focus",
+    "disabled"
+  ],
+  "button_states": [
+    "normal",
+    "hover",
+    "pressed",
+    "disabled",
+    "focus",
+    "gamepad"
+  ],
+  "palette_sha256": "6f2135df6ffe6f54ca5b855dcd1e2c0da9cd5b51480ceed6c77ca7166844231d",
+  "png_sha256": "9fbe5d2c9a1b2c7709e360b6fbb7da044402951713c0754395993e57da126e11"
 }

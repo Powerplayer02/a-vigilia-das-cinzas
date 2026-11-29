@@ -1,5 +1,9 @@
 # 7.0 — doze capturas exclusivas de diagnóstico
 
+Registro da rodada anterior. O usuário posteriormente autorizou encerrar
+a7.0 e iniciar a7.1: [decisão e novos critérios](polish-7.0-decision-2026-11-29.md).
+Os dados e a interpretação daquela rodada estão preservados abaixo.
+
 **Diagnóstico em andamento, causa não isolada.** As seis capturas solicitadas
 foram executadas e, com mais cinco minutos autorizados pelo usuário, repetimos
 os controles em ordem simétrica. Todas as 12 capturas terminaram sem perda de

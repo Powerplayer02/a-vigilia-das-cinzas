@@ -270,6 +270,7 @@ def main() -> None:
     parser.add_argument("--animation-coverage",action="store_true",help="Catalog-pose stress over production combat, not an input playthrough")
     parser.add_argument('--animation-timing',action='store_true',help='Direct timings for logical poses, views and mixer/transform application')
     parser.add_argument('--ui-feedback-coverage',action='store_true',help='Stress all hints and the eight-label damage pool over production combat')
+    parser.add_argument('--sprite-gallery',action='store_true',help='Fixed menu/catalog workload; production simulation is paused')
     parser.add_argument('--tail-diagnostics',action='store_true',help='Previous-frame UI/GC/fixed-step context; diagnostic only, never an acceptance baseline')
     parser.add_argument('--diagnostic-effects',choices=('full','no-flash','no-shake','no-hints','no-feedback'),help='Temporary presentation ablation, only with --tail-diagnostics')
     parser.add_argument('--all-enemy-profiles',action='store_true',help='Use all six enemy families in the regional stress fixture')
@@ -416,6 +417,10 @@ def main() -> None:
             game.keyboard("control", True)
             game.alert_enemies()
             app.taskMgr.remove("vigilia-update")
+            sprite_workload=None
+            if args.sprite_gallery:
+                from sprite_workload import prepare_gallery
+                sprite_workload=prepare_gallery(game)
             if args.diagnostic_effects in ('no-flash','no-feedback') and hasattr(game._polish,'set_flash_reduction'):
                 game._polish.set_flash_reduction(True)
             if args.diagnostic_effects in ('no-shake','no-feedback'):game._polish.set_strength(0)
@@ -553,6 +558,7 @@ def main() -> None:
                         "renderer": app.win.get_gsg().get_driver_renderer(),
                         "camera_to_player_distance":(game._transform.position-Vec3(*app.camera.get_pos())).length(),
                         "window_type": args.window_type,
+                        "presentation_scene":'sprite_gallery' if args.sprite_gallery else 'gameplay',
                         "qa_diagnostics": args.qa_diagnostics,
                         "source_build_id": qa.build_id if qa else source_id,
                         "eligible_fps_baseline": args.window_type == "onscreen" and not args.spike_directory and args.diagnostic_minimize_at is None and not args.qa_diagnostics and not args.gl_finish and not args.pstats_port and not args.split_flip and not args.profile and not args.hitch_directory and not args.tail_diagnostics,
@@ -632,6 +638,7 @@ def main() -> None:
                             result["spike_captures"] = [timestamp for timestamp, _ in profile.recorder.captures]
                     if animation_workload:result['animation_workload']=animation_workload.report(len(samples))
                     if ui_workload:result['ui_feedback_workload']=ui_workload.report()
+                    if sprite_workload:result['sprite_workload']=sprite_workload
                     if animation_timing:result['animation_timing']=animation_timing.report()
                     if tail:result['tail_diagnostics']=tail.report()
                     if args.diagnostic_effects:result['diagnostic_effects']=args.diagnostic_effects

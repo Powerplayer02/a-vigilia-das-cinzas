@@ -66,6 +66,7 @@ class Button(Widget):
 
     def activate(self) -> None:
         if self.enabled:
+            if hasattr(self.backend,'press_button'):self.backend.press_button(self.key)
             if hasattr(self.backend, "feedback"):
                 self.backend.feedback("ui_click")
             self._command()

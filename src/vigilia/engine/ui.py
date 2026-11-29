@@ -8,7 +8,7 @@ import math
 from direct.gui.DirectGui import DirectFrame, DirectButton, DirectEntry, DirectSlider
 from direct.gui import DirectGuiGlobals as DGG
 from direct.showbase.DirectObject import DirectObject
-from panda3d.core import TextNode, Filename, LineSegs, Texture, TransparencyAttrib,Point2,Point3
+from panda3d.core import TextNode, Filename, Texture, TransparencyAttrib,Point2,Point3
 
 from vigilia.core.views import Rect, Color
 from vigilia.core.palette import PALETTE
@@ -38,7 +38,9 @@ class PandaUIBackend(DirectObject):
         self.parents = {}
         self.rects, self.outlines = {}, {}
         self.sprites, self.sprite_names = {}, {}
-        self.atlas = SpriteAtlas(font_path.parent.parent / "ui_atlas" if font_path else None)
+        self._button_surfaces,self._button_icons,self._button_states,self._button_pulses={},{},{},{}
+        self._bar_sprites={}
+        self.atlas = SpriteAtlas(font_path.parent.parent / "ui_atlas" if font_path else None,height=app.win.get_y_size())
         self._transition_age = .15
         self._bar_targets = {}
         self._bar_active = set()
@@ -53,6 +55,10 @@ class PandaUIBackend(DirectObject):
             self.font.set_pixels_per_unit(96)
             self.font.set_minfilter(Texture.FT_linear_mipmap_linear)
             self.font.set_magfilter(Texture.FT_linear)
+        warmup=TextNode('ui-glyph-warmup');warmup.set_font(self.font)
+        glyphs=''.join(chr(i) for i in range(32,127))+'ÁÀÂÃÇÉÊÍÓÔÕÚáàâãçéêíóôõú×·—–→←…'
+        warmup.set_text(fallback_text(glyphs) if self._fallback_font else glyphs)
+        self._glyph_warmup=warmup.generate()  # Retain glyphs without attaching a draw node.
         self.accept("aspectRatioChanged", self._layout)
         self._layout()
 
@@ -64,6 +70,7 @@ class PandaUIBackend(DirectObject):
             self._feedback(kind)
 
     def _layout(self) -> None:
+        self.atlas.select_profile(self.app.win.get_y_size())
         scale = min(2 / 720, 2 * self.app.getAspectRatio() / 1280)
         self.root.set_scale(scale)
         self.root.set_pos(-640 * scale, 0, 360 * scale)
@@ -79,8 +86,11 @@ class PandaUIBackend(DirectObject):
         self.rects[key] = rect
         if kind == "button":
             node = DirectButton(parent=owner, frameSize=(0, width, -height, 0),
-                                pos=(x, 0, -y), frameColor=color, relief=DGG.FLAT, borderWidth=(0, 0), command=command)
-            node.bind(DGG.ENTER, lambda event: self.feedback("ui_hover"))
+                                pos=(x, 0, -y), frameColor=color, relief=DGG.FLAT, borderWidth=(0, 0), command=command,pressEffect=False)
+            node.bind(DGG.ENTER,lambda event:self._button_hover(key,True))
+            node.bind(DGG.EXIT,lambda event:self._button_hover(key,False))
+            node.bind(DGG.B1PRESS,lambda event:self.button_state(key,pressed=True))
+            node.bind(DGG.B1RELEASE,lambda event:self.button_state(key,pressed=False))
         elif kind == "slider":
             node = DirectSlider(parent=owner, range=(minimum, maximum), value=value, pageSize=(maximum - minimum) / 10,
                 frameSize=(0, width, -height, 0), pos=(x, 0, -y), scale=1,
@@ -107,21 +117,18 @@ class PandaUIBackend(DirectObject):
         if kind == "sprite":
             self.sprites[key] = self.atlas.attach(node, sprite, (0, 0, width, height))
             self.sprite_names[key] = sprite
-        elif kind in ("panel", "button") and width >= 96 and height >= 32 and color[3] >= .9:
-            self.atlas.attach(node, "button" if kind == "button" else "panel", (0, 0, width, height), frame=True)
+        elif kind=='panel' and key.endswith('.fill') and height<=20:
+            node['frameColor']=(0,0,0,0)
+            self._bar_sprites[key]=self.atlas.attach(node,'bar',(0,0,width,height))
+            self._bar_sprites[key].set_color_scale(*color)
+        elif kind=='button':
+            self._button_surfaces[key]=self.atlas.attach(node,'button',(0,0,width,height),frame=True)
+            self._button_states[key]=dict(enabled=True,hover=False,pressed=False,focus=False,gamepad=False,state='normal')
+        elif kind=='panel' and width>=96 and height>=32 and color[3]>=.9:
+            self.atlas.attach(node,'panel',(0,0,width,height),frame=True)
         if kind == "button" and sprite and width >= 120 and height >= 40:
             side = min(26, height - 8)
-            self.atlas.attach(node, sprite, (10, (height-side)/2, side, side))
-        if kind == "button":
-            line = LineSegs("focus-outline")
-            line.set_color(*PALETTE["gold"])
-            line.set_thickness(2)
-            line.move_to(0, -.03, 0)
-            for point in ((width, -.03, 0), (width, -.03, -height), (0, -.03, -height), (0, -.03, 0)):
-                line.draw_to(*point)
-            outline = node.attach_new_node(line.create())
-            outline.hide()
-            self.outlines[key] = outline
+            self._button_icons[key]=(self.atlas.attach(node,sprite,(10,(height-side)/2,side,side)),sprite,side)
         if kind in ("label", "button"):
             label = TextNode(key + "-text")
             label.set_font(self.font)
@@ -186,9 +193,8 @@ class PandaUIBackend(DirectObject):
     def set_sprite(self, key, sprite):
         if self.sprite_names.get(key) == sprite:
             return
-        self.sprites[key].remove_node()
         width, height = self.rects[key][2:]
-        self.sprites[key] = self.atlas.attach(self.nodes[key], sprite, (0, 0, width, height))
+        self.atlas.configure(self.sprites[key],sprite,max(width,height))
         self.sprite_names[key] = sprite
 
     def read_text(self, key):
@@ -212,7 +218,8 @@ class PandaUIBackend(DirectObject):
 
     def color(self, key: str, value: Color) -> None:
         node = self.nodes[key]
-        if isinstance(node, (DirectFrame, DirectButton)):
+        if key in self._bar_sprites:self._bar_sprites[key].set_color_scale(*value)
+        elif isinstance(node, (DirectFrame, DirectButton)):
             node["frameColor"] = value
         else:
             self.labels[key].set_text_color(*value)
@@ -220,11 +227,31 @@ class PandaUIBackend(DirectObject):
     def enabled(self, key: str, value: bool) -> None:
         if isinstance(self.nodes[key], DirectButton):
             self.nodes[key]["state"] = DGG.NORMAL if value else DGG.DISABLED
+            self.button_state(key,enabled=value)
+            self.labels[key].set_text_color(*(PALETTE['ink'] if value else PALETTE['muted']))
 
     def focus_outline(self, key, value):
-        if key in self.outlines:
-            self.outlines[key].show() if value else self.outlines[key].hide()
-            self.nodes[key].set_color_scale((1.08,1.06,1.02,1) if value else (1,1,1,1))
+        self.button_state(key,focus=value)
+
+    def _button_hover(self,key,value):
+        self.button_state(key,hover=value,**({} if value else {'pressed':False}))
+        if value:self.feedback('ui_hover')
+
+    def button_state(self,key,**changes):
+        row=self._button_states.get(key)
+        if row is None:return
+        row.update(changes)
+        state=('disabled' if not row['enabled'] else 'pressed' if row['pressed'] else 'hover' if row['hover']
+            else ('gamepad' if row['gamepad'] else 'focus') if row['focus'] else 'normal')
+        if state==row['state']:return
+        row['state']=state
+        self.atlas.configure(self._button_surfaces[key],'button',self.rects[key][2],state=state)
+        if key in self._button_icons:
+            path,name,side=self._button_icons[key];self.atlas.configure(path,name,side,state=state)
+
+    def press_button(self,key):
+        if key in self._button_states and self._button_states[key]['enabled']:
+            self.button_state(key,pressed=True);self._button_pulses[key]=.09
 
     def scale_at(self, key, value, anchor):
         x, y, width, height = self.rects[key]
@@ -246,6 +273,10 @@ class PandaUIBackend(DirectObject):
         self.root.set_alpha_scale(0)
 
     def tick(self, dt):
+        for key in tuple(self._button_pulses):
+            self._button_pulses[key]-=max(0,dt)
+            if self._button_pulses[key]<=0:
+                del self._button_pulses[key];self.button_state(key,pressed=False)
         if self._damage_active:
             active=False
             for slot in self._damage_slots:
@@ -291,6 +322,8 @@ class PandaUIBackend(DirectObject):
         self.labels.pop(key, None)
         self.label_paths.pop(key, None)
         self._text_metrics.pop(key,None)
+        self._button_surfaces.pop(key,None);self._button_icons.pop(key,None)
+        self._button_states.pop(key,None);self._button_pulses.pop(key,None);self._bar_sprites.pop(key,None)
         self.outlines.pop(key, None)
         self.rects.pop(key, None)
         self.sprites.pop(key, None)
